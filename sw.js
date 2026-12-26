@@ -1,9 +1,10 @@
-const CACHE_NAME = "luz-diaria-pwa-v1";
+const CACHE_NAME = "luz-diaria-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./data/biblia.json"
+  "./data/arc.json",
+  "./data/nvi.json"
 ];
 
 self.addEventListener("install", (e) => {

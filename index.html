@@ -729,7 +729,7 @@ function apiBook(n){
 }
 
 function getAlternativeVersions(requested){
-  return ["ARC","NVI","ARA","NTLH"].filter(function(v){ return v !== requested; });
+  return ["ARC","NVI"].filter(function(v){ return v !== requested; });
 }
 
 function fetchOnlineChapter(book, chapter, version){
@@ -1144,7 +1144,7 @@ function renderBibleTab(){
     '<div class="lib-grid">' +
       '<select id="bible-book-sel">' + B.map(function(b,i){ return '<option value="' + esc(b[0]) + '"' + (i===bIdx?" selected":"") + '>' + esc(b[0]) + '</option>'; }).join("") + '</select>' +
       '<select id="bible-ch-sel">' + Array.from({length:maxCh},function(_,i){ return '<option value="' + (i+1) + '"' + (i+1===S.bibleChapter?" selected":"") + '>Cap. ' + (i+1) + '</option>'; }).join("") + '</select>' +
-      '<select id="bible-ver-sel" class="ver-sel">' + ["ARC","NVI","ARA","NTLH"].map(function(v){ return '<option value="' + v + '"' + (P.version===v?" selected":"") + '>' + v + '</option>'; }).join("") + '</select>' +
+      '<select id="bible-ver-sel" class="ver-sel">' + ["ARC","NVI"].map(function(v){ return '<option value="' + v + '"' + (P.version===v?" selected":"") + '>' + v + '</option>'; }).join("") + '</select>' +
     '</div>' +
     '<div class="btn-row" style="margin-bottom:10px">' +
       '<button class="btn soft sm" data-b-nav="-1"' + (S.bibleChapter<=1?" disabled":"") + '>← Anterior</button>' +
@@ -1202,7 +1202,7 @@ function renderOfflineModal(){
           '</div>' +
           '<label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Versão do arquivo JSON que você vai importar</label>' +
           '<select id="import-ver-sel" style="margin-bottom:10px">' +
-            ["NVI","ARC","ARA","NTLH"].map(function(v){ return '<option value="' + v + '"' + (S.importTargetVersion===v?" selected":"") + '>' + v + '</option>'; }).join("") +
+            ["NVI","ARC"].map(function(v){ return '<option value="' + v + '"' + (S.importTargetVersion===v?" selected":"") + '>' + v + '</option>'; }).join("") +
           '</select>' +
           '<button class="btn gold" data-pick-json="1">Selecionar arquivo Bíblia (.json)</button>' +
           '<p class="muted" style="font-size:12px;margin-top:8px;line-height:1.45">' +
@@ -1251,7 +1251,7 @@ document.addEventListener("click", function(e){
   if(d.toggleTheme){ P.theme = P.theme === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", P.theme); saveState(); render(); return; }
   if(d.font){ P.readerSize = Math.max(14, Math.min(26, (P.readerSize || 18) + parseInt(d.font,10))); document.documentElement.style.setProperty("--reader-size", P.readerSize + "px"); saveState(); return; }
   if(d.verCycle){
-    var vs = ["ARC","NVI","ARA","NTLH"];
+    var vs = ["ARC","NVI"];
     P.version = vs[(vs.indexOf(P.version) + 1) % vs.length];
     saveState(); render(); return;
   }
@@ -1376,22 +1376,22 @@ if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(function(){});
 }
 async function autoLoadLocalBibleJSON() {
-  try {
-    var stats = await idbGetStats();
-    if (stats.total > 100) return;
-    var res = await fetch("./data/biblia.json");
-    if (!res.ok) return;
-    var json = await res.json();
-    var parsed = parseImportedBibleJSON(json, "ARC");
-    if (parsed.records.length) {
+  for (const ver of ["ARC", "NVI"]) {
+    try {
+      const stats = await idbGetStats();
+      if ((stats.byVersion[ver] || 0) >= 1189) continue;
+      const res = await fetch("./data/" + ver.toLowerCase() + ".json");
+      if (!res.ok) continue;
+      const parsed = parseImportedBibleJSON(await res.json(), ver);
       await idbBulkPut(parsed.records);
       refreshOfflineStatsBadge();
       if (S.tab === "bible" || S.playing) render();
-    }
-  } catch (e) {}
+    } catch (e) {}
+  }
 }
 
 loadState();
+if (P.version !== "NVI") P.version = "ARC";
 seedOfflineDBIfEmpty().then(function(){
   autoLoadLocalBibleJSON();
   render();
