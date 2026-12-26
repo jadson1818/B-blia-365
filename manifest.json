@@ -1,0 +1,9 @@
+{
+  "name": "Luz Diária · Bíblia em 1 Ano",
+  "short_name": "Luz Diária",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F3",
+  "theme_color": "#C58B1E",
+  "lang": "pt-BR"
+}
