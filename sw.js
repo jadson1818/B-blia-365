@@ -1,9 +1,13 @@
-const CACHE_NAME = "luz-diaria-pwa-v4";
+const CACHE_NAME = "luz-diaria-pwa-v6";
 const ASSETS = [
   "./",
   "./index.html",
   "./jornada.js",
   "./manifest.json",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./icon-maskable-192.png",
+  "./icon-maskable-512.png",
   "./data/arc.json",
   "./data/nvi.json"
 ];
