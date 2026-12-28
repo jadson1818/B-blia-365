@@ -3,620 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#B87D14" />
-  <title>Luz Diária — Bíblia 365</title>
+  <meta name="theme-color" content="#2F6FB0" />
+  <title>Luz Diária · Bíblia em 1 Ano</title>
   <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF8F3;
-      --surface: #FFFFFF;
-      --surface-soft: #F3EFE4;
-      --text: #1F1D19;
-      --muted: #665F53;
-      --accent: #B87D14;
-      --accent-soft: rgba(184, 125, 20, 0.12);
-      --border: #E5DEC9;
-      --ok: #1E7A4B;
-      --hl-gold: #FFF1B8;
-      --hl-green: #DDF5E6;
-      --hl-blue: #E2EEFF;
+      --bg: #EEF5FB;
+      --bg-soft: #E3EFF9;
+      --card: #FFFFFF;
+      --ink: #13283D;
+      --mute: #5B7894;
+      --line: #CFE0EF;
+      --gold: #2F6FB0;
+      --gold-soft: #DCEBF8;
+      --ok: #1E7E5A;
+      --ok-soft: #E3F5EE;
+      --err: #C44536;
+      --err-soft: #FDECE9;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-serif: "Lora", Georgia, serif;
+      --shadow: 0 10px 28px rgba(19, 40, 61, 0.06);
     }
-    * { box-sizing: border-box; }
+    [data-theme="dark"] {
+      --bg: #0E1924;
+      --bg-soft: #162534;
+      --card: #13202D;
+      --ink: #E8F1F8;
+      --mute: #96B1C9;
+      --line: #24384C;
+      --gold: #5AA0E6;
+      --gold-soft: #1A3147;
+      --ok: #34B382;
+      --ok-soft: #113327;
+      --err: #F07167;
+      --err-soft: #3A1D1B;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
+      color: var(--ink);
+      min-height: 100dvh;
+      padding: 16px 14px 96px;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(250, 248, 243, 0.95);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
-    }
-    .top-row {
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      font-size: 1.05rem;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #1E4E80);
+      color: #fff; display: grid; place-items: center;
+      font-family: var(--font-serif); font-weight: 700; font-size: 18px;
+      box-shadow: var(--shadow);
     }
-    .badge {
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      color: var(--muted);
-    }
-    .badge.ok { color: var(--ok); border-color: rgba(30, 122, 75, 0.28); background: #EDF9F2; }
-    .controls {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-    button, select, textarea {
-      font: inherit;
-      color: var(--text);
-    }
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .btn.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 600;
-    }
-    main {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 16px;
+    .brand h1 { font-family: var(--font-serif); font-size: 18px; line-height: 1.1; }
+    .brand small { color: var(--mute); font-size: 12px; font-weight: 600; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .hud { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 99px; padding: 6px 12px; font-size: 13px; font-weight: 700;
+      box-shadow: var(--shadow);
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 20px; padding: 18px; margin-bottom: 12px;
+      box-shadow: var(--shadow);
     }
-    .progress-bar {
-      height: 7px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
+    .muted { color: var(--mute); }
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--bg-soft); color: var(--mute);
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.25s ease;
+    .tag.gold { background: var(--gold-soft); color: var(--gold); }
+    .tag.ok { background: var(--ok-soft); color: var(--ok); }
+    .btn {
+      appearance: none; border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 12px 16px; font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; background: var(--card); color: var(--ink);
+      transition: transform 0.12s ease, opacity 0.15s ease, border-color 0.15s ease;
     }
-    .verse {
-      padding: 8px 10px;
-      border-radius: 10px;
-      cursor: pointer;
-      line-height: 1.65;
-      margin-bottom: 4px;
+    .btn:active { transform: scale(0.98); }
+    .btn.gold {
+      background: linear-gradient(135deg, var(--gold), #23588E);
+      border-color: var(--gold); color: #fff; width: 100%;
     }
-    .verse:hover { background: var(--surface-soft); }
-    .verse.hl-gold { background: var(--hl-gold); }
-    .verse.hl-green { background: var(--hl-green); }
-    .verse.hl-blue { background: var(--hl-blue); }
-    .verse-num {
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-      margin-right: 6px;
+    .btn.soft { background: var(--bg-soft); }
+    .btn.sm { padding: 7px 12px; font-size: 12px; border-radius: 11px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 12px; }
+    .plan-card {
+      text-align: left; border: 1.5px solid var(--line); border-radius: 16px;
+      padding: 14px; background: var(--card); color: var(--ink); cursor: pointer;
     }
-    .tabs {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      z-index: 30;
+    .plan-card:hover { border-color: var(--gold); }
+    .plan-card b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .plan-card small { color: var(--mute); font-size: 12.5px; line-height: 1.4; display: block; }
+    .reader-box {
+      margin-top: 12px; padding: 16px; border-radius: 16px;
+      background: var(--bg-soft); border: 1px solid var(--line);
+      max-height: 56dvh; overflow-y: auto;
     }
-    .tabs button {
-      border: 0;
-      background: transparent;
-      padding: 12px 6px;
-      cursor: pointer;
-      color: var(--muted);
-      font-weight: 600;
+    .verse { margin-bottom: 10px; font-family: var(--font-serif); font-size: 17px; line-height: 1.72; }
+    .verse sup { font-family: var(--font-sans); font-size: 11px; font-weight: 800; color: var(--gold); margin-right: 6px; }
+    .quiz-opt {
+      display: block; width: 100%; text-align: left; margin-top: 8px;
+      padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--line);
+      background: var(--card); color: var(--ink); font-weight: 600; cursor: pointer;
     }
-    .tabs button.active {
-      color: var(--accent);
-      background: var(--accent-soft);
+    .quiz-opt.ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .quiz-opt.err { background: var(--err-soft); border-color: var(--err); color: var(--err); }
+    .status-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(10px); border-top: 1px solid var(--line);
+      display: flex; justify-content: center; z-index: 20;
     }
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.42);
-      display: none;
-      align-items: flex-end;
-      z-index: 50;
+    .status-bar:empty { display: none; }
+    .status-inner { width: 100%; max-width: 720px; display: flex; gap: 8px; }
+    .nav {
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: 12px;
+      background: var(--card); border: 1px solid var(--line); border-radius: 99px;
+      padding: 6px; display: flex; gap: 4px; box-shadow: var(--shadow); z-index: 15;
     }
-    .sheet-backdrop.open { display: flex; }
-    .sheet {
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      background: var(--surface);
-      border-radius: 20px 20px 0 0;
-      padding: 18px;
-      max-height: 82vh;
-      overflow: auto;
+    .nav button {
+      border: 0; background: transparent; color: var(--mute); font-weight: 700;
+      font-size: 13px; padding: 8px 14px; border-radius: 99px; cursor: pointer;
     }
-    .compare-box {
-      display: grid;
-      gap: 10px;
-      margin: 12px 0;
+    .nav button.active { background: var(--gold-soft); color: var(--gold); }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 99px;
+      font-size: 13px; font-weight: 700; z-index: 50; box-shadow: var(--shadow);
     }
-    .compare-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: var(--bg);
+    textarea {
+      width: 100%; min-height: 110px; border-radius: 14px; border: 1.5px solid var(--line);
+      padding: 12px; background: var(--bg-soft); color: var(--ink); font-family: inherit;
+    }
+    select {
+      border: 1.5px solid var(--line); border-radius: 11px; padding: 6px 10px;
+      background: var(--card); color: var(--ink); font-weight: 700; font-size: 12px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="top-row">
-      <div class="brand">
-        <span>📖 Luz Diária</span>
-        <span id="offlineStatsBadge" class="badge">Offline: verificando...</span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <select id="versionSelect" aria-label="Versão da Bíblia">
-          <option value="ARC">ARC</option>
-          <option value="NVI">NVI</option>
-        </select>
-        <button id="syncOfflineBtn" class="btn" type="button">Baixar ARC/NVI</button>
-      </div>
-    </div>
-    <div class="controls">
-      <select id="bookSelect"></select>
-      <select id="chapterSelect"></select>
-      <button id="markReadBtn" class="btn primary" type="button">Marcar lido</button>
-    </div>
-  </header>
-
-  <main>
-    <section id="tab-bible">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong id="chapterHeading">Carregando...</strong>
-          <span id="readStatusText" class="badge">Pendente</span>
-        </div>
-        <div class="progress-bar"><div id="dayProgressFill" class="progress-fill"></div></div>
-      </div>
-      <div id="versesContainer" class="card"></div>
-    </section>
-
-    <section id="tab-journey" hidden>
-      <div id="journeyMount"></div>
-    </section>
-
-    <section id="tab-journal" hidden>
-      <div class="card">
-        <h3>Diário de Oração e Estudo</h3>
-        <textarea id="journalInput" rows="4" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:10px;" placeholder="Registre uma aplicação ou oração..."></textarea>
-        <div style="margin-top:10px;display:flex;gap:8px;">
-          <button id="saveJournalBtn" class="btn primary" type="button">Salvar nota</button>
-        </div>
-      </div>
-      <div id="journalList"></div>
-    </section>
-  </main>
-
-  <div id="verseSheet" class="sheet-backdrop" role="dialog" aria-modal="true">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="sheetTitle">Versículo</strong>
-        <button id="closeSheetBtn" class="btn" type="button">Fechar</button>
-      </div>
-      <div class="compare-box">
-        <div class="compare-item">
-          <small><strong>ARC</strong></small>
-          <p id="compareArc" style="margin:6px 0 0;"></p>
-        </div>
-        <div class="compare-item">
-          <small><strong>NVI</strong></small>
-          <p id="compareNvi" style="margin:6px 0 0;"></p>
-        </div>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn" data-hl="hl-gold" type="button">Destacar Dourado</button>
-        <button class="btn" data-hl="hl-green" type="button">Destacar Verde</button>
-        <button class="btn" data-hl="hl-blue" type="button">Destacar Azul</button>
-        <button class="btn" data-hl="" type="button">Limpar</button>
-        <button id="copyVerseBtn" class="btn" type="button">Copiar</button>
-        <button id="sendToJournalBtn" class="btn primary" type="button">Enviar ao Diário</button>
-      </div>
-    </div>
+  <div class="wrap">
+    <div id="app"></div>
   </div>
-
-  <nav class="tabs">
-    <button data-tab="bible" class="active" type="button">Bíblia</button>
-    <button data-tab="journey" type="button">Jornada 365</button>
-    <button data-tab="journal" type="button">Diário</button>
-  </nav>
+  <div id="bar"></div>
+  <nav id="nav" class="nav"></nav>
 
   <script>
-    const DB_NAME = "LuzDiariaBibleDB";
-    const STORE_NAME = "bibles";
-    const STORAGE_KEY = "luz_diaria_state_v1";
-
-    const DEFAULT_STATE = {
-      version: "ARC",
-      book: "Gênesis",
-      chapter: 1,
-      readChapters: {},
-      highlights: {},
-      journal: []
-    };
-
-    const BOOKS = [
-      ["Gênesis", 50], ["Êxodo", 40], ["Levítico", 27], ["Números", 36], ["Deuteronômio", 34],
-      ["Josué", 24], ["Juízes", 21], ["Rute", 4], ["1 Samuel", 31], ["2 Samuel", 24],
-      ["1 Reis", 22], ["2 Reis", 25], ["1 Crônicas", 29], ["2 Crônicas", 36], ["Esdras", 10],
-      ["Neemias", 13], ["Ester", 10], ["Jó", 42], ["Salmos", 150], ["Provérbios", 31],
-      ["Eclesiastes", 12], ["Cantares", 8], ["Isaías", 66], ["Jeremias", 52], ["Lamentações", 5],
-      ["Ezequiel", 48], ["Daniel", 12], ["Oséias", 14], ["Joel", 3], ["Amós", 9],
-      ["Obadias", 1], ["Jonas", 4], ["Miquéias", 7], ["Naum", 3], ["Habacuque", 3],
-      ["Sofonias", 3], ["Ageu", 2], ["Zacarias", 14], ["Malaquias", 4],
-      ["Mateus", 28], ["Marcos", 16], ["Lucas", 24], ["João", 21], ["Atos", 28],
-      ["Romanos", 16], ["1 Coríntios", 16], ["2 Coríntios", 13], ["Gálatas", 6], ["Efésios", 6],
-      ["Filipenses", 4], ["Colossenses", 4], ["1 Tessalonicenses", 5], ["2 Tessalonicenses", 3],
-      ["1 Timóteo", 6], ["2 Timóteo", 4], ["Tito", 3], ["Filemom", 1], ["Hebreus", 13],
-      ["Tiago", 5], ["1 Pedro", 5], ["2 Pedro", 3], ["1 João", 5], ["2 João", 1],
-      ["3 João", 1], ["Judas", 1], ["Apocalipse", 22]
+    const STORAGE_KEY = "luz_diaria_v1";
+    const B = [
+      ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],
+      ["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],
+      ["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],
+      ["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],
+      ["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],
+      ["Ezequiel",48],["Daniel",12],["Oséias",14],["Joel",3],["Amós",9],
+      ["Obadias",1],["Jonas",4],["Miquéias",7],["Naum",3],["Habacuque",3],
+      ["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],["Mateus",28],
+      ["Marcos",16],["Lucas",24],["João",21],["Atos",28],["Romanos",16],
+      ["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],["Filipenses",4],
+      ["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],["1 Timóteo",6],
+      ["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],["Tiago",5],
+      ["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],["3 João",1],
+      ["Judas",1],["Apocalipse",22]
     ];
 
-    let state = loadState();
-    let bibleCache = { ARC: null, NVI: null };
-    let activeVerse = null;
+    const ALL_CHAPTERS = [];
+    B.forEach((b, bi) => { for (let c = 1; c <= b[1]; c++) ALL_CHAPTERS.push([bi, c]); });
 
-    function loadState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-        const version = raw.version === "NVI" ? "NVI" : "ARC";
-        return { ...DEFAULT_STATE, ...raw, version };
-      } catch {
-        return { ...DEFAULT_STATE };
-      }
+    const NT_PSALMS = ALL_CHAPTERS.filter(([bi]) => bi === 18 || bi >= 39);
+    const ESSENTIAL = ALL_CHAPTERS.filter(([bi]) =>
+      [0, 1, 18, 19, 22, 39, 40, 41, 42, 43, 44, 48, 56, 61].includes(bi)
+    );
+
+    const PLAN_DEFS = [
+      { id: "seq365", title: "Sequência (365 dias)", desc: "Do Gênesis ao Apocalipse em ordem canônica.", chapters: ALL_CHAPTERS },
+      { id: "nt_ps365", title: "NT e Salmos (365 dias)", desc: "Foco diário no Novo Testamento e em Salmos.", chapters: NT_PSALMS },
+      { id: "ess365", title: "Essencial (365 dias)", desc: "Livros-chave da criação, profecia, Evangelhos e cartas.", chapters: ESSENTIAL }
+    ];
+
+    const BIBLE_CACHE = { arc: null, nvi: null };
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
     }
+    function todayStr(offset = 0) {
+      const d = new Date(Date.now() + offset * 864e5);
+      return d.toISOString().slice(0, 10);
+    }
+    function defaultState() {
+      return {
+        theme: "light",
+        version: "arc",
+        activePlan: null,
+        seq: 0,
+        ult: null,
+        xp: 0,
+        plans: {},
+        notes: {}
+      };
+    }
+    let P = (() => {
+      try { return Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")); }
+      catch { return defaultState(); }
+    })();
+    const S = { tab: "home", choosePlan: false, playing: false, fase: "ler", L: [], i: 0, vidas: 3, combo: 0, answer: null };
+    const appEl = document.getElementById("app");
+    const barEl = document.getElementById("bar");
+    const navEl = document.getElementById("nav");
 
     function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(P)); } catch {}
+    }
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", P.theme === "dark" ? "dark" : "light");
+    }
+    function toast(msg) {
+      const el = document.createElement("div");
+      el.className = "toast";
+      el.textContent = msg;
+      document.body.appendChild(el);
+      setTimeout(() => el.remove(), 2200);
+    }
+    function confetti(sym) { toast(sym + " Capítulo concluído!"); }
+
+    function getPlan(id) {
+      const def = PLAN_DEFS.find(p => p.id === id) || PLAN_DEFS[0];
+      const days = 365;
+      const chapters = def.chapters;
+      return { id: def.id, title: def.title, desc: def.desc, days, chapters };
+    }
+    function chaptersForDay(plan, day) {
+      const n = plan.chapters.length;
+      const s = Math.floor(day * n / plan.days);
+      const e = Math.floor((day + 1) * n / plan.days);
+      return plan.chapters.slice(s, Math.max(s, e));
+    }
+    function getPlanProgress(id) {
+      if (!P.plans[id]) P.plans[id] = { dia: 0, chIndex: 0 };
+      return P.plans[id];
+    }
+    function groupTitle(list) {
+      if (!list.length) return "Concluído";
+      const first = B[list[0][0]][0];
+      const last = B[list[list.length - 1][0]][0];
+      const chs = list.map(x => x[1]);
+      if (first === last) return `${first} ${chs[0]}${chs.length > 1 ? "–" + chs[chs.length - 1] : ""}`;
+      return `${first} ${list[0][1]} – ${last} ${list[list.length - 1][1]}`;
     }
 
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains(STORE_NAME)) {
-            req.result.createObjectStore(STORE_NAME);
-          }
-        };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
-      });
+    async function loadVersionJSON(ver) {
+      const key = ver === "nvi" ? "nvi" : "arc";
+      if (BIBLE_CACHE[key]) return BIBLE_CACHE[key];
+      const res = await fetch(`./data/${key}.json`, { cache: "force-cache" });
+      if (!res.ok) throw new Error("JSON indisponível");
+      const data = await res.json();
+      BIBLE_CACHE[key] = data;
+      return data;
     }
-
-    async function idbSet(key, value) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        tx.objectStore(STORE_NAME).put(value, key);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
+    async function autoLoadLocalBibleJSON() {
+      await Promise.allSettled([loadVersionJSON("arc"), loadVersionJSON("nvi")]);
     }
-
-    async function idbGet(key) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readonly");
-        const req = tx.objectStore(STORE_NAME).get(key);
-        req.onsuccess = () => resolve(req.result || null);
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    function normalizeBibleData(json) {
-      if (!json) return null;
-      if (Array.isArray(json)) {
-        const map = {};
-        for (const item of json) {
-          const name = item.name || item.book;
-          const chapters = item.chapters || [];
-          if (name) map[name] = chapters;
-        }
-        return map;
-      }
-      return json;
-    }
-
-    async function refreshOfflineBadge() {
-      const badge = document.getElementById("offlineStatsBadge");
-      const hasArc = Boolean(bibleCache.ARC || (await idbGet("ARC")));
-      const hasNvi = Boolean(bibleCache.NVI || (await idbGet("NVI")));
-      const parts = [];
-      if (hasArc) parts.push("ARC");
-      if (hasNvi) parts.push("NVI");
-      badge.textContent = parts.length ? `Offline: ${parts.join(" + ")}` : "Offline: pendente";
-      badge.classList.toggle("ok", parts.length === 2);
-    }
-
-    async function loadVersionData(version, forceNetwork = false) {
-      if (!forceNetwork && bibleCache[version]) return bibleCache[version];
-      if (!forceNetwork) {
-        const cached = await idbGet(version);
-        if (cached) {
-          bibleCache[version] = cached;
-          await refreshOfflineBadge();
-          return cached;
-        }
-      }
-      const file = version === "NVI" ? "./data/nvi.json" : "./data/arc.json";
-      const res = await fetch(file, { cache: "no-store" });
-      if (!res.ok) throw new Error(`Falha ao carregar ${file}`);
-      const normalized = normalizeBibleData(await res.json());
-      bibleCache[version] = normalized;
-      await idbSet(version, normalized);
-      await refreshOfflineBadge();
-      return normalized;
-    }
-
-    function getChapterVerses(data, book, chapter) {
+    function extractVerses(data, bookIdx, chapter) {
       if (!data) return null;
-      const chapters = data[book];
-      if (!Array.isArray(chapters)) return null;
-      const ch = chapters[chapter - 1];
-      return Array.isArray(ch) ? ch : null;
+      const bookName = B[bookIdx][0];
+      const bookObj = Array.isArray(data)
+        ? (data[bookIdx] || data.find(b => b && (b.abbrev === bookName || b.name === bookName || b.book === bookName)))
+        : (data[bookName] || data[String(bookIdx)] || data[String(bookIdx + 1)]);
+      if (!bookObj) return null;
+      const chs = Array.isArray(bookObj) ? bookObj : (bookObj.chapters || bookObj.capitulos || bookObj);
+      const ch = Array.isArray(chs) ? chs[chapter - 1] : chs[String(chapter)];
+      if (!ch) return null;
+      if (Array.isArray(ch)) return ch.map((v, i) => typeof v === "string" ? [i + 1, v] : [v.verse || i + 1, v.text || ""]);
+      return Object.entries(ch).map(([k, v]) => [k, String(v)]);
     }
 
-    function populateSelectors() {
-      const versionSelect = document.getElementById("versionSelect");
-      const bookSelect = document.getElementById("bookSelect");
-      const chapterSelect = document.getElementById("chapterSelect");
-
-      versionSelect.value = state.version;
-      bookSelect.innerHTML = BOOKS.map(([name]) => `<option value="${name}">${name}</option>`).join("");
-      bookSelect.value = state.book;
-
-      const entry = BOOKS.find(([name]) => name === state.book) || BOOKS[0];
-      chapterSelect.innerHTML = Array.from({ length: entry[1] }, (_, i) => i + 1)
-        .map((n) => `<option value="${n}">Cap. ${n}</option>`)
-        .join("");
-      if (state.chapter > entry[1]) state.chapter = 1;
-      chapterSelect.value = String(state.chapter);
-    }
-
-    async function renderChapter() {
-      populateSelectors();
-      const key = `${state.book}:${state.chapter}`;
-      const isRead = Boolean(state.readChapters[key]);
-
-      document.getElementById("chapterHeading").textContent = `${state.book} ${state.chapter} (${state.version})`;
-      const statusEl = document.getElementById("readStatusText");
-      statusEl.textContent = isRead ? "Lido" : "Pendente";
-      statusEl.classList.toggle("ok", isRead);
-
-      const totalChapters = BOOKS.reduce((acc, [, n]) => acc + n, 0);
-      const doneCount = Object.keys(state.readChapters).length;
-      document.getElementById("dayProgressFill").style.width = `${((doneCount / totalChapters) * 100).toFixed(1)}%`;
-
-      const container = document.getElementById("versesContainer");
-      container.innerHTML = "Carregando capítulo...";
-
-      let data = null;
-      try {
-        data = await loadVersionData(state.version);
-      } catch {
-        container.innerHTML = `<p>Não foi possível carregar <strong>${state.version}</strong> em <code>./data/</code>. Use "Baixar ARC/NVI" quando tiver conexão.</p>`;
-        return;
-      }
-
-      const verses = getChapterVerses(data, state.book, state.chapter);
-      if (!verses) {
-        container.innerHTML = "<p>Capítulo não encontrado neste arquivo JSON.</p>";
-        return;
-      }
-
-      container.innerHTML = verses.map((text, idx) => {
-        const vNum = idx + 1;
-        const hlKey = `${state.version}:${state.book}:${state.chapter}:${vNum}`;
-        const hlClass = state.highlights[hlKey] || "";
-        return `<div class="verse ${hlClass}" data-verse="${vNum}"><span class="verse-num">${vNum}</span>${text}</div>`;
-      }).join("");
-
-      container.querySelectorAll(".verse").forEach((el) => {
-        el.addEventListener("click", () => openVerseSheet(Number(el.dataset.verse)));
-      });
-    }
-
-    async function openVerseSheet(verseNum) {
-      activeVerse = verseNum;
-      const ref = `${state.book} ${state.chapter}:${verseNum}`;
-      document.getElementById("sheetTitle").textContent = ref;
-
-      let arcData = bibleCache.ARC || (await idbGet("ARC"));
-      let nviData = bibleCache.NVI || (await idbGet("NVI"));
-      const arcVerses = getChapterVerses(arcData, state.book, state.chapter);
-      const nviVerses = getChapterVerses(nviData, state.book, state.chapter);
-
-      document.getElementById("compareArc").textContent = arcVerses?.[verseNum - 1] || "ARC não carregada offline.";
-      document.getElementById("compareNvi").textContent = nviVerses?.[verseNum - 1] || "NVI não carregada offline.";
-      document.getElementById("verseSheet").classList.add("open");
-    }
-
-    function renderJournal() {
-      const list = document.getElementById("journalList");
-      if (!state.journal.length) {
-        list.innerHTML = `<div class="card" style="color:var(--muted);">Nenhuma anotação salva ainda.</div>`;
-        return;
-      }
-      list.innerHTML = state.journal.map((item) => `
-        <div class="card">
-          <small style="color:var(--muted);">${item.ref || "Nota"} • ${item.date}</small>
-          <p style="margin:6px 0 0;">${item.text}</p>
+    function topbar() {
+      return `
+        <div class="topbar">
+          <div class="brand">
+            <div class="brand-mark">L</div>
+            <div>
+              <h1>Luz Diária</h1>
+              <small>Bíblia em 1 Ano · ARC & NVI</small>
+            </div>
+          </div>
+          <div class="actions">
+            <select id="verSel" aria-label="Versão bíblica">
+              <option value="arc" ${P.version === "arc" ? "selected" : ""}>ARC</option>
+              <option value="nvi" ${P.version === "nvi" ? "selected" : ""}>NVI</option>
+            </select>
+            <button class="btn soft sm" data-theme-toggle="1">${P.theme === "dark" ? "☀️ Claro" : "🌙 Escuro"}</button>
+          </div>
         </div>
-      `).join("");
+      `;
     }
 
-    function switchTab(tabName) {
-      document.querySelectorAll("main > section").forEach((sec) => {
-        sec.hidden = sec.id !== `tab-${tabName}`;
-      });
-      document.querySelectorAll(".tabs button").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-      if (tabName === "journal") renderJournal();
-      if (tabName === "journey" && typeof window.renderJourney === "function") {
-        window.renderJourney(state, saveState, (book, chapter) => {
-          state.book = book;
-          state.chapter = chapter;
-          saveState();
-          switchTab("bible");
-          renderChapter();
-        });
-      }
+    function renderPlanSelector(canCancel = false) {
+      let h = topbar() + `
+        <div class="card">
+          <span class="tag gold">Escolha seu plano</span>
+          <h2 style="font-family:var(--font-serif);font-size:25px;margin-top:8px">Como você quer ler a Bíblia este ano?</h2>
+          <p class="muted" style="font-size:14px;margin-top:6px">Seu progresso fica salvo no aparelho para leitura offline.</p>
+          <div class="plan-grid">
+            ${PLAN_DEFS.map(p => `
+              <button class="plan-card" data-select-plan="${p.id}">
+                <b>${esc(p.title)}</b>
+                <small>${esc(p.desc)}</small>
+              </button>
+            `).join("")}
+          </div>
+          ${canCancel ? `<button class="btn soft sm" style="margin-top:12px" data-cancel-plan="1">Voltar</button>` : ""}
+        </div>
+      `;
+      appEl.innerHTML = h;
+      barEl.innerHTML = "";
+      navEl.innerHTML = "";
     }
 
-    document.getElementById("versionSelect").addEventListener("change", (e) => {
-      state.version = e.target.value === "NVI" ? "NVI" : "ARC";
-      saveState();
-      renderChapter();
-    });
+    function renderHome() {
+      if (!P.activePlan || S.choosePlan) { renderPlanSelector(!!P.activePlan); return; }
+      const plan = getPlan(P.activePlan);
+      const pr = getPlanProgress(plan.id);
+      const list = pr.dia < plan.days ? chaptersForDay(plan, pr.dia) : [];
+      const feito = P.ult === todayStr(0);
+      const pct = list.length ? Math.round((pr.chIndex / list.length) * 100) : 100;
 
-    document.getElementById("bookSelect").addEventListener("change", (e) => {
-      state.book = e.target.value;
-      state.chapter = 1;
-      saveState();
-      renderChapter();
-    });
+      appEl.innerHTML = topbar() + `
+        <div class="hud">
+          <span class="pill">🔥 ${P.seq} dias</span>
+          <span class="pill">⭐ ${P.xp} XP</span>
+          <span class="pill">📖 ${P.version.toUpperCase()}</span>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <small class="muted" style="font-weight:700">${feito ? "Leitura de hoje feita ✅" : "Hoje"} · dia ${Math.min(pr.dia + 1, plan.days)} de ${plan.days}</small>
+            <span class="tag gold">${esc(plan.title)}</span>
+          </div>
+          <h2 style="font-family:var(--font-serif);font-size:27px;margin-top:6px">${esc(list.length ? groupTitle(list) : "Plano concluído")}</h2>
+          <p class="muted" style="font-size:13px;margin-top:6px">${pr.chIndex} de ${list.length} capítulos (${pct}%)</p>
+          ${list.length ? `
+            <button class="btn gold" style="margin-top:12px" data-start-day="1">Continuar leitura</button>
+            <div class="btn-row" style="margin-top:9px">
+              <button class="btn soft sm" data-choose-plan="1">Trocar plano</button>
+            </div>
+          ` : `<button class="btn soft sm" style="margin-top:12px" data-choose-plan="1">Trocar plano</button>`}
+        </div>
+      `;
+      barEl.innerHTML = "";
+      renderNav();
+    }
 
-    document.getElementById("chapterSelect").addEventListener("change", (e) => {
-      state.chapter = Number(e.target.value) || 1;
-      saveState();
-      renderChapter();
-    });
+    function renderReader() {
+      const ch = S.L[S.i] || [0, 1];
+      const bookName = B[ch[0]][0];
+      const totalBooks = B[ch[0]][1];
+      appEl.innerHTML = topbar() + `
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="tag gold">${esc(bookName)} ${ch[1]} · ${P.version.toUpperCase()}</span>
+            <span class="muted" style="font-size:12px;font-weight:700">Capítulo ${S.i + 1} de ${S.L.length}</span>
+          </div>
+          <div class="reader-box" id="readerBox"><p class="muted">Carregando texto bíblico...</p></div>
+          <div class="btn-row" style="margin-top:12px">
+            <button class="btn soft sm" data-ch-step="-1" ${ch[1] <= 1 ? "disabled" : ""}>← Anterior</button>
+            <button class="btn soft sm" data-ch-step="1" ${ch[1] >= totalBooks ? "disabled" : ""}>Próximo →</button>
+            <button class="btn gold" style="flex:1" data-next-ch="1">Concluir capítulo</button>
+          </div>
+        </div>
+      `;
+      barEl.innerHTML = "";
+      navEl.innerHTML = "";
+      loadVersionJSON(P.version).then(data => {
+        const verses = extractVerses(data, ch[0], ch[1]);
+        const box = document.getElementById("readerBox");
+        if (!box) return;
+        if (!verses || !verses.length) {
+          box.innerHTML = `<p class="muted">Texto de ${esc(bookName)} ${ch[1]} não encontrado em <code>./data/${P.version}.json</code>.</p>`;
+          return;
+        }
+        box.innerHTML = verses.map(([v, t]) => `<p class="verse"><sup>${esc(v)}</sup>${esc(t)}</p>`).join("");
+      }).catch(() => {
+        const box = document.getElementById("readerBox");
+        if (box) box.innerHTML = `<p class="muted">Não foi possível abrir <code>./data/${P.version}.json</code> offline.</p>`;
+      });
+    }
 
-    document.getElementById("markReadBtn").addEventListener("click", () => {
-      const key = `${state.book}:${state.chapter}`;
-      state.readChapters[key] = !state.readChapters[key];
-      saveState();
-      renderChapter();
-    });
+    function renderDiary() {
+      const key = `${P.activePlan || "seq365"}-${todayStr(0)}`;
+      appEl.innerHTML = topbar() + `
+        <div class="card">
+          <span class="tag ok">Meu Diário</span>
+          <h2 style="font-family:var(--font-serif);font-size:23px;margin-top:8px">Anotações e oração</h2>
+          <p class="muted" style="font-size:13px;margin:4px 0 10px">Registre o que Deus falou com você na leitura de hoje.</p>
+          <textarea id="noteArea" placeholder="Escreva aqui...">${esc(P.notes[key] || "")}</textarea>
+          <button class="btn gold" style="margin-top:10px" data-save-note="${esc(key)}">Salvar anotação</button>
+        </div>
+      `;
+      barEl.innerHTML = "";
+      renderNav();
+    }
 
-    document.getElementById("syncOfflineBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("syncOfflineBtn");
-      btn.disabled = true;
-      btn.textContent = "Baixando...";
-      try {
-        await Promise.all([
-          loadVersionData("ARC", true),
-          loadVersionData("NVI", true)
-        ]);
-        btn.textContent = "Atualizado";
-      } catch {
-        btn.textContent = "Tentar de novo";
-      } finally {
-        btn.disabled = false;
-        setTimeout(() => { btn.textContent = "Baixar ARC/NVI"; }, 1800);
-        renderChapter();
-      }
-    });
+    function renderNav() {
+      navEl.innerHTML = `
+        <button class="${S.tab === "home" ? "active" : ""}" data-tab="home">Hoje</button>
+        <button class="${S.tab === "diary" ? "active" : ""}" data-tab="diary">Diário</button>
+      `;
+    }
 
-    document.querySelectorAll(".tabs button").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    function render() {
+      applyTheme();
+      if (S.playing) return renderReader();
+      if (S.tab === "diary") return renderDiary();
+      return renderHome();
+    }
 
-    document.getElementById("closeSheetBtn").addEventListener("click", () => {
-      document.getElementById("verseSheet").classList.remove("open");
-    });
-
-    document.querySelectorAll("[data-hl]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!activeVerse) return;
-        const hlKey = `${state.version}:${state.book}:${state.chapter}:${activeVerse}`;
-        const val = btn.dataset.hl;
-        if (val) state.highlights[hlKey] = val;
-        else delete state.highlights[hlKey];
+    document.addEventListener("change", (e) => {
+      if (e.target.id === "verSel") {
+        P.version = e.target.value;
         saveState();
-        document.getElementById("verseSheet").classList.remove("open");
-        renderChapter();
-      });
+        render();
+      }
     });
 
-    document.getElementById("copyVerseBtn").addEventListener("click", async () => {
-      if (!activeVerse) return;
-      const text = state.version === "NVI"
-        ? document.getElementById("compareNvi").textContent
-        : document.getElementById("compareArc").textContent;
-      const payload = `${state.book} ${state.chapter}:${activeVerse} (${state.version}) — ${text}`;
-      try { await navigator.clipboard.writeText(payload); } catch {}
-    });
-
-    document.getElementById("sendToJournalBtn").addEventListener("click", () => {
-      if (!activeVerse) return;
-      const text = state.version === "NVI"
-        ? document.getElementById("compareNvi").textContent
-        : document.getElementById("compareArc").textContent;
-      state.journal.unshift({
-        ref: `${state.book} ${state.chapter}:${activeVerse} (${state.version})`,
-        text,
-        date: new Date().toLocaleDateString("pt-BR")
-      });
-      saveState();
-      document.getElementById("verseSheet").classList.remove("open");
-      switchTab("journal");
-    });
-
-    document.getElementById("saveJournalBtn").addEventListener("click", () => {
-      const input = document.getElementById("journalInput");
-      const text = input.value.trim();
-      if (!text) return;
-      state.journal.unshift({
-        ref: `${state.book} ${state.chapter}`,
-        text,
-        date: new Date().toLocaleDateString("pt-BR")
-      });
-      input.value = "";
-      saveState();
-      renderJournal();
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.dataset.themeToggle) {
+        P.theme = P.theme === "dark" ? "light" : "dark";
+        saveState();
+        render();
+        return;
+      }
+      if (btn.dataset.selectPlan) {
+        P.activePlan = btn.dataset.selectPlan;
+        getPlanProgress(P.activePlan);
+        S.choosePlan = false;
+        S.tab = "home";
+        saveState();
+        render();
+        return;
+      }
+      if (btn.dataset.cancelPlan) { S.choosePlan = false; render(); return; }
+      if (btn.dataset.choosePlan) { S.choosePlan = true; render(); return; }
+      if (btn.dataset.tab) { S.tab = btn.dataset.tab; render(); return; }
+      if (btn.dataset.startDay) {
+        const plan = getPlan(P.activePlan);
+        const pr = getPlanProgress(plan.id);
+        S.L = chaptersForDay(plan, pr.dia);
+        S.i = Math.min(pr.chIndex, Math.max(0, S.L.length - 1));
+        S.playing = true;
+        render();
+        return;
+      }
+      if (btn.dataset.chStep) {
+        const delta = Number(btn.dataset.chStep);
+        const cur = S.L[S.i] || [0, 1];
+        const nextCh = Math.min(B[cur[0]][1], Math.max(1, cur[1] + delta));
+        S.L[S.i] = [cur[0], nextCh];
+        render();
+        return;
+      }
+      if (btn.dataset.nextCh) {
+        const plan = getPlan(P.activePlan);
+        const pr = getPlanProgress(plan.id);
+        const today = todayStr(0);
+        if (P.ult !== today) {
+          P.seq = P.ult === todayStr(-1) ? P.seq + 1 : 1;
+          P.ult = today;
+        }
+        P.xp += 15;
+        pr.chIndex += 1;
+        if (pr.chIndex >= chaptersForDay(plan, pr.dia).length) {
+          pr.dia = Math.min(plan.days, pr.dia + 1);
+          pr.chIndex = 0;
+          S.playing = false;
+          confetti("📖");
+        } else if (S.i + 1 < S.L.length) {
+          S.i += 1;
+          toast("Capítulo salvo (+15 XP)");
+        } else {
+          S.playing = false;
+        }
+        saveState();
+        render();
+        return;
+      }
+      if (btn.dataset.saveNote) {
+        const area = document.getElementById("noteArea");
+        P.notes[btn.dataset.saveNote] = area ? area.value : "";
+        saveState();
+        toast("Anotação salva!");
+      }
     });
 
     if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
-
-    refreshOfflineBadge();
-    renderChapter();
+    autoLoadLocalBibleJSON();
+    render();
   </script>
   <script src="./jornada.js"></script>
 </body>
