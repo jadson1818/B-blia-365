@@ -5,7 +5,7 @@
 <title>Luz Diária · Bíblia em 1 Ano</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#172038">
+<meta name="theme-color" content="#1F4D36">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -311,10 +311,10 @@ select:focus,input:focus,textarea:focus{border-color:var(--teal)}
 body{background:var(--bg);padding-top:0;user-select:none;overscroll-behavior-y:none}
 .reader-box,.item-card,input,textarea{user-select:text}
 main{padding-top:0}
-.topbar{position:sticky;top:0;z-index:20;margin:0 -16px 18px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:#172038;color:#fff;border-radius:0 0 22px 22px;box-shadow:0 8px 20px -12px rgba(10,15,30,.6)}
-.brand-mark{background:linear-gradient(160deg,#FFD57A,#E79B24);color:#172038;box-shadow:0 0 22px rgba(255,196,80,.45);border-radius:12px}
+.topbar{position:sticky;top:0;z-index:20;margin:0 -16px 18px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:#1F4D36;color:#fff;border-bottom:3px solid #E9A52F;border-radius:0 0 22px 22px;box-shadow:0 8px 20px -12px rgba(10,15,30,.6)}
+.brand-mark{background:linear-gradient(160deg,#FFD57A,#E79B24);color:#1F4D36;box-shadow:0 0 22px rgba(255,196,80,.45);border-radius:12px}
 .brand-txt b{font:700 19px var(--font-serif)}
-.brand-txt small{color:#B7C0DA}
+.brand-txt small{color:#F6D58E}
 .topbar .icon-btn{background:rgba(255,255,255,.1);border:0;color:#fff;width:42px;height:42px;border-radius:50%;box-shadow:none}
 svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .hero{text-align:left}.hero p{margin:0}
@@ -331,6 +331,9 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .nav-bottom button.active span{background:var(--gold-soft);color:var(--gold)}
 :focus-visible{outline:2px solid #E9A52F;outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* cores da logo */
+:root:not([data-theme="dark"]){--bg:#FBF7EC;--bg-soft:#F3ECDA;--card:#FFFDF8;--ink:#173527;--mute:#5F6B5F;--line:#E8DEC4;--gold:#9C5F08;--gold-soft:#FCEBC4;--sage:#1F5C3F;--sage-soft:#E4F0E6}
+:root[data-theme="dark"]{--bg:#0D1A13;--bg-soft:#1C3025;--card:#14251C;--ink:#F6F1E2;--mute:#A8B5A8;--line:#2A4133;--gold:#F0B440;--gold-soft:rgba(240,180,64,.16);--sage:#6CC493}
 </style>
 </head>
 <body>
