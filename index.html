@@ -1,1402 +1,623 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<title>Luz Diária · Bíblia em 1 Ano</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#C58B1E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#FAF8F3;
-  --bg-soft:#F2EEE4;
-  --card:#FFFFFF;
-  --ink:#1F2937;
-  --mute:#64748B;
-  --line:#E5DFD3;
-  --gold:#C58B1E;
-  --gold-soft:#FDF3DF;
-  --sage:#2F7D63;
-  --sage-soft:#E6F4EE;
-  --teal:#1D6F8A;
-  --teal-soft:#E6F2F6;
-  --bad:#C84B58;
-  --bad-soft:#FDECEF;
-  --shadow:0 10px 30px rgba(31,41,55,.06);
-  --shadow-sm:0 4px 14px rgba(31,41,55,.05);
-  --radius:22px;
-  --font-sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-serif:"Lora",Georgia,serif;
-  --reader-size:18px;
-}
-:root[data-theme="dark"]{
-  --bg:#16181D;
-  --bg-soft:#1E2128;
-  --card:#21252D;
-  --ink:#F1F5F9;
-  --mute:#94A3B8;
-  --line:#323845;
-  --gold:#E5B24C;
-  --gold-soft:rgba(229,178,76,.14);
-  --sage:#4BB58E;
-  --sage-soft:rgba(75,181,142,.15);
-  --teal:#57B2D0;
-  --teal-soft:rgba(87,178,208,.15);
-  --bad:#F07482;
-  --bad-soft:rgba(240,116,130,.15);
-  --shadow:0 12px 34px rgba(0,0,0,.35);
-  --shadow-sm:0 4px 14px rgba(0,0,0,.24);
-}
-*{box-sizing:border-box}
-html,body{margin:0;padding:0;min-height:100vh}
-body{
-  background:radial-gradient(circle at 12% 0%,rgba(197,139,30,.09),transparent 36%),
-             radial-gradient(circle at 92% 18%,rgba(47,125,99,.07),transparent 32%),
-             var(--bg);
-  color:var(--ink);
-  font:500 16px/1.5 var(--font-sans);
-  -webkit-font-smoothing:antialiased;
-  padding-top:env(safe-area-inset-top,0px);
-}
-button,select,input,textarea{font-family:inherit}
-button{-webkit-tap-highlight-color:transparent;cursor:pointer}
-main{max-width:580px;margin:0 auto;padding:18px 16px 118px}
-h1,h2,h3{margin:0;line-height:1.18;font-weight:800;letter-spacing:-.02em}
-p{margin:0}
-
-/* Top bar */
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:16px;
-}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-mark{
-  width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--gold),#E6B655);
-  color:#fff;font-size:20px;box-shadow:0 6px 16px rgba(197,139,30,.28);
-}
-.brand-txt b{display:block;font-size:15px;letter-spacing:-.01em}
-.brand-txt small{display:block;font-size:12px;color:var(--mute);font-weight:600}
-.icon-row{display:flex;align-items:center;gap:6px}
-.icon-btn{
-  border:1px solid var(--line);background:var(--card);color:var(--ink);
-  border-radius:12px;height:38px;min-width:38px;padding:0 10px;
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  font-size:13px;font-weight:700;box-shadow:var(--shadow-sm);
-  transition:transform .12s,border-color .15s;
-}
-.icon-btn:active{transform:scale(.95)}
-.offline-badge{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;
-  background:var(--sage-soft);color:var(--sage);border:1px solid color-mix(in srgb,var(--sage) 25%,transparent);
-}
-.offline-badge.warn{background:var(--gold-soft);color:var(--gold);border-color:color-mix(in srgb,var(--gold) 25%,transparent)}
-
-/* Hero & Plan Selector */
-.hero{text-align:center;margin:10px 0 22px}
-.hero h1{font-size:clamp(26px,6.5vw,34px);margin-bottom:8px}
-.hero p{color:var(--mute);font-size:15px;max-width:410px;margin:0 auto}
-
-.plan-grid{display:grid;gap:12px;margin-top:16px}
-.plan-card{
-  display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;
-  background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
-  padding:16px;box-shadow:var(--shadow-sm);color:var(--ink);
-  transition:transform .14s,border-color .16s,box-shadow .16s;
-}
-.plan-card:hover{border-color:var(--gold)}
-.plan-card:active{transform:scale(.985)}
-.plan-card.active{border-color:var(--sage);background:linear-gradient(180deg,var(--card),var(--sage-soft))}
-.plan-ico{
-  flex:0 0 48px;height:48px;border-radius:16px;display:grid;place-items:center;
-  font-size:24px;background:var(--bg-soft);
-}
-.plan-info{flex:1;min-width:0}
-.plan-info b{display:block;font-size:16px;margin-bottom:2px}
-.plan-info small{display:block;color:var(--mute);font-size:13px;line-height:1.45}
-.plan-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-.tag{
-  font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;
-  background:var(--bg-soft);color:var(--mute);
-}
-.tag.gold{background:var(--gold-soft);color:var(--gold)}
-.tag.sage{background:var(--sage-soft);color:var(--sage)}
-.tag.teal{background:var(--teal-soft);color:var(--teal)}
-
-/* Cards & Stats */
-.card{
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:18px;box-shadow:var(--shadow);margin-bottom:14px;
-}
-.hud{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-.pill{
-  display:inline-flex;align-items:center;gap:5px;
-  background:var(--card);border:1px solid var(--line);border-radius:99px;
-  padding:6px 12px;font-size:13px;font-weight:800;box-shadow:var(--shadow-sm);
-}
-.xpbar{height:10px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
-.xpbar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),#E8B952);transition:width .45s ease}
-.progress-hero{
-  display:flex;align-items:center;gap:16px;
-}
-.ring-wrap{position:relative;width:88px;height:88px;flex:0 0 88px}
-.ring-wrap svg{width:88px;height:88px;transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:var(--bg-soft);stroke-width:8}
-.ring-fg{fill:none;stroke:var(--sage);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .55s ease}
-.ring-txt{
-  position:absolute;inset:0;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;line-height:1;
-}
-.ring-txt b{font-size:19px}
-.ring-txt small{font-size:10px;color:var(--mute);font-weight:700;margin-top:2px}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.stat-box{
-  background:var(--bg-soft);border-radius:14px;padding:10px 8px;text-align:center;
-}
-.stat-box b{display:block;font-size:17px;color:var(--ink)}
-.stat-box span{font-size:11px;color:var(--mute);font-weight:600}
-
-/* Buttons */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  width:100%;border:0;border-radius:15px;min-height:50px;padding:12px 16px;
-  font-size:15px;font-weight:800;color:#fff;
-  background:var(--sage);box-shadow:0 6px 16px rgba(47,125,99,.22);
-  transition:transform .12s,filter .15s;
-}
-.btn:active{transform:scale(.98)}
-.btn.gold{background:var(--gold);box-shadow:0 6px 16px rgba(197,139,30,.24)}
-.btn.teal{background:var(--teal);box-shadow:0 6px 16px rgba(29,111,138,.22)}
-.btn.bad{background:var(--bad);box-shadow:0 6px 16px rgba(200,75,88,.2)}
-.btn.soft{
-  background:var(--bg-soft);color:var(--ink);box-shadow:none;
-  border:1px solid var(--line);
-}
-.btn.sm{min-height:40px;padding:8px 12px;font-size:13px;border-radius:12px;width:auto}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-.back{
-  border:0;background:none;color:var(--mute);font-size:14px;font-weight:700;
-  padding:4px 0;margin-bottom:8px;display:inline-flex;align-items:center;gap:4px;
-}
-
-/* Reading Path */
-.path{display:flex;align-items:center;justify-content:center;gap:0;margin:8px 0 16px;flex-wrap:wrap}
-.node{
-  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
-  font-size:14px;font-weight:800;background:var(--card);
-  border:2px solid var(--line);color:var(--mute);
-}
-.node.done{background:var(--sage);border-color:var(--sage);color:#fff}
-.node.cur{background:var(--gold);border-color:var(--gold);color:#fff;box-shadow:0 0 0 5px var(--gold-soft)}
-.link{width:20px;height:4px;background:var(--line);border-radius:2px}
-.link.done{background:var(--sage)}
-
-/* Reader */
-.reader-toolbar{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  margin-bottom:10px;
-}
-.reader-box{
-  background:var(--card);border:1px solid var(--line);border-radius:20px;
-  padding:18px;max-height:54vh;overflow:auto;
-  font-family:var(--font-serif);font-size:var(--reader-size);line-height:1.85;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.4);
-}
-.reader-box.full{max-height:none}
-.verse{
-  padding:5px 8px;margin:0 -8px 8px;border-radius:10px;
-  cursor:pointer;transition:background .15s;
-}
-.verse:hover{background:var(--bg-soft)}
-.verse.fav{background:var(--gold-soft);box-shadow:inset 3px 0 0 var(--gold)}
-.vnum{
-  font:800 11px var(--font-sans);color:var(--gold);
-  margin-right:6px;vertical-align:super;
-}
-.notice{
-  padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.5;
-  background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);
-  color:var(--ink);
-}
-.notice.sage{
-  background:var(--sage-soft);
-  border-color:color-mix(in srgb,var(--sage) 28%,transparent);
-}
-.notice.teal{
-  background:var(--teal-soft);
-  border-color:color-mix(in srgb,var(--teal) 28%,transparent);
-}
-select,input,textarea{
-  width:100%;background:var(--card);color:var(--ink);
-  border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;
-  font-size:14px;outline:none;
-}
-select:focus,input:focus,textarea:focus{border-color:var(--teal)}
-.lib-grid{display:grid;grid-template-columns:1fr 100px 92px;gap:8px;margin-bottom:10px}
-@media(max-width:420px){.lib-grid{grid-template-columns:1fr 88px}.lib-grid .ver-sel{grid-column:1 / -1}}
-
-/* Quiz */
-.opt{
-  display:block;width:100%;text-align:left;
-  background:var(--card);color:var(--ink);border:1.5px solid var(--line);
-  border-radius:14px;padding:13px 14px;margin-bottom:9px;
-  font-size:15px;font-weight:600;line-height:1.4;
-  transition:border-color .14s,background .14s,transform .1s;
-}
-.opt:active{transform:scale(.99)}
-.opt.right{border-color:var(--sage);background:var(--sage-soft);color:var(--sage)}
-.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
-
-/* Bottom feedback bar */
-.bar{
-  position:fixed;left:0;right:0;bottom:0;z-index:40;
-  padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));
-  background:var(--card);border-top:1px solid var(--line);
-  box-shadow:0 -10px 28px rgba(0,0,0,.1);
-  animation:up .2s ease;
-}
-.bar.ok{background:var(--sage-soft);border-top-color:var(--sage)}
-.bar.bad{background:var(--bad-soft);border-top-color:var(--bad)}
-.bar .in{max-width:580px;margin:0 auto}
-.bar h3{font-size:18px;margin-bottom:2px}
-.bar p{font-size:13px;color:var(--mute);margin-bottom:10px}
-@keyframes up{from{transform:translateY(100%)}}
-
-/* Bottom Nav */
-.nav-bottom{
-  position:fixed;left:0;right:0;bottom:0;z-index:25;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
-  background:color-mix(in srgb,var(--card) 94%,transparent);
-  border-top:1px solid var(--line);backdrop-filter:blur(14px);
-}
-.nav-bottom button{
-  border:0;background:transparent;color:var(--mute);
-  border-radius:12px;padding:7px 2px;font-size:11px;font-weight:700;
-  min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-}
-.nav-bottom button span{font-size:19px;line-height:1}
-.nav-bottom button.active{color:var(--sage);background:var(--sage-soft)}
-
-/* Journal & Offline list */
-.item-card{
-  background:var(--bg-soft);border-radius:14px;padding:12px 14px;margin-bottom:9px;
-}
-.item-card small{display:block;color:var(--mute);font-size:12px;font-weight:700;margin-bottom:4px}
-.section-title{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin:18px 0 10px;
-}
-.section-title h2{font-size:17px}
-.muted{color:var(--mute)}
-.fx{position:fixed;pointer-events:none;font-size:22px;z-index:50;animation:fly .9s ease-out forwards}
-@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
-.modal-backdrop{
-  position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.5);
-  display:flex;align-items:flex-end;justify-content:center;padding:16px;
-}
-.modal-sheet{
-  width:100%;max-width:540px;max-height:86vh;overflow:auto;
-  background:var(--card);border:1px solid var(--line);border-radius:24px;
-  padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#B87D14" />
+  <title>Luz Diária — Bíblia 365</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --surface: #FFFFFF;
+      --surface-soft: #F3EFE4;
+      --text: #1F1D19;
+      --muted: #665F53;
+      --accent: #B87D14;
+      --accent-soft: rgba(184, 125, 20, 0.12);
+      --border: #E5DEC9;
+      --ok: #1E7A4B;
+      --hl-gold: #FFF1B8;
+      --hl-green: #DDF5E6;
+      --hl-blue: #E2EEFF;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(250, 248, 243, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge.ok { color: var(--ok); border-color: rgba(30, 122, 75, 0.28); background: #EDF9F2; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    button, select, textarea {
+      font: inherit;
+      color: var(--text);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .progress-bar {
+      height: 7px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .verse {
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      line-height: 1.65;
+      margin-bottom: 4px;
+    }
+    .verse:hover { background: var(--surface-soft); }
+    .verse.hl-gold { background: var(--hl-gold); }
+    .verse.hl-green { background: var(--hl-green); }
+    .verse.hl-blue { background: var(--hl-blue); }
+    .verse-num {
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.82rem;
+      margin-right: 6px;
+    }
+    .tabs {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      z-index: 30;
+    }
+    .tabs button {
+      border: 0;
+      background: transparent;
+      padding: 12px 6px;
+      cursor: pointer;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .tabs button.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.42);
+      display: none;
+      align-items: flex-end;
+      z-index: 50;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 20px 20px 0 0;
+      padding: 18px;
+      max-height: 82vh;
+      overflow: auto;
+    }
+    .compare-box {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .compare-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+    }
+  </style>
 </head>
 <body>
-<main id="app"></main>
-<div id="bar"></div>
-<div id="modal"></div>
-<input type="file" id="json-file-input" accept=".json,application/json" style="display:none">
+  <header>
+    <div class="top-row">
+      <div class="brand">
+        <span>📖 Luz Diária</span>
+        <span id="offlineStatsBadge" class="badge">Offline: verificando...</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select id="versionSelect" aria-label="Versão da Bíblia">
+          <option value="ARC">ARC</option>
+          <option value="NVI">NVI</option>
+        </select>
+        <button id="syncOfflineBtn" class="btn" type="button">Baixar ARC/NVI</button>
+      </div>
+    </div>
+    <div class="controls">
+      <select id="bookSelect"></select>
+      <select id="chapterSelect"></select>
+      <button id="markReadBtn" class="btn primary" type="button">Marcar lido</button>
+    </div>
+  </header>
 
-<script>
-/* =========================================================
-   1. CATÁLOGO DOS 66 LIVROS (1.189 capítulos)
-   ========================================================= */
-var B = [
-  ["Gênesis",50],["Êxodo",40],["Levítico",27],["Números",36],["Deuteronômio",34],
-  ["Josué",24],["Juízes",21],["Rute",4],["1 Samuel",31],["2 Samuel",24],
-  ["1 Reis",22],["2 Reis",25],["1 Crônicas",29],["2 Crônicas",36],["Esdras",10],
-  ["Neemias",13],["Ester",10],["Jó",42],["Salmos",150],["Provérbios",31],
-  ["Eclesiastes",12],["Cantares",8],["Isaías",66],["Jeremias",52],["Lamentações",5],
-  ["Ezequiel",48],["Daniel",12],["Oseias",14],["Joel",3],["Amós",9],
-  ["Obadias",1],["Jonas",4],["Miqueias",7],["Naum",3],["Habacuque",3],
-  ["Sofonias",3],["Ageu",2],["Zacarias",14],["Malaquias",4],
-  ["Mateus",28],["Marcos",16],["Lucas",24],["João",21],["Atos",28],
-  ["Romanos",16],["1 Coríntios",16],["2 Coríntios",13],["Gálatas",6],["Efésios",6],
-  ["Filipenses",4],["Colossenses",4],["1 Tessalonicenses",5],["2 Tessalonicenses",3],
-  ["1 Timóteo",6],["2 Timóteo",4],["Tito",3],["Filemom",1],["Hebreus",13],
-  ["Tiago",5],["1 Pedro",5],["2 Pedro",3],["1 João",5],["2 João",1],
-  ["3 João",1],["Judas",1],["Apocalipse",22]
-];
+  <main>
+    <section id="tab-bible">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong id="chapterHeading">Carregando...</strong>
+          <span id="readStatusText" class="badge">Pendente</span>
+        </div>
+        <div class="progress-bar"><div id="dayProgressFill" class="progress-fill"></div></div>
+      </div>
+      <div id="versesContainer" class="card"></div>
+    </section>
 
-var BOOK_IDX = {};
-B.forEach(function(b, i){ BOOK_IDX[b[0]] = i; });
+    <section id="tab-journey" hidden>
+      <div id="journeyMount"></div>
+    </section>
 
-/* =========================================================
-   2. PLANOS DE LEITURA
-   ========================================================= */
-function expandBooks(names){
-  var out = [];
-  names.forEach(function(name){
-    var idx = BOOK_IDX[name];
-    if(idx === undefined) return;
-    for(var c = 1; c <= B[idx][1]; c++) out.push([idx, c]);
-  });
-  return out;
-}
-function buildSequential(){
-  var out = [];
-  B.forEach(function(b, i){ for(var c=1; c<=b[1]; c++) out.push([i, c]); });
-  return out;
-}
-function buildChronological(){
-  var order = [
-    "Gênesis","Jó","Êxodo","Levítico","Números","Deuteronômio",
-    "Josué","Juízes","Rute","1 Samuel","2 Samuel","Salmos","1 Reis",
-    "1 Crônicas","Provérbios","Eclesiastes","Cantares","2 Reis","2 Crônicas",
-    "Obadias","Joel","Jonas","Amós","Oseias","Miqueias","Isaías","Naum",
-    "Sofonias","Habacuque","Jeremias","Lamentações","Ezequiel","Daniel",
-    "Esdras","Ageu","Zacarias","Ester","Neemias","Malaquias",
-    "Lucas","Mateus","Marcos","João","Atos","Tiago","Gálatas",
-    "1 Tessalonicenses","2 Tessalonicenses","1 Coríntios","2 Coríntios","Romanos",
-    "Efésios","Colossenses","Filemom","Filipenses","1 Timóteo","Tito","1 Pedro",
-    "2 Pedro","2 Timóteo","Hebreus","Judas","1 João","2 João","3 João","Apocalipse"
-  ];
-  return expandBooks(order);
-}
-function buildNTSalms(){
-  var nt = B.slice(39).map(function(b){ return b[0]; });
-  return expandBooks(["Salmos"].concat(nt));
-}
-function buildGospelsActs(){
-  return expandBooks(["Mateus","Marcos","Lucas","João","Atos"]);
-}
-function buildMixed(){
-  var at = expandBooks(B.slice(0,17).concat(B.slice(19,39)).map(function(b){return b[0];}));
-  var nt = expandBooks(B.slice(39).map(function(b){return b[0];}));
-  var sl = expandBooks(["Salmos"]);
-  var out = [], ia=0, in_=0, is=0;
-  while(ia < at.length || in_ < nt.length || is < sl.length){
-    if(ia < at.length) out.push(at[ia++]);
-    if(ia < at.length) out.push(at[ia++]);
-    if(in_ < nt.length) out.push(nt[in_++]);
-    if(is < sl.length) out.push(sl[is++]);
-  }
-  return out;
-}
+    <section id="tab-journal" hidden>
+      <div class="card">
+        <h3>Diário de Oração e Estudo</h3>
+        <textarea id="journalInput" rows="4" style="width:100%;border:1px solid var(--border);border-radius:10px;padding:10px;" placeholder="Registre uma aplicação ou oração..."></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button id="saveJournalBtn" class="btn primary" type="button">Salvar nota</button>
+        </div>
+      </div>
+      <div id="journalList"></div>
+    </section>
+  </main>
 
-var PLANS = [
-  { id:"sequencia", title:"Sequência (Clássico)", icon:"📜", days:365, tag:"66 livros", desc:"De Gênesis a Apocalipse na ordem tradicional da Bíblia.", chapters:buildSequential() },
-  { id:"cronologico", title:"Ordem Cronológica", icon:"⏳", days:365, tag:"Linha do tempo", desc:"Livros organizados na sequência histórica dos acontecimentos e cartas.", chapters:buildChronological() },
-  { id:"nt_salmos", title:"Novo Testamento + Salmos", icon:"✨", days:365, tag:"Devocional", desc:"Leitura diária leve combinando os 150 Salmos e todo o Novo Testamento.", chapters:buildNTSalms() },
-  { id:"evangelhos_atos", title:"Evangelhos e Atos", icon:"🕊️", days:90, tag:"90 dias", desc:"Foco direto na vida de Jesus e no nascimento da igreja primitiva.", chapters:buildGospelsActs() },
-  { id:"misto", title:"Misto (AT + NT + Salmos)", icon:"🧭", days:365, tag:"Equilibrado", desc:"Todo dia você lê um pouco do Antigo, do Novo Testamento e Salmos.", chapters:buildMixed() }
-];
+  <div id="verseSheet" class="sheet-backdrop" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="sheetTitle">Versículo</strong>
+        <button id="closeSheetBtn" class="btn" type="button">Fechar</button>
+      </div>
+      <div class="compare-box">
+        <div class="compare-item">
+          <small><strong>ARC</strong></small>
+          <p id="compareArc" style="margin:6px 0 0;"></p>
+        </div>
+        <div class="compare-item">
+          <small><strong>NVI</strong></small>
+          <p id="compareNvi" style="margin:6px 0 0;"></p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn" data-hl="hl-gold" type="button">Destacar Dourado</button>
+        <button class="btn" data-hl="hl-green" type="button">Destacar Verde</button>
+        <button class="btn" data-hl="hl-blue" type="button">Destacar Azul</button>
+        <button class="btn" data-hl="" type="button">Limpar</button>
+        <button id="copyVerseBtn" class="btn" type="button">Copiar</button>
+        <button id="sendToJournalBtn" class="btn primary" type="button">Enviar ao Diário</button>
+      </div>
+    </div>
+  </div>
 
-function getPlan(id){
-  return PLANS.find(function(p){ return p.id === id; }) || PLANS[0];
-}
+  <nav class="tabs">
+    <button data-tab="bible" class="active" type="button">Bíblia</button>
+    <button data-tab="journey" type="button">Jornada 365</button>
+    <button data-tab="journal" type="button">Diário</button>
+  </nav>
 
-/* =========================================================
-   3. BANCO DE PERGUNTAS (Q)
-   ========================================================= */
-var Q = {
-  "Gênesis 1":["O que Deus criou no sexto dia?",["O sol, a lua e as estrelas","As aves e os peixes","Os animais da terra e o ser humano","As plantas e as árvores"],2],
-  "Gênesis 2":["Do que o homem foi formado?",["Do pó da terra","Das águas do rio","De uma rocha do jardim","Da luz do primeiro dia"],0],
-  "Gênesis 3":["O que a serpente levou Eva a fazer?",["Sair do jardim sozinha","Comer o fruto da árvore proibida","Dar nome aos animais","Plantar uma nova árvore"],1],
-  "Êxodo 1":["Quem ordenou lançar os meninos hebreus no rio?",["O faraó","Aarão","Os sacerdotes","Jetro"],0],
-  "Êxodo 2":["Quem encontrou o bebê Moisés no cesto?",["Uma serva hebreia","A filha do faraó","A mulher de Jetro","Os soldados"],1],
-  "Êxodo 3":["Como Deus apareceu a Moisés?",["Numa tempestade de areia","Numa nuvem sobre o mar","Num sonho durante a noite","Numa sarça que ardia sem se consumir"],3],
-  "João 1":["Como João Batista apresentou Jesus?",["Como o Cordeiro de Deus","Como o novo profeta","Como o rei de Israel","Como o grande mestre"],0],
-  "João 2":["Qual foi o primeiro sinal de Jesus em Caná?",["Curou um cego","Multiplicou os pães","Transformou água em vinho","Andou sobre as águas"],2],
-  "João 3":["Quem visitou Jesus durante a noite?",["Zaqueu","Nicodemos","José de Arimateia","Pilatos"],1]
-};
-function add(l, s, a){
-  a.forEach(function(x, k){
-    var c = s + k, p = (c * 5 + 2) % 4, o = x.slice(1), r = o.shift();
-    o.splice(p, 0, r);
-    Q[l + " " + c] = [x[0], o, p];
-  });
-}
-function addc(l, a){
-  a.forEach(function(x){
-    var c = x[0], p = (c * 5 + 2) % 4, o = x.slice(2), r = o.shift();
-    o.splice(p, 0, r);
-    Q[l + " " + c] = [x[1], o, p];
-  });
-}
-add("Gênesis",4,[
-  ["Quem matou Abel?","Caim","Sete","Lameque","Enoque"],
-  ["Quem foi levado por Deus sem passar pela morte?","Enoque","Matusalém","Lameque","Sete"],
-  ["O que Deus mandou Noé construir?","Uma arca","Uma torre","Um templo","Uma muralha"]
-]);
-add("Mateus",1,[
-  ["Que nome o anjo mandou dar ao filho de Maria?","Jesus","João","Elias","Davi"],
-  ["Quem seguiu a estrela até encontrar Jesus?","Magos do Oriente","Pastores de Belém","Soldados romanos","Escribas do templo"],
-  ["O que aconteceu quando Jesus foi batizado?","O Espírito desceu como pomba e uma voz falou do céu","Uma estrela caiu sobre o Jordão","Moisés apareceu ao lado dele","O rio parou de correr"]
-]);
-addc("Salmos",[
-  [1,"Com o que o Salmo 1 compara quem ama a lei do Senhor?","Uma árvore plantada junto a ribeiros","Uma rocha no deserto","Uma ave nos céus","Uma lâmpada na noite"],
-  [23,"Como o Salmo 23 descreve o Senhor?","Como pastor","Como guerreiro","Como juiz","Como rei no trono"],
-  [91,"O que o Salmo 91 diz de quem habita no esconderijo do Altíssimo?","Que descansa à sombra do Todo-Poderoso","Que nunca enfrenta desafios","Que nunca precisa trabalhar","Que vive escondido dos amigos"],
-  [121,"De onde vem o socorro do salmista no Salmo 121?","Do Senhor, que fez os céus e a terra","Dos exércitos de Israel","Dos montes em si","Do rei Davi"]
-]);
-var REF = ["Aprendi algo novo sobre Deus","Vi um exemplo de fé ou obediência","Vi um aviso ou uma correção","Vi uma promessa para guardar"];
-var NIV = [[0,"Peregrino","🥾"],[150,"Discípulo","📜"],[600,"Sábio","🕯️"],[1500,"Mestre","🏛️"],[3000,"Guardião da Palavra","👑"]];
+  <script>
+    const DB_NAME = "LuzDiariaBibleDB";
+    const STORE_NAME = "bibles";
+    const STORAGE_KEY = "luz_diaria_state_v1";
 
-/* =========================================================
-   4. PACOTE INICIAL EMBUTIDO OFFLINE (semente leve)
-   Permite testar leitura offline imediatamente mesmo sem internet
-   ========================================================= */
-var SEED_BIBLE = {
-  "ARC": {
-    "Gênesis": {
-      "1": {
-        "1":"No princípio, criou Deus os céus e a terra.",
-        "2":"E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
-        "3":"E disse Deus: Haja luz. E houve luz.",
-        "4":"E viu Deus que era boa a luz; e fez Deus separação entre a luz e as trevas.",
-        "5":"E Deus chamou à luz Dia; e às trevas chamou Noite. E foi a tarde e a manhã: o dia primeiro.",
-        "6":"E disse Deus: Haja uma expansão no meio das águas, e haja separação entre águas e águas.",
-        "7":"E fez Deus a expansão e fez separação entre as águas que estavam debaixo da expansão e as águas que estavam sobre a expansão. E assim foi.",
-        "8":"E chamou Deus à expansão Céus; e foi a tarde e a manhã: o dia segundo."
-      }
-    },
-    "Salmos": {
-      "1": {
-        "1":"Bem-aventurado o varão que não anda segundo o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores.",
-        "2":"Antes, tem o seu prazer na lei do Senhor, e na sua lei medita de dia e de noite.",
-        "3":"Pois será como a árvore plantada junto a ribeiros de águas, a qual dá o seu fruto na estação própria, e cujas folhas não caem, e tudo quanto fizer prosperará.",
-        "4":"Não são assim os ímpios; mas são como a moinha que o vento espalha.",
-        "5":"Pelo que os ímpios não subsistirão no juízo, nem os pecadores na congregação dos justos.",
-        "6":"Porque o Senhor conhece o caminho dos justos; mas o caminho dos ímpios perecerá."
-      },
-      "23": {
-        "1":"O Senhor é o meu pastor; nada me faltará.",
-        "2":"Deitar-me faz em verdes pastos, guia-me mansamente a águas tranquilas.",
-        "3":"Refrigera a minha alma; guia-me pelas veredas da justiça por amor do seu nome.",
-        "4":"Ainda que eu andasse pelo vale da sombra da morte, não temeria mal algum, porque tu estás comigo; a tua vara e o teu cajado me consolam.",
-        "5":"Preparas uma mesa perante mim na presença dos meus inimigos, unges a minha cabeça com óleo, o meu cálice transborda.",
-        "6":"Certamente que a bondade e a misericórdia me seguirão todos os dias da minha vida; e habitarei na Casa do Senhor por longos dias."
-      },
-      "121": {
-        "1":"Elevo os olhos para os montes: de onde me virá o socorro?",
-        "2":"O meu socorro vem do Senhor, que fez o céu e a terra.",
-        "3":"Não deixará vacilar o teu pé; aquele que te guarda não tosquanejará.",
-        "4":"Eis que não tosquanejará nem dormirá o guarda de Israel.",
-        "5":"O Senhor é quem te guarda; o Senhor é a tua sombra à tua direita.",
-        "6":"O sol não te molestará de dia, nem a lua, de noite.",
-        "7":"O Senhor te guardará de todo mal; guardará a tua alma.",
-        "8":"O Senhor guardará a tua entrada e a tua saída, desde agora e para sempre."
-      }
-    },
-    "João": {
-      "1": {
-        "1":"No princípio, era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.",
-        "2":"Ele estava no princípio com Deus.",
-        "3":"Todas as coisas foram feitas por ele, e sem ele nada do que foi feito se fez.",
-        "4":"Nele, estava a vida e a vida era a luz dos homens;",
-        "5":"e a luz resplandece nas trevas, e as trevas não a compreenderam."
-      }
-    }
-  }
-};
-
-/* =========================================================
-   5. INDEXEDDB OFFLINE (store: chapters)
-   Chave: `${version}|${book}|${chapter}`
-   ========================================================= */
-var DB_NAME = "luz_diaria_offline_db";
-var DB_VER = 1;
-var STORE_NAME = "chapters";
-var dbPromise = null;
-
-function openOfflineDB(){
-  if(dbPromise) return dbPromise;
-  dbPromise = new Promise(function(resolve, reject){
-    if(!window.indexedDB){ reject(new Error("IndexedDB indisponível neste navegador.")); return; }
-    var req = indexedDB.open(DB_NAME, DB_VER);
-    req.onupgradeneeded = function(e){
-      var db = e.target.result;
-      if(!db.objectStoreNames.contains(STORE_NAME)){
-        var os = db.createObjectStore(STORE_NAME, { keyPath: "key" });
-        os.createIndex("version", "version", { unique: false });
-        os.createIndex("book", "book", { unique: false });
-      }
+    const DEFAULT_STATE = {
+      version: "ARC",
+      book: "Gênesis",
+      chapter: 1,
+      readChapters: {},
+      highlights: {},
+      journal: []
     };
-    req.onsuccess = function(){ resolve(req.result); };
-    req.onerror = function(){ reject(req.error || new Error("Erro ao abrir IndexedDB.")); };
-  });
-  return dbPromise;
-}
 
-function makeChapterKey(version, book, chapter){
-  return version + "|" + book + "|" + chapter;
-}
+    const BOOKS = [
+      ["Gênesis", 50], ["Êxodo", 40], ["Levítico", 27], ["Números", 36], ["Deuteronômio", 34],
+      ["Josué", 24], ["Juízes", 21], ["Rute", 4], ["1 Samuel", 31], ["2 Samuel", 24],
+      ["1 Reis", 22], ["2 Reis", 25], ["1 Crônicas", 29], ["2 Crônicas", 36], ["Esdras", 10],
+      ["Neemias", 13], ["Ester", 10], ["Jó", 42], ["Salmos", 150], ["Provérbios", 31],
+      ["Eclesiastes", 12], ["Cantares", 8], ["Isaías", 66], ["Jeremias", 52], ["Lamentações", 5],
+      ["Ezequiel", 48], ["Daniel", 12], ["Oséias", 14], ["Joel", 3], ["Amós", 9],
+      ["Obadias", 1], ["Jonas", 4], ["Miquéias", 7], ["Naum", 3], ["Habacuque", 3],
+      ["Sofonias", 3], ["Ageu", 2], ["Zacarias", 14], ["Malaquias", 4],
+      ["Mateus", 28], ["Marcos", 16], ["Lucas", 24], ["João", 21], ["Atos", 28],
+      ["Romanos", 16], ["1 Coríntios", 16], ["2 Coríntios", 13], ["Gálatas", 6], ["Efésios", 6],
+      ["Filipenses", 4], ["Colossenses", 4], ["1 Tessalonicenses", 5], ["2 Tessalonicenses", 3],
+      ["1 Timóteo", 6], ["2 Timóteo", 4], ["Tito", 3], ["Filemom", 1], ["Hebreus", 13],
+      ["Tiago", 5], ["1 Pedro", 5], ["2 Pedro", 3], ["1 João", 5], ["2 João", 1],
+      ["3 João", 1], ["Judas", 1], ["Apocalipse", 22]
+    ];
 
-function idbGetChapter(version, book, chapter){
-  return openOfflineDB().then(function(db){
-    return new Promise(function(resolve){
-      var tx = db.transaction(STORE_NAME, "readonly");
-      var req = tx.objectStore(STORE_NAME).get(makeChapterKey(version, book, chapter));
-      req.onsuccess = function(){ resolve(req.result || null); };
-      req.onerror = function(){ resolve(null); };
-    });
-  }).catch(function(){ return null; });
-}
+    let state = loadState();
+    let bibleCache = { ARC: null, NVI: null };
+    let activeVerse = null;
 
-function idbPutChapter(record){
-  return openOfflineDB().then(function(db){
-    return new Promise(function(resolve, reject){
-      var tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put(record);
-      tx.oncomplete = function(){ resolve(true); };
-      tx.onerror = function(){ reject(tx.error); };
-    });
-  });
-}
-
-function idbBulkPut(records){
-  return openOfflineDB().then(function(db){
-    return new Promise(function(resolve, reject){
-      var tx = db.transaction(STORE_NAME, "readwrite");
-      var store = tx.objectStore(STORE_NAME);
-      records.forEach(function(rec){ store.put(rec); });
-      tx.oncomplete = function(){ resolve(records.length); };
-      tx.onerror = function(){ reject(tx.error); };
-    });
-  });
-}
-
-function idbGetStats(){
-  return openOfflineDB().then(function(db){
-    return new Promise(function(resolve){
-      var tx = db.transaction(STORE_NAME, "readonly");
-      var store = tx.objectStore(STORE_NAME);
-      var req = store.getAll();
-      req.onsuccess = function(){
-        var rows = req.result || [];
-        var byVer = {};
-        rows.forEach(function(r){ byVer[r.version] = (byVer[r.version] || 0) + 1; });
-        resolve({ total: rows.length, byVersion: byVer });
-      };
-      req.onerror = function(){ resolve({ total: 0, byVersion: {} }); };
-    });
-  }).catch(function(){ return { total: 0, byVersion: {} }; });
-}
-
-function idbClearAll(){
-  return openOfflineDB().then(function(db){
-    return new Promise(function(resolve, reject){
-      var tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).clear();
-      tx.oncomplete = function(){ resolve(true); };
-      tx.onerror = function(){ reject(tx.error); };
-    });
-  });
-}
-
-function seedOfflineDBIfEmpty(){
-  var records = [];
-  Object.keys(SEED_BIBLE).forEach(function(ver){
-    var books = SEED_BIBLE[ver];
-    Object.keys(books).forEach(function(book){
-      var chs = books[book];
-      Object.keys(chs).forEach(function(chNum){
-        records.push({
-          key: makeChapterKey(ver, book, +chNum),
-          version: ver,
-          book: book,
-          chapter: +chNum,
-          verses: chs[chNum],
-          source: "Pacote inicial offline"
-        });
-      });
-    });
-  });
-  return idbGetChapter("ARC", "Gênesis", 1).then(function(found){
-    if(found) return;
-    return idbBulkPut(records);
-  }).catch(function(){});
-}
-
-/* =========================================================
-   6. IMPORTADOR JSON FLEXÍVEL (suporta 3 formatos comuns)
-   ========================================================= */
-function normalizeBookName(raw){
-  if(!raw) return "";
-  var s = String(raw).trim();
-  if(BOOK_IDX[s] !== undefined) return s;
-  var lower = s.toLowerCase();
-  for(var i=0;i<B.length;i++){
-    if(B[i][0].toLowerCase() === lower) return B[i][0];
-  }
-  var aliases = {
-    "genesis":"Gênesis","exodo":"Êxodo","levitico":"Levítico","numeros":"Números",
-    "deuteronomio":"Deuteronômio","josue":"Josué","juizes":"Juízes","salmo":"Salmos",
-    "psalms":"Salmos","proverbios":"Provérbios","joao":"João","john":"João",
-    "mateus":"Mateus","matthew":"Mateus","marcos":"Marcos","mark":"Marcos",
-    "lucas":"Lucas","luke":"Lucas","atos":"Atos","acts":"Atos","romanos":"Romanos",
-    "apocalipse":"Apocalipse","revelation":"Apocalipse"
-  };
-  return aliases[lower] || s;
-}
-
-function parseImportedBibleJSON(data, defaultVersion){
-  var records = [];
-  var ver = (data && data.version) ? String(data.version).toUpperCase() : defaultVersion;
-  if(ver !== "ARC" && ver !== "NVI" && ver !== "ARA" && ver !== "NTLH") ver = defaultVersion;
-
-  // Formato 1: { "Gênesis": { "1": { "1": "texto", ... } } } ou { version, books: { ... } }
-  var root = (data && data.books && typeof data.books === "object" && !Array.isArray(data.books)) ? data.books : data;
-  if(root && !Array.isArray(root) && typeof root === "object"){
-    Object.keys(root).forEach(function(key){
-      if(key === "version" || key === "name" || key === "abbrev") return;
-      var bookVal = root[key];
-      if(!bookVal || typeof bookVal !== "object") return;
-      var bookName = normalizeBookName(key);
-      if(Array.isArray(bookVal)){
-        // Formato 2: array de capítulos, cada capítulo é array de versículos
-        bookVal.forEach(function(chArr, ci){
-          if(!Array.isArray(chArr)) return;
-          var vObj = {};
-          chArr.forEach(function(txt, vi){ if(txt !== undefined && txt !== null) vObj[String(vi+1)] = String(txt); });
-          if(Object.keys(vObj).length){
-            records.push({ key:makeChapterKey(ver,bookName,ci+1), version:ver, book:bookName, chapter:ci+1, verses:vObj, source:"JSON importado" });
-          }
-        });
-      } else {
-        Object.keys(bookVal).forEach(function(chKey){
-          var chVal = bookVal[chKey];
-          var chNum = parseInt(chKey, 10);
-          if(!chNum || !chVal) return;
-          var vObj = {};
-          if(Array.isArray(chVal)){
-            chVal.forEach(function(txt, vi){ if(txt !== undefined && txt !== null) vObj[String(vi+1)] = String(txt); });
-          } else if(typeof chVal === "object"){
-            Object.keys(chVal).forEach(function(vn){ vObj[String(vn)] = String(chVal[vn]); });
-          }
-          if(Object.keys(vObj).length){
-            records.push({ key:makeChapterKey(ver,bookName,chNum), version:ver, book:bookName, chapter:chNum, verses:vObj, source:"JSON importado" });
-          }
-        });
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        const version = raw.version === "NVI" ? "NVI" : "ARC";
+        return { ...DEFAULT_STATE, ...raw, version };
+      } catch {
+        return { ...DEFAULT_STATE };
       }
-    });
-  }
+    }
 
-  // Formato 3: Array estilo thiagobodruk [ { name/abbrev, chapters: [[...]] } ]
-  if(Array.isArray(data)){
-    data.forEach(function(bObj){
-      var bookName = normalizeBookName(bObj.name || bObj.book || bObj.abbrev);
-      if(!bookName || !Array.isArray(bObj.chapters)) return;
-      bObj.chapters.forEach(function(chArr, ci){
-        if(!Array.isArray(chArr)) return;
-        var vObj = {};
-        chArr.forEach(function(txt, vi){ if(txt !== undefined && txt !== null) vObj[String(vi+1)] = String(txt); });
-        if(Object.keys(vObj).length){
-          records.push({ key:makeChapterKey(ver,bookName,ci+1), version:ver, book:bookName, chapter:ci+1, verses:vObj, source:"JSON importado" });
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          if (!req.result.objectStoreNames.contains(STORE_NAME)) {
+            req.result.createObjectStore(STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbSet(key, value) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function idbGet(key) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function normalizeBibleData(json) {
+      if (!json) return null;
+      if (Array.isArray(json)) {
+        const map = {};
+        for (const item of json) {
+          const name = item.name || item.book;
+          const chapters = item.chapters || [];
+          if (name) map[name] = chapters;
         }
-      });
-    });
-  }
-  return { version: ver, records: records };
-}
+        return map;
+      }
+      return json;
+    }
 
-/* =========================================================
-   7. MOTOR DE LEITURA COM FALLBACK DE TRADUÇÃO + API
-   Ordem: IndexedDB (versão pedida) -> Fallback outra versão local -> API (se online) -> Mensagem clara
-   ========================================================= */
-function apiBook(n){
-  var aliases = {
-    "Salmos":"Psalms","Cantares":"Song of Solomon","Jó":"Job","Provérbios":"Proverbs",
-    "Eclesiastes":"Ecclesiastes","Lamentações":"Lamentations","Oseias":"Hosea","Amós":"Amos",
-    "Obadias":"Obadiah","Miqueias":"Micah","Naum":"Nahum","Habacuque":"Habakkuk",
-    "Sofonias":"Zephaniah","Ageu":"Haggai","Zacarias":"Zechariah","Malaquias":"Malachi",
-    "Mateus":"Matthew","Marcos":"Mark","Lucas":"Luke","João":"John","Atos":"Acts",
-    "Romanos":"Romans","1 Coríntios":"1 Corinthians","2 Coríntios":"2 Corinthians",
-    "Gálatas":"Galatians","Efésios":"Ephesians","Filipenses":"Philippians",
-    "Colossenses":"Colossians","1 Tessalonicenses":"1 Thessalonians",
-    "2 Tessalonicenses":"2 Thessalonians","1 Timóteo":"1 Timothy","2 Timóteo":"2 Timothy",
-    "Filemom":"Philemon","Hebreus":"Hebrews","Tiago":"James","1 Pedro":"1 Peter",
-    "2 Pedro":"2 Peter","1 João":"1 John","2 João":"2 John","3 João":"3 John",
-    "Judas":"Jude","Apocalipse":"Revelation"
-  };
-  return aliases[n] || n;
-}
+    async function refreshOfflineBadge() {
+      const badge = document.getElementById("offlineStatsBadge");
+      const hasArc = Boolean(bibleCache.ARC || (await idbGet("ARC")));
+      const hasNvi = Boolean(bibleCache.NVI || (await idbGet("NVI")));
+      const parts = [];
+      if (hasArc) parts.push("ARC");
+      if (hasNvi) parts.push("NVI");
+      badge.textContent = parts.length ? `Offline: ${parts.join(" + ")}` : "Offline: pendente";
+      badge.classList.toggle("ok", parts.length === 2);
+    }
 
-function getAlternativeVersions(requested){
-  return ["ARC","NVI"].filter(function(v){ return v !== requested; });
-}
-
-function fetchOnlineChapter(book, chapter, version){
-  if(!navigator.onLine) return Promise.reject(new Error("offline"));
-  // A API pública bible-api.com serve Almeida (usada como ARC online)
-  if(version !== "ARC") return Promise.reject(new Error("no_api_for_version"));
-  var url = "https://bible-api.com/" + encodeURIComponent(apiBook(book) + " " + chapter) + "?translation=almeida";
-  return fetch(url).then(function(r){
-    if(!r.ok) throw new Error("http");
-    return r.json();
-  }).then(function(data){
-    var vObj = {};
-    (data.verses || []).forEach(function(v){ vObj[String(v.verse)] = (v.text || "").trim(); });
-    if(!Object.keys(vObj).length) throw new Error("empty");
-    var rec = { key:makeChapterKey("ARC", book, chapter), version:"ARC", book:book, chapter:chapter, verses:vObj, source:"Almeida (salvo no IndexedDB)" };
-    return idbPutChapter(rec).catch(function(){}).then(function(){ return rec; });
-  });
-}
-
-function loadChapterWithFallback(book, chapter, requestedVersion){
-  return idbGetChapter(requestedVersion, book, chapter).then(function(local){
-    if(local) return { record: local, usedVersion: requestedVersion, fallback: false, offline: true };
-
-    // Tenta buscar online se for a versão suportada pela API
-    return fetchOnlineChapter(book, chapter, requestedVersion).then(function(onlineRec){
-      return { record: onlineRec, usedVersion: requestedVersion, fallback: false, offline: false };
-    }).catch(function(){
-      // Fallback: verifica se existe alguma outra tradução salva no IndexedDB
-      var alts = getAlternativeVersions(requestedVersion);
-      var chain = Promise.resolve(null);
-      alts.forEach(function(altVer){
-        chain = chain.then(function(found){
-          if(found) return found;
-          return idbGetChapter(altVer, book, chapter).then(function(altRec){
-            if(altRec) return { record: altRec, usedVersion: altVer, fallback: true, missingVersion: requestedVersion, offline: true };
-            return null;
-          });
-        });
-      });
-      return chain.then(function(altFound){
-        if(altFound) return altFound;
-        // Último fallback online: tenta baixar ARC se pediu NVI/outra
-        if(navigator.onLine && requestedVersion !== "ARC"){
-          return fetchOnlineChapter(book, chapter, "ARC").then(function(arcRec){
-            return { record: arcRec, usedVersion: "ARC", fallback: true, missingVersion: requestedVersion, offline: false };
-          }).catch(function(){ return null; });
+    async function loadVersionData(version, forceNetwork = false) {
+      if (!forceNetwork && bibleCache[version]) return bibleCache[version];
+      if (!forceNetwork) {
+        const cached = await idbGet(version);
+        if (cached) {
+          bibleCache[version] = cached;
+          await refreshOfflineBadge();
+          return cached;
         }
-        return null;
-      });
-    });
-  });
-}
-
-/* =========================================================
-   8. ESTADO DO APP (localStorage para progresso, notas e favoritos)
-   ========================================================= */
-var STATE_KEY = "luz_diaria_v3";
-var P = {
-  activePlan: null,
-  version: "ARC",
-  theme: "light",
-  readerSize: 18,
-  xp: 0,
-  seq: 0,
-  ult: "",
-  plans: {},
-  favorites: [],
-  journal: []
-};
-var S = {
-  tab: "home",
-  choosePlan: false,
-  playing: false,
-  L: [],
-  i: 0,
-  fase: "ler",
-  vidas: 3,
-  combo: 0,
-  tent: 0,
-  bibleBook: "Gênesis",
-  bibleChapter: 1,
-  importTargetVersion: "NVI",
-  offlineStats: { total: 0, byVersion: {} }
-};
-
-var appEl = document.getElementById("app");
-var barEl = document.getElementById("bar");
-var modalEl = document.getElementById("modal");
-
-function loadState(){
-  try{
-    var raw = localStorage.getItem(STATE_KEY);
-    if(raw){
-      var parsed = JSON.parse(raw);
-      P = Object.assign(P, parsed);
-    }
-  }catch(e){}
-  document.documentElement.setAttribute("data-theme", P.theme || "light");
-  document.documentElement.style.setProperty("--reader-size", (P.readerSize || 18) + "px");
-}
-function saveState(){
-  try{ localStorage.setItem(STATE_KEY, JSON.stringify(P)); }catch(e){}
-}
-function todayStr(offsetDays){
-  var d = new Date(Date.now() + (offsetDays || 0) * 864e5);
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
-}
-function esc(t){
-  return String(t).replace(/[&<>"']/g,function(c){
-    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
-  });
-}
-function getPlanProgress(planId){
-  if(!P.plans[planId]) P.plans[planId] = { dia: 0, chIndex: 0 };
-  return P.plans[planId];
-}
-function chaptersForDay(plan, day){
-  var total = plan.chapters.length;
-  var s = Math.floor(day * total / plan.days);
-  var e = Math.floor((day + 1) * total / plan.days);
-  if(e <= s && s < total) e = s + 1;
-  return plan.chapters.slice(s, e);
-}
-function chapterLabel(pair){ return B[pair[0]][0] + " " + pair[1]; }
-function groupTitle(list){
-  if(!list.length) return "";
-  var a = list[0], z = list[list.length-1];
-  if(a[0] === z[0]) return list.length > 1 ? B[a[0]][0] + " " + a[1] + "–" + z[1] : chapterLabel(a);
-  return chapterLabel(a) + " – " + chapterLabel(z);
-}
-function getLevel(){
-  var cur = NIV[0], next = null;
-  NIV.forEach(function(n, k){ if(P.xp >= n[0]){ cur = n; next = NIV[k+1] || null; } });
-  return { cur: cur, next: next };
-}
-function isFav(book, chapter, verse){
-  var id = book + " " + chapter + ":" + verse;
-  return P.favorites.some(function(f){ return f.id === id; });
-}
-function toggleFav(book, chapter, verse, text, ver){
-  var id = book + " " + chapter + ":" + verse;
-  var idx = P.favorites.findIndex(function(f){ return f.id === id; });
-  if(idx >= 0){ P.favorites.splice(idx, 1); }
-  else { P.favorites.unshift({ id:id, ref:id, text:text, version:ver, date:todayStr(0) }); }
-  saveState();
-}
-
-function confetti(emoji){
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-  for(var k=0;k<14;k++){
-    var s = document.createElement("span");
-    s.className = "fx";
-    s.textContent = k%2 ? emoji : "✨";
-    s.style.left = "50%"; s.style.top = "45%";
-    s.style.setProperty("--x",(Math.random()*280-140)+"px");
-    s.style.setProperty("--y",(Math.random()*-230-20)+"px");
-    s.style.setProperty("--r",(Math.random()*360)+"deg");
-    document.body.appendChild(s);
-    setTimeout(function(el){ el.remove(); }.bind(null, s), 900);
-  }
-}
-
-/* =========================================================
-   9. RENDERIZAÇÃO DO LEITOR
-   ========================================================= */
-function renderChapterInto(targetId, book, chapter, fullMode){
-  var el = document.getElementById(targetId);
-  if(!el) return;
-  el.innerHTML = '<p class="muted">Abrindo ' + esc(book) + ' ' + chapter + ' (' + esc(P.version) + ')...</p>';
-
-  loadChapterWithFallback(book, chapter, P.version).then(function(res){
-    var live = document.getElementById(targetId);
-    if(!live) return;
-    if(!res){
-      live.innerHTML =
-        '<div class="notice">' +
-        '<b>' + esc(book) + ' ' + chapter + '</b> ainda não está salvo offline no aparelho.<br>' +
-        'Importe um arquivo JSON da Bíblia (' + esc(P.version) + ' ou ARC) em <b>Offline / JSON</b> para ler todos os 1.189 capítulos sem internet.' +
-        '</div>' +
-        '<div class="btn-row" style="margin-top:10px">' +
-          '<button class="btn teal sm" data-open-offline="1">Importar Bíblia JSON</button>' +
-          (navigator.onLine ? '<button class="btn soft sm" data-retry-read="1">Tentar online (ARC)</button>' : '') +
-        '</div>';
-      return;
+      }
+      const file = version === "NVI" ? "./data/nvi.json" : "./data/arc.json";
+      const res = await fetch(file, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Falha ao carregar ${file}`);
+      const normalized = normalizeBibleData(await res.json());
+      bibleCache[version] = normalized;
+      await idbSet(version, normalized);
+      await refreshOfflineBadge();
+      return normalized;
     }
 
-    var banner = "";
-    if(res.fallback){
-      banner =
-        '<div class="notice teal" style="margin-bottom:12px">' +
-        'A tradução <b>' + esc(res.missingVersion) + '</b> não está instalada neste capítulo. ' +
-        'Exibindo <b>' + esc(res.usedVersion) + '</b> automaticamente. ' +
-        '<button class="btn sm soft" style="margin-left:6px;margin-top:6px" data-switch-ver="' + esc(res.usedVersion) + '">Fixar ' + esc(res.usedVersion) + '</button>' +
-        '</div>';
+    function getChapterVerses(data, book, chapter) {
+      if (!data) return null;
+      const chapters = data[book];
+      if (!Array.isArray(chapters)) return null;
+      const ch = chapters[chapter - 1];
+      return Array.isArray(ch) ? ch : null;
     }
 
-    var versesObj = res.record.verses || {};
-    var nums = Object.keys(versesObj).sort(function(a,b){ return parseInt(a,10) - parseInt(b,10); });
-    var html = banner + nums.map(function(vn){
-      var txt = versesObj[vn];
-      var fav = isFav(book, chapter, vn);
-      return '<p class="verse' + (fav ? ' fav' : '') + '" data-fav-book="' + esc(book) + '" data-fav-ch="' + chapter + '" data-fav-v="' + vn + '" data-fav-ver="' + esc(res.usedVersion) + '">' +
-        '<sup class="vnum">' + esc(vn) + '</sup>' + esc(txt) + '</p>';
-    }).join("");
-    html += '<p class="muted" style="font-family:var(--font-sans);font-size:11px;margin-top:10px">' +
-      esc(res.usedVersion) + ' · ' + esc(res.record.source || "IndexedDB local") + ' · Toque em um versículo para destacar/favoritar</p>';
-    live.innerHTML = html;
-    refreshOfflineStatsBadge();
-  });
-}
+    function populateSelectors() {
+      const versionSelect = document.getElementById("versionSelect");
+      const bookSelect = document.getElementById("bookSelect");
+      const chapterSelect = document.getElementById("chapterSelect");
 
-function refreshOfflineStatsBadge(){
-  idbGetStats().then(function(st){
-    S.offlineStats = st;
-    var badge = document.getElementById("offline-count-badge");
-    if(badge){
-      badge.textContent = st.total > 0 ? ("📦 " + st.total + " cap. offline") : "📦 Importar Bíblia";
-      badge.className = "offline-badge" + (st.total > 0 ? "" : " warn");
+      versionSelect.value = state.version;
+      bookSelect.innerHTML = BOOKS.map(([name]) => `<option value="${name}">${name}</option>`).join("");
+      bookSelect.value = state.book;
+
+      const entry = BOOKS.find(([name]) => name === state.book) || BOOKS[0];
+      chapterSelect.innerHTML = Array.from({ length: entry[1] }, (_, i) => i + 1)
+        .map((n) => `<option value="${n}">Cap. ${n}</option>`)
+        .join("");
+      if (state.chapter > entry[1]) state.chapter = 1;
+      chapterSelect.value = String(state.chapter);
     }
-  });
-}
 
-/* =========================================================
-   10. TELAS DO APP
-   ========================================================= */
-function topbar(){
-  var on = navigator.onLine;
-  return '<header class="topbar">' +
-    '<div class="brand">' +
-      '<div class="brand-mark">☀️</div>' +
-      '<div class="brand-txt"><b>Luz Diária</b><small>' + (on ? "Online · IndexedDB ativo" : "Modo Offline ativo") + '</small></div>' +
-    '</div>' +
-    '<div class="icon-row">' +
-      '<button class="icon-btn" data-open-offline="1" title="Gerenciar Bíblia offline">📦</button>' +
-      '<button class="icon-btn" data-toggle-theme="1" title="Alternar tema">' + (P.theme === "dark" ? "☀️" : "🌙") + '</button>' +
-    '</div>' +
-  '</header>';
-}
+    async function renderChapter() {
+      populateSelectors();
+      const key = `${state.book}:${state.chapter}`;
+      const isRead = Boolean(state.readChapters[key]);
 
-function renderNav(){
-  var old = document.querySelector(".nav-bottom");
-  if(old) old.remove();
-  if(S.playing) return;
-  var n = document.createElement("nav");
-  n.className = "nav-bottom";
-  n.innerHTML =
-    '<button data-tab="home" class="' + (S.tab==="home"?"active":"") + '"><span>🏠</span>Hoje</button>' +
-    '<button data-tab="bible" class="' + (S.tab==="bible"?"active":"") + '"><span>📖</span>Bíblia</button>' +
-    '<button data-tab="journal" class="' + (S.tab==="journal"?"active":"") + '"><span>📝</span>Diário</button>' +
-    '<button data-tab="plans" class="' + (S.tab==="plans"?"active":"") + '"><span>🧭</span>Planos</button>';
-  document.body.appendChild(n);
-}
+      document.getElementById("chapterHeading").textContent = `${state.book} ${state.chapter} (${state.version})`;
+      const statusEl = document.getElementById("readStatusText");
+      statusEl.textContent = isRead ? "Lido" : "Pendente";
+      statusEl.classList.toggle("ok", isRead);
 
-function renderPlanSelector(showBack){
-  var h = topbar();
-  if(showBack) h += '<button class="back" data-cancel-plan="1">‹ Voltar para Hoje</button>';
-  h += '<div class="hero">' +
-    '<h1>Escolha seu plano de leitura</h1>' +
-    '<p>Comece pelo ritmo que combina com você. Seu progresso e notas ficam salvos separadamente em cada plano.</p>' +
-  '</div><div class="plan-grid">';
+      const totalChapters = BOOKS.reduce((acc, [, n]) => acc + n, 0);
+      const doneCount = Object.keys(state.readChapters).length;
+      document.getElementById("dayProgressFill").style.width = `${((doneCount / totalChapters) * 100).toFixed(1)}%`;
 
-  PLANS.forEach(function(pl){
-    var pr = getPlanProgress(pl.id);
-    var active = P.activePlan === pl.id;
-    var pct = Math.round(pr.dia / pl.days * 100);
-    h += '<button class="plan-card' + (active ? " active" : "") + '" data-select-plan="' + pl.id + '">' +
-      '<div class="plan-ico">' + pl.icon + '</div>' +
-      '<div class="plan-info">' +
-        '<b>' + esc(pl.title) + '</b>' +
-        '<small>' + esc(pl.desc) + '</small>' +
-        '<div class="plan-meta">' +
-          '<span class="tag gold">' + esc(pl.tag) + '</span>' +
-          '<span class="tag">' + pl.chapters.length + ' cap.</span>' +
-          (pr.dia > 0 ? '<span class="tag sage">Dia ' + (pr.dia+1) + ' (' + pct + '%)</span>' : '') +
-        '</div>' +
-      '</div>' +
-    '</button>';
-  });
-  h += '</div>' +
-    '<div class="notice sage" style="margin-top:16px">' +
-    '<b>Leitura 100% offline:</b> use o botão <b>📦</b> no topo para importar um arquivo JSON da Bíblia (ARC ou NVI) e salvar no IndexedDB do aparelho.' +
-    '</div>';
-  appEl.innerHTML = h;
-  barEl.innerHTML = "";
-  renderNav();
-}
+      const container = document.getElementById("versesContainer");
+      container.innerHTML = "Carregando capítulo...";
 
-function renderHome(){
-  if(!P.activePlan || S.choosePlan){
-    renderPlanSelector(!!P.activePlan);
-    return;
-  }
-  var plan = getPlan(P.activePlan);
-  var pr = getPlanProgress(plan.id);
-  var day = Math.min(pr.dia, plan.days - 1);
-  var list = chaptersForDay(plan, day);
-  var pct = Math.round(pr.dia / plan.days * 100);
-  var circ = 2 * Math.PI * 36;
-  var dash = circ - (pct / 100) * circ;
-  var lv = getLevel();
-  var hour = new Date().getHours();
-  var greet = hour < 12 ? "Bom dia" : (hour < 18 ? "Boa tarde" : "Boa noite");
-
-  var h = topbar() +
-    '<div class="hud">' +
-      '<span class="pill">🔥 ' + P.seq + ' dias</span>' +
-      '<span class="pill">⭐ ' + P.xp + ' XP</span>' +
-      '<span class="pill">' + lv.cur[2] + ' ' + lv.cur[1] + '</span>' +
-      '' +
-    '</div>' +
-    '<div class="card">' +
-      '<div class="progress-hero">' +
-        '<div class="ring-wrap">' +
-          '<svg viewBox="0 0 88 88"><circle class="ring-bg" cx="44" cy="44" r="36"/><circle class="ring-fg" cx="44" cy="44" r="36" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dash.toFixed(1) + '"/></svg>' +
-          '<div class="ring-txt"><b>' + pct + '%</b><small>CONCLUÍDO</small></div>' +
-        '</div>' +
-        '<div style="flex:1;min-width:0">' +
-          '<span class="tag teal">' + esc(plan.title) + '</span>' +
-          '<h2 style="font-size:21px;margin-top:6px">' + greet + '!</h2>' +
-          '<p class="muted" style="font-size:13px;margin-top:2px">Dia ' + (day+1) + ' de ' + plan.days + ' · ~' + Math.max(4, list.length * 4) + ' min</p>' +
-        '</div>' +
-      '</div>' +
-      '<div class="stat-row">' +
-        '<div class="stat-box"><b>' + list.length + '</b><span>cap. hoje</span></div>' +
-        '<div class="stat-box"><b>' + esc(P.version) + '</b><span>tradução</span></div>' +
-        '<div class="stat-box"><b>' + P.favorites.length + '</b><span>favoritos</span></div>' +
-      '</div>' +
-    '</div>' +
-    '<div class="card">' +
-      '<small class="muted" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em">Leitura de hoje</small>' +
-      '<h2 style="font-size:24px;margin:4px 0 6px">' + esc(groupTitle(list)) + '</h2>' +
-      '<p class="muted" style="font-size:14px;margin-bottom:14px">Leia no leitor leve, destaque versículos e responda uma pergunta rápida.</p>' +
-      '<button class="btn gold" data-start-day="1">' + (pr.dia >= plan.days ? "Plano concluído! 🎉" : (pr.chIndex > 0 ? "Continuar leitura (cap. " + (pr.chIndex+1) + ")" : "Começar leitura de hoje")) + '</button>' +
-      '<div class="btn-row" style="margin-top:10px">' +
-        '<button class="btn soft sm" style="flex:1" data-choose-plan="1">Trocar plano</button>' +
-        '<button class="btn soft sm" style="flex:1" data-open-offline="1">Offline / JSON</button>' +
-      '</div>' +
-    '</div>';
-
-  appEl.innerHTML = h;
-  barEl.innerHTML = "";
-  refreshOfflineStatsBadge();
-  renderNav();
-}
-
-function renderPlay(){
-  var L = S.L;
-  var plan = getPlan(P.activePlan);
-  var h = topbar() +
-    '<button class="back" data-exit-play="1">‹ Voltar para Hoje</button>' +
-    '<div class="path">';
-  L.forEach(function(_, k){
-    var cls = k < S.i ? "done" : (k === S.i ? "cur" : "");
-    h += (k ? '<span class="link ' + (k <= S.i ? "done" : "") + '"></span>' : "") +
-      '<span class="node ' + cls + '">' + (k < S.i ? "✓" : (k+1)) + '</span>';
-  });
-  h += '</div>';
-
-  if(S.i >= L.length){
-    var pr = getPlanProgress(plan.id);
-    h += '<div class="card" style="text-align:center;padding:28px 18px">' +
-      '<div style="font-size:58px;margin-bottom:8px">🎉</div>' +
-      '<h2>Dia ' + pr.dia + ' concluído!</h2>' +
-      '<p class="muted" style="margin:6px 0 18px">Você leu ' + esc(groupTitle(L)) + '.</p>' +
-      '<button class="btn gold" data-start-day="1">Ir para o próximo dia</button>' +
-    '</div>';
-    appEl.innerHTML = h;
-    barEl.innerHTML = "";
-    confetti("🎉");
-    return;
-  }
-
-  var cur = L[S.i];
-  var book = B[cur[0]][0], ch = cur[1], ref = book + " " + ch;
-  if(S.fase === "ler"){
-    h += '<div class="card">' +
-      '<div class="reader-toolbar">' +
-        '<div><small class="muted" style="font-weight:700">' + esc(plan.title) + '</small><h2 style="font-size:22px">' + esc(ref) + '</h2></div>' +
-        '<div class="icon-row">' +
-          '<button class="icon-btn" data-ver-cycle="1">' + esc(P.version) + '</button>' +
-          '<button class="icon-btn" data-font="-2">A-</button>' +
-          '<button class="icon-btn" data-font="2">A+</button>' +
-        '</div>' +
-      '</div>' +
-      '<div class="reader-box" id="daily-reader"></div>' +
-      '<button class="btn gold" data-done-read="1" style="margin-top:14px">Concluir leitura e responder →</button>' +
-    '</div>';
-    appEl.innerHTML = h;
-    renderChapterInto("daily-reader", book, ch, false);
-  } else {
-    var q = Q[ref];
-    var question = q ? q[0] : "Qual reflexão mais marcou você neste capítulo?";
-    var opts = q ? q[1] : REF;
-    h += '<div class="card">' +
-      '<small class="muted" style="font-weight:700">' + esc(ref) + (q ? " · Pergunta" : " · Reflexão") + '</small>' +
-      '<h2 style="font-size:19px;margin:8px 0 14px">' + esc(question) + '</h2>' +
-      opts.map(function(o, idx){
-        return '<button class="opt" data-ans="' + idx + '">' + esc(o) + '</button>';
-      }).join("") +
-    '</div>';
-    appEl.innerHTML = h;
-  }
-  renderNav();
-}
-
-function renderBibleTab(){
-  var bIdx = BOOK_IDX[S.bibleBook] || 0;
-  var maxCh = B[bIdx][1];
-  S.bibleChapter = Math.max(1, Math.min(maxCh, S.bibleChapter));
-  var h = topbar() +
-    '<div class="section-title" style="margin-top:0"><h2>📖 Bíblia Sagrada</h2></div>' +
-    '<div class="lib-grid">' +
-      '<select id="bible-book-sel">' + B.map(function(b,i){ return '<option value="' + esc(b[0]) + '"' + (i===bIdx?" selected":"") + '>' + esc(b[0]) + '</option>'; }).join("") + '</select>' +
-      '<select id="bible-ch-sel">' + Array.from({length:maxCh},function(_,i){ return '<option value="' + (i+1) + '"' + (i+1===S.bibleChapter?" selected":"") + '>Cap. ' + (i+1) + '</option>'; }).join("") + '</select>' +
-      '<select id="bible-ver-sel" class="ver-sel">' + ["ARC","NVI"].map(function(v){ return '<option value="' + v + '"' + (P.version===v?" selected":"") + '>' + v + '</option>'; }).join("") + '</select>' +
-    '</div>' +
-    '<div class="btn-row" style="margin-bottom:10px">' +
-      '<button class="btn soft sm" data-b-nav="-1"' + (S.bibleChapter<=1?" disabled":"") + '>← Anterior</button>' +
-      '<button class="btn soft sm" data-b-nav="1"' + (S.bibleChapter>=maxCh?" disabled":"") + '>Próximo →</button>' +
-      '<button class="icon-btn" data-font="-2">A-</button>' +
-      '<button class="icon-btn" data-font="2">A+</button>' +
-    '</div>' +
-    '<div class="reader-box full" id="full-reader"></div>';
-  appEl.innerHTML = h;
-  barEl.innerHTML = "";
-  renderChapterInto("full-reader", S.bibleBook, S.bibleChapter, true);
-  refreshOfflineStatsBadge();
-  renderNav();
-}
-
-function renderJournalTab(){
-  var h = topbar() +
-    '<div class="section-title" style="margin-top:0"><h2>📝 Diário e Favoritos</h2></div>' +
-    '<div class="card">' +
-      '<label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Nova reflexão do dia</label>' +
-      '<textarea id="journal-input" rows="3" placeholder="Escreva o que falou ao seu coração hoje..."></textarea>' +
-      '<button class="btn sm" style="margin-top:8px" data-save-note="1">Salvar nota</button>' +
-    '</div>' +
-    '<div class="section-title"><h2>⭐ Versículos destacados (' + P.favorites.length + ')</h2></div>';
-  if(!P.favorites.length){
-    h += '<p class="muted" style="font-size:14px">Toque em qualquer versículo durante a leitura para destacá-lo aqui.</p>';
-  } else {
-    h += P.favorites.map(function(f, idx){
-      return '<div class="item-card"><small>' + esc(f.ref) + ' · ' + esc(f.version) + '</small><p style="font-family:var(--font-serif);font-size:15px">' + esc(f.text) + '</p><button class="back" data-del-fav="' + idx + '" style="margin-top:4px;font-size:12px">Remover</button></div>';
-    }).join("");
-  }
-  h += '<div class="section-title"><h2>💭 Minhas notas (' + P.journal.length + ')</h2></div>';
-  if(!P.journal.length){
-    h += '<p class="muted" style="font-size:14px">Suas anotações ficam salvas neste aparelho.</p>';
-  } else {
-    h += P.journal.map(function(n, idx){
-      return '<div class="item-card"><small>' + esc(n.date) + '</small><p style="font-size:14px">' + esc(n.text) + '</p><button class="back" data-del-note="' + idx + '" style="margin-top:4px;font-size:12px">Excluir</button></div>';
-    }).join("");
-  }
-  appEl.innerHTML = h;
-  barEl.innerHTML = "";
-  renderNav();
-}
-
-function renderOfflineModal(){
-  idbGetStats().then(function(st){
-    var verSummary = Object.keys(st.byVersion).map(function(v){ return v + ": " + st.byVersion[v] + " cap."; }).join(" · ") || "Nenhum capítulo salvo ainda";
-    modalEl.innerHTML =
-      '<div class="modal-backdrop" data-close-modal="1">' +
-        '<div class="modal-sheet">' +
-          '<div class="section-title" style="margin-top:0"><h2>📦 Bíblia Offline (IndexedDB)</h2><button class="icon-btn" data-close-modal="1">✕</button></div>' +
-          '<div class="notice sage" style="margin-bottom:12px">' +
-            '<b>Status local:</b> ' + st.total + ' capítulos salvos no aparelho.<br>' +
-            '<small>' + esc(verSummary) + '</small>' +
-          '</div>' +
-          '<label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Versão do arquivo JSON que você vai importar</label>' +
-          '<select id="import-ver-sel" style="margin-bottom:10px">' +
-            ["NVI","ARC"].map(function(v){ return '<option value="' + v + '"' + (S.importTargetVersion===v?" selected":"") + '>' + v + '</option>'; }).join("") +
-          '</select>' +
-          '<button class="btn gold" data-pick-json="1">Selecionar arquivo Bíblia (.json)</button>' +
-          '<p class="muted" style="font-size:12px;margin-top:8px;line-height:1.45">' +
-            'Aceita formatos comuns: <code>{"Gênesis":{"1":{"1":"..."}}}</code> ou array com <code>chapters</code> (ex.: arquivos JSON em português de ARC/NVI). O fallback automático usa outra tradução local se a escolhida faltar.' +
-          '</p>' +
-          '<div id="import-status" style="margin-top:10px"></div>' +
-          '<div class="btn-row" style="margin-top:14px">' +
-            '<button class="btn soft sm" style="flex:1" data-reseed-db="1">Restaurar pacote inicial</button>' +
-            '<button class="btn bad sm" style="flex:1" data-clear-db="1">Limpar cache offline</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-  });
-}
-
-function render(){
-  if(S.playing){ renderPlay(); return; }
-  if(S.tab === "home") renderHome();
-  else if(S.tab === "bible") renderBibleTab();
-  else if(S.tab === "journal") renderJournalTab();
-  else if(S.tab === "plans") renderPlanSelector(true);
-}
-
-/* =========================================================
-   11. EVENTOS
-   ========================================================= */
-document.addEventListener("click", function(e){
-  var t = e.target;
-  if(t.dataset && t.dataset.closeModal){ modalEl.innerHTML = ""; return; }
-
-  // Favoritar versículo
-  var vEl = t.closest(".verse");
-  if(vEl){
-    var b = vEl.dataset.favBook, c = vEl.dataset.favCh, vn = vEl.dataset.favV, ver = vEl.dataset.favVer;
-    var txt = vEl.textContent.replace(new RegExp("^" + vn), "").trim();
-    toggleFav(b, c, vn, txt, ver);
-    vEl.classList.toggle("fav");
-    return;
-  }
-
-  var btn = t.closest("button");
-  if(!btn) return;
-  var d = btn.dataset;
-
-  if(d.tab){ S.playing = false; S.choosePlan = false; S.tab = d.tab; render(); return; }
-  if(d.toggleTheme){ P.theme = P.theme === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", P.theme); saveState(); render(); return; }
-  if(d.font){ P.readerSize = Math.max(14, Math.min(26, (P.readerSize || 18) + parseInt(d.font,10))); document.documentElement.style.setProperty("--reader-size", P.readerSize + "px"); saveState(); return; }
-  if(d.verCycle){
-    var vs = ["ARC","NVI"];
-    P.version = vs[(vs.indexOf(P.version) + 1) % vs.length];
-    saveState(); render(); return;
-  }
-  if(d.switchVer){ P.version = d.switchVer; saveState(); render(); return; }
-  if(d.openOffline){ renderOfflineModal(); return; }
-  if(d.closeModal){ modalEl.innerHTML = ""; return; }
-  if(d.pickJson){ document.getElementById("json-file-input").click(); return; }
-  if(d.reseedDb){
-    seedOfflineDBIfEmpty().then(function(){
-      var st = document.getElementById("import-status");
-      if(st) st.innerHTML = '<div class="notice sage">Pacote inicial restaurado no IndexedDB.</div>';
-      refreshOfflineStatsBadge();
-    });
-    return;
-  }
-  if(d.clearDb){
-    idbClearAll().then(function(){
-      renderOfflineModal();
-      refreshOfflineStatsBadge();
-    });
-    return;
-  }
-  if(d.selectPlan){ P.activePlan = d.selectPlan; S.choosePlan = false; S.tab = "home"; saveState(); render(); return; }
-  if(d.choosePlan){ S.choosePlan = true; S.tab = "plans"; render(); return; }
-  if(d.cancelPlan){ S.choosePlan = false; S.tab = "home"; render(); return; }
-  if(d.exitPlay){ S.playing = false; barEl.innerHTML = ""; render(); return; }
-  if(d.retryRead){ render(); return; }
-  if(d.startDay){
-    var plan = getPlan(P.activePlan), pr = getPlanProgress(plan.id);
-    if(pr.dia >= plan.days) return;
-    S.L = chaptersForDay(plan, pr.dia);
-    S.i = pr.chIndex < S.L.length ? pr.chIndex : 0;
-    S.fase = "ler"; S.vidas = 3; S.combo = 0; S.playing = true;
-    render(); return;
-  }
-  if(d.doneRead){ S.fase = "perguntar"; S.tent = 0; render(); return; }
-  if(d.ans !== undefined){
-    var cur = S.L[S.i], ref = chapterLabel(cur), q = Q[ref], k = parseInt(d.ans,10);
-    document.querySelectorAll(".opt").forEach(function(o){ o.disabled = true; });
-    if(!q){
-      P.xp += 10; saveState(); btn.classList.add("right"); confetti("✨");
-      barEl.innerHTML = '<div class="bar ok"><div class="in"><h3>Reflexão concluída! +10 XP</h3><p>Continue firme na sua jornada diária.</p><button class="btn" data-next-ch="1">Continuar</button></div></div>';
-      return;
-    }
-    if(k === q[2]){
-      var pts = (S.tent === 0 ? 15 : 8) + (S.tent === 0 && S.combo > 0 ? S.combo * 2 : 0);
-      if(S.tent === 0) S.combo++; else S.combo = 0;
-      P.xp += pts; saveState(); btn.classList.add("right"); confetti("✨");
-      barEl.innerHTML = '<div class="bar ok"><div class="in"><h3>Resposta correta! +' + pts + ' XP</h3><p>' + (S.combo > 1 ? "Sequência de " + S.combo + " acertos 🔥" : "Excelente leitura!") + '</p><button class="btn" data-next-ch="1">Continuar</button></div></div>';
-    } else {
-      S.tent++; S.combo = 0; S.vidas = Math.max(0, S.vidas - 1);
-      btn.classList.add("wrong");
-      barEl.innerHTML = '<div class="bar bad"><div class="in"><h3>Quase lá!</h3><p>Releia o capítulo ou tente novamente.</p><button class="btn bad" data-retry-ch="1">Tentar de novo</button></div></div>';
-    }
-    return;
-  }
-  if(d.nextCh){
-    barEl.innerHTML = "";
-    var pl = getPlan(P.activePlan), prg = getPlanProgress(pl.id);
-    S.i++; S.fase = "ler";
-    if(S.i >= S.L.length){
-      var today = todayStr(0);
-      if(P.ult !== today){ P.seq = (P.ult === todayStr(-1)) ? P.seq + 1 : 1; P.ult = today; }
-      prg.dia++; prg.chIndex = 0;
-    } else {
-      prg.chIndex = S.i;
-    }
-    saveState(); render(); return;
-  }
-  if(d.retryCh){ barEl.innerHTML = ""; if(S.vidas <= 0){ S.vidas = 3; S.fase = "ler"; } render(); return; }
-  if(d.bNav){ S.bibleChapter += parseInt(d.bNav,10); renderBibleTab(); return; }
-  if(d.saveNote){
-    var inp = document.getElementById("journal-input");
-    var val = inp ? inp.value.trim() : "";
-    if(val){ P.journal.unshift({ text:val, date:todayStr(0) }); saveState(); renderJournalTab(); }
-    return;
-  }
-  if(d.delFav !== undefined){ P.favorites.splice(parseInt(d.delFav,10), 1); saveState(); renderJournalTab(); return; }
-  if(d.delNote !== undefined){ P.journal.splice(parseInt(d.delNote,10), 1); saveState(); renderJournalTab(); return; }
-});
-
-document.addEventListener("change", function(e){
-  if(e.target.id === "bible-book-sel"){ S.bibleBook = e.target.value; S.bibleChapter = 1; renderBibleTab(); }
-  if(e.target.id === "bible-ch-sel"){ S.bibleChapter = parseInt(e.target.value,10); renderBibleTab(); }
-  if(e.target.id === "bible-ver-sel"){ P.version = e.target.value; saveState(); renderBibleTab(); }
-  if(e.target.id === "import-ver-sel"){ S.importTargetVersion = e.target.value; }
-});
-
-document.getElementById("json-file-input").addEventListener("change", function(e){
-  var file = e.target.files && e.target.files[0];
-  if(!file) return;
-  var st = document.getElementById("import-status");
-  if(st) st.innerHTML = '<div class="notice">Lendo e gravando capítulos no IndexedDB...</div>';
-  var reader = new FileReader();
-  reader.onload = function(){
-    try{
-      var json = JSON.parse(String(reader.result));
-      var parsed = parseImportedBibleJSON(json, S.importTargetVersion);
-      if(!parsed.records.length){
-        if(st) st.innerHTML = '<div class="notice" style="background:var(--bad-soft);border-color:var(--bad)">Não encontrei capítulos válidos neste JSON. Verifique o formato.</div>';
+      let data = null;
+      try {
+        data = await loadVersionData(state.version);
+      } catch {
+        container.innerHTML = `<p>Não foi possível carregar <strong>${state.version}</strong> em <code>./data/</code>. Use "Baixar ARC/NVI" quando tiver conexão.</p>`;
         return;
       }
-      idbBulkPut(parsed.records).then(function(count){
-        if(st) st.innerHTML = '<div class="notice sage"><b>Sucesso!</b> ' + count + ' capítulos de <b>' + esc(parsed.version) + '</b> salvos offline no IndexedDB.</div>';
-        refreshOfflineStatsBadge();
-        e.target.value = "";
-      }).catch(function(err){
-        if(st) st.innerHTML = '<div class="notice" style="background:var(--bad-soft);border-color:var(--bad)">Erro ao gravar no IndexedDB: ' + esc(err && err.message || err) + '</div>';
+
+      const verses = getChapterVerses(data, state.book, state.chapter);
+      if (!verses) {
+        container.innerHTML = "<p>Capítulo não encontrado neste arquivo JSON.</p>";
+        return;
+      }
+
+      container.innerHTML = verses.map((text, idx) => {
+        const vNum = idx + 1;
+        const hlKey = `${state.version}:${state.book}:${state.chapter}:${vNum}`;
+        const hlClass = state.highlights[hlKey] || "";
+        return `<div class="verse ${hlClass}" data-verse="${vNum}"><span class="verse-num">${vNum}</span>${text}</div>`;
+      }).join("");
+
+      container.querySelectorAll(".verse").forEach((el) => {
+        el.addEventListener("click", () => openVerseSheet(Number(el.dataset.verse)));
       });
-    }catch(err){
-      if(st) st.innerHTML = '<div class="notice" style="background:var(--bad-soft);border-color:var(--bad)">Arquivo JSON inválido.</div>';
     }
-  };
-  reader.readAsText(file, "utf-8");
-});
 
-window.addEventListener("online", render);
-window.addEventListener("offline", render);
+    async function openVerseSheet(verseNum) {
+      activeVerse = verseNum;
+      const ref = `${state.book} ${state.chapter}:${verseNum}`;
+      document.getElementById("sheetTitle").textContent = ref;
 
+      let arcData = bibleCache.ARC || (await idbGet("ARC"));
+      let nviData = bibleCache.NVI || (await idbGet("NVI"));
+      const arcVerses = getChapterVerses(arcData, state.book, state.chapter);
+      const nviVerses = getChapterVerses(nviData, state.book, state.chapter);
 
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("./sw.js").catch(function(){});
-}
-async function autoLoadLocalBibleJSON() {
-  for (const ver of ["ARC", "NVI"]) {
-    try {
-      const stats = await idbGetStats();
-      if ((stats.byVersion[ver] || 0) >= 1189) continue;
-      const res = await fetch("./data/" + ver.toLowerCase() + ".json");
-      if (!res.ok) continue;
-      const parsed = parseImportedBibleJSON(await res.json(), ver);
-      await idbBulkPut(parsed.records);
-      refreshOfflineStatsBadge();
-      if (S.tab === "bible" || S.playing) render();
-    } catch (e) {}
-  }
-}
+      document.getElementById("compareArc").textContent = arcVerses?.[verseNum - 1] || "ARC não carregada offline.";
+      document.getElementById("compareNvi").textContent = nviVerses?.[verseNum - 1] || "NVI não carregada offline.";
+      document.getElementById("verseSheet").classList.add("open");
+    }
 
-loadState();
-if (P.version !== "NVI") P.version = "ARC";
-seedOfflineDBIfEmpty().then(function(){
-  autoLoadLocalBibleJSON();
-  render();
-});
-</script>
-<script src="./jornada.js"></script>
+    function renderJournal() {
+      const list = document.getElementById("journalList");
+      if (!state.journal.length) {
+        list.innerHTML = `<div class="card" style="color:var(--muted);">Nenhuma anotação salva ainda.</div>`;
+        return;
+      }
+      list.innerHTML = state.journal.map((item) => `
+        <div class="card">
+          <small style="color:var(--muted);">${item.ref || "Nota"} • ${item.date}</small>
+          <p style="margin:6px 0 0;">${item.text}</p>
+        </div>
+      `).join("");
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll("main > section").forEach((sec) => {
+        sec.hidden = sec.id !== `tab-${tabName}`;
+      });
+      document.querySelectorAll(".tabs button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+      });
+      if (tabName === "journal") renderJournal();
+      if (tabName === "journey" && typeof window.renderJourney === "function") {
+        window.renderJourney(state, saveState, (book, chapter) => {
+          state.book = book;
+          state.chapter = chapter;
+          saveState();
+          switchTab("bible");
+          renderChapter();
+        });
+      }
+    }
+
+    document.getElementById("versionSelect").addEventListener("change", (e) => {
+      state.version = e.target.value === "NVI" ? "NVI" : "ARC";
+      saveState();
+      renderChapter();
+    });
+
+    document.getElementById("bookSelect").addEventListener("change", (e) => {
+      state.book = e.target.value;
+      state.chapter = 1;
+      saveState();
+      renderChapter();
+    });
+
+    document.getElementById("chapterSelect").addEventListener("change", (e) => {
+      state.chapter = Number(e.target.value) || 1;
+      saveState();
+      renderChapter();
+    });
+
+    document.getElementById("markReadBtn").addEventListener("click", () => {
+      const key = `${state.book}:${state.chapter}`;
+      state.readChapters[key] = !state.readChapters[key];
+      saveState();
+      renderChapter();
+    });
+
+    document.getElementById("syncOfflineBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("syncOfflineBtn");
+      btn.disabled = true;
+      btn.textContent = "Baixando...";
+      try {
+        await Promise.all([
+          loadVersionData("ARC", true),
+          loadVersionData("NVI", true)
+        ]);
+        btn.textContent = "Atualizado";
+      } catch {
+        btn.textContent = "Tentar de novo";
+      } finally {
+        btn.disabled = false;
+        setTimeout(() => { btn.textContent = "Baixar ARC/NVI"; }, 1800);
+        renderChapter();
+      }
+    });
+
+    document.querySelectorAll(".tabs button").forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("closeSheetBtn").addEventListener("click", () => {
+      document.getElementById("verseSheet").classList.remove("open");
+    });
+
+    document.querySelectorAll("[data-hl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!activeVerse) return;
+        const hlKey = `${state.version}:${state.book}:${state.chapter}:${activeVerse}`;
+        const val = btn.dataset.hl;
+        if (val) state.highlights[hlKey] = val;
+        else delete state.highlights[hlKey];
+        saveState();
+        document.getElementById("verseSheet").classList.remove("open");
+        renderChapter();
+      });
+    });
+
+    document.getElementById("copyVerseBtn").addEventListener("click", async () => {
+      if (!activeVerse) return;
+      const text = state.version === "NVI"
+        ? document.getElementById("compareNvi").textContent
+        : document.getElementById("compareArc").textContent;
+      const payload = `${state.book} ${state.chapter}:${activeVerse} (${state.version}) — ${text}`;
+      try { await navigator.clipboard.writeText(payload); } catch {}
+    });
+
+    document.getElementById("sendToJournalBtn").addEventListener("click", () => {
+      if (!activeVerse) return;
+      const text = state.version === "NVI"
+        ? document.getElementById("compareNvi").textContent
+        : document.getElementById("compareArc").textContent;
+      state.journal.unshift({
+        ref: `${state.book} ${state.chapter}:${activeVerse} (${state.version})`,
+        text,
+        date: new Date().toLocaleDateString("pt-BR")
+      });
+      saveState();
+      document.getElementById("verseSheet").classList.remove("open");
+      switchTab("journal");
+    });
+
+    document.getElementById("saveJournalBtn").addEventListener("click", () => {
+      const input = document.getElementById("journalInput");
+      const text = input.value.trim();
+      if (!text) return;
+      state.journal.unshift({
+        ref: `${state.book} ${state.chapter}`,
+        text,
+        date: new Date().toLocaleDateString("pt-BR")
+      });
+      input.value = "";
+      saveState();
+      renderJournal();
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    refreshOfflineBadge();
+    renderChapter();
+  </script>
+  <script src="./jornada.js"></script>
 </body>
 </html>

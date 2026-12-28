@@ -1,10 +1,13 @@
 {
-  "name": "Luz Diária · Bíblia em 1 Ano",
+  "name": "Luz Diária — Bíblia 365",
   "short_name": "Luz Diária",
+  "description": "Leitura bíblica diária em 365 dias com suporte offline em ARC e NVI.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#FAF8F3",
-  "theme_color": "#C58B1E",
+  "theme_color": "#B87D14",
   "lang": "pt-BR",
   "icons": [
     {
@@ -14,22 +17,10 @@
       "purpose": "any"
     },
     {
-      "src": "./icon-maskable-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "maskable"
-    },
-    {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./icon-maskable-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
