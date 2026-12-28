@@ -5,7 +5,7 @@
 <title>Luz Diária · Bíblia em 1 Ano</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#C58B1E">
+<meta name="theme-color" content="#172038">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -304,6 +304,33 @@ select:focus,input:focus,textarea:focus{border-color:var(--teal)}
   background:var(--card);border:1px solid var(--line);border-radius:24px;
   padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.3);
 }
+
+/* ===== Visual de app ===== */
+:root{--bg:#F3F4F8;--bg-soft:#ECEEF4;--card:#fff;--ink:#172038;--mute:#626B82;--line:#E3E6EF;--gold:#A86F0C;--gold-soft:#FFF2D6;--sage:#26735A;--radius:18px;--shadow:0 1px 2px rgba(23,32,56,.06),0 8px 24px -14px rgba(23,32,56,.18);--shadow-sm:0 1px 3px rgba(23,32,56,.08)}
+:root[data-theme="dark"]{--bg:#0F1422;--bg-soft:#222A3F;--card:#181F31;--ink:#EEF1F8;--mute:#9AA4BC;--line:#2A3249;--gold:#E9B754;--sage:#4BB58E}
+body{background:var(--bg);padding-top:0;user-select:none;overscroll-behavior-y:none}
+.reader-box,.item-card,input,textarea{user-select:text}
+main{padding-top:0}
+.topbar{position:sticky;top:0;z-index:20;margin:0 -16px 18px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;background:#172038;color:#fff;border-radius:0 0 22px 22px;box-shadow:0 8px 20px -12px rgba(10,15,30,.6)}
+.brand-mark{background:linear-gradient(160deg,#FFD57A,#E79B24);color:#172038;box-shadow:0 0 22px rgba(255,196,80,.45);border-radius:12px}
+.brand-txt b{font:700 19px var(--font-serif)}
+.brand-txt small{color:#B7C0DA}
+.topbar .icon-btn{background:rgba(255,255,255,.1);border:0;color:#fff;width:42px;height:42px;border-radius:50%;box-shadow:none}
+svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hero{text-align:left}.hero p{margin:0}
+.card,.plan-card{border-color:var(--line)}
+.plan-card.active{border:2px solid var(--sage)}
+.btn{min-height:52px;border-radius:14px;box-shadow:none;font-weight:700}
+:root[data-theme="dark"] .btn:not(.soft){color:#0F1422}
+.stat-box{border-radius:12px}
+.reader-box{line-height:1.8;box-shadow:var(--shadow)}
+.nav-bottom{max-width:580px;margin:0 auto;background:var(--card);padding-top:6px;box-shadow:0 -6px 20px -14px rgba(23,32,56,.3)}
+.nav-bottom button{gap:3px}
+.nav-bottom button span{display:grid;place-items:center;width:56px;height:28px;border-radius:99px;transition:background .2s}
+.nav-bottom button.active{background:none;color:var(--ink)}
+.nav-bottom button.active span{background:var(--gold-soft);color:var(--gold)}
+:focus-visible{outline:2px solid #E9A52F;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -959,12 +986,12 @@ function topbar(){
   var on = navigator.onLine;
   return '<header class="topbar">' +
     '<div class="brand">' +
-      '<div class="brand-mark">☀️</div>' +
-      '<div class="brand-txt"><b>Luz Diária</b><small>' + (on ? "Online · IndexedDB ativo" : "Modo Offline ativo") + '</small></div>' +
+      '<div class="brand-mark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg></div>' +
+      '<div class="brand-txt"><b>Luz Diária</b><small>' + (on ? "Bíblia em 1 ano" : "Sem internet") + '</small></div>' +
     '</div>' +
     '<div class="icon-row">' +
-      '<button class="icon-btn" data-open-offline="1" title="Gerenciar Bíblia offline">📦</button>' +
-      '<button class="icon-btn" data-toggle-theme="1" title="Alternar tema">' + (P.theme === "dark" ? "☀️" : "🌙") + '</button>' +
+      '<button class="icon-btn" data-open-offline="1" title="Gerenciar Bíblia offline" aria-label="Bíblia offline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>' +
+      '<button class="icon-btn" data-toggle-theme="1" title="Alternar tema" aria-label="Alternar tema">' + (P.theme === "dark" ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.5 10.5z"/></svg>') + '</button>' +
     '</div>' +
   '</header>';
 }
@@ -976,10 +1003,10 @@ function renderNav(){
   var n = document.createElement("nav");
   n.className = "nav-bottom";
   n.innerHTML =
-    '<button data-tab="home" class="' + (S.tab==="home"?"active":"") + '"><span>🏠</span>Hoje</button>' +
-    '<button data-tab="bible" class="' + (S.tab==="bible"?"active":"") + '"><span>📖</span>Bíblia</button>' +
-    '<button data-tab="journal" class="' + (S.tab==="journal"?"active":"") + '"><span>📝</span>Diário</button>' +
-    '<button data-tab="plans" class="' + (S.tab==="plans"?"active":"") + '"><span>🧭</span>Planos</button>';
+    '<button data-tab="home" class="' + (S.tab==="home"?"active":"") + '"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg></span>Hoje</button>' +
+    '<button data-tab="bible" class="' + (S.tab==="bible"?"active":"") + '"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zv14"/></svg></span>Bíblia</button>' +
+    '<button data-tab="journal" class="' + (S.tab==="journal"?"active":"") + '"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/></svg></span>Diário</button>' +
+    '<button data-tab="plans" class="' + (S.tab==="plans"?"active":"") + '"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.500 8.500-2 5-5 2 2-5z"/></svg></span>Planos</button>';
   document.body.appendChild(n);
 }
 

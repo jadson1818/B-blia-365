@@ -3,8 +3,8 @@
   "short_name": "Luz Diária",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FAF8F3",
-  "theme_color": "#C58B1E",
+  "background_color": "#F3F4F8",
+  "theme_color": "#172038",
   "lang": "pt-BR",
   "icons": [
     {
