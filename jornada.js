@@ -1,6 +1,6 @@
 (function(){
 var st=document.createElement("style");
-st.textContent=':root:not([data-theme="dark"]){--bg:#EEF5FB;--bg-soft:#E3EFF9;--line:#CFE0EF;--gold:#2F6FB0;--gold-soft:#DCEBF8}.jb{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}.jb i{display:block;height:100%;background:var(--gold);transition:width .6s}.jm{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-top:12px}.jf{border:2px solid var(--line);border-radius:14px;padding:8px 4px;text-align:center;font-size:12px}.jf.on{background:var(--gold);border-color:var(--gold);color:#fff}.card summary{font-weight:700;cursor:pointer}.card input{width:100%;padding:10px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}';
+st.textContent=':root:not([data-theme="dark"]){--bg:#EEF5FB;--bg-soft:#E3EFF9;--line:#CFE0EF;--gold:#2F6FB0;--gold-soft:#DCEBF8}.jb{height:12px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0}.jb i{display:block;height:100%;background:var(--gold);transition:width .6s}.jt{display:flex;align-items:center;gap:16px;margin-bottom:6px}.jr{width:104px;height:104px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 76%,transparent 78%),conic-gradient(var(--gold) calc(var(--p)*1%),var(--line) 0)}.jr b{font-size:22px}.jg{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.jg summary,.jl{display:grid;grid-template-columns:1fr auto;gap:5px 10px}.jg summary{list-style:none}.jg summary::-webkit-details-marker{display:none}.jg summary span::after{content:" ▾";color:var(--mute)}.jg[open] summary span::after{content:" ▴"}.jp{grid-column:1/-1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.jp i{display:block;height:100%;background:var(--gold)}.jl{margin-top:14px;font-size:14px}.jl.on b,.jl.on .jp i{color:var(--sage)}.jl.on .jp i{background:var(--sage)}.card summary{font-weight:700;cursor:pointer}.card input{width:100%;padding:10px;margin-top:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}';
 document.head.appendChild(st);
 function J(){P.j=P.j||{lidos:{},start:{},red:{},grupo:[],nome:""};return P.j;}
 var base=chaptersForDay;
@@ -25,6 +25,21 @@ function badges(){
   [7,30,100,365].forEach(function(n){if(P.seq>=n)L.push(["🔥",n+" dias seguidos"]);});
   return L;
 }
+function pc(n,t){if(n>=t)return "100%";var v=n/t*100;return (v<10&&n?Math.max(.1,Math.floor(v*10)/10):Math.floor(v)).toString().replace(".",",")+"%";}
+function jornada(total){
+  var h='<section class="card"><div class="jt"><div class="jr" style="--p:'+(total/1189*100)+'"><b>'+pc(total,1189)+'</b></div><div><h3>Sua jornada</h3><p class="muted">'+total+' de 1189 capítulos lidos</p></div></div>';
+  [["Antigo Testamento",0,39],["Novo Testamento",39,66]].forEach(function(g){
+    var n=0,t=0,itens="";
+    B.slice(g[1],g[2]).forEach(function(b,k){
+      var c=count(g[1]+k);n+=c;t+=b[1];
+      itens+='<div class="jl'+(c===b[1]?" on":"")+'"><span>'+esc(b[0])+'</span><b>'+(c===b[1]?"✓ ":"")+pc(c,b[1])+'</b><div class="jp"><i style="width:'+(c/b[1]*100)+'%"></i></div></div>';
+    });
+    h+='<details class="jg"'+(JA[g[1]]?" open":"")+' data-g="'+g[1]+'"><summary><span>'+g[0]+'</span><b>'+pc(n,t)+'</b><div class="jp"><i style="width:'+(n/t*100)+'%"></i></div></summary>'+itens+'</details>';
+  });
+  return h+'</section>';
+}
+var JA={};
+document.addEventListener("toggle",function(e){var g=e.target.dataset&&e.target.dataset.g;if(g!==undefined)JA[g]=e.target.open;},true);
 renderHome=function(){
   if(!P.activePlan||S.choosePlan){renderPlanSelector(!!P.activePlan);return;}
   sync();
@@ -39,7 +54,7 @@ renderHome=function(){
   if(list.length)h+='<button class="btn gold" data-start-day="1">Continuar leitura</button><div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-j="curto">Dia corrido: só 1 capítulo</button></div>';
   h+='<div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-choose-plan="1">Trocar plano</button></div></div>';
   if(late>1&&list.length&&!j.red[plan.id])h+='<div class="card"><h3>Que bom te ver!</h3><p class="muted">Você pode seguir no seu ritmo ou dividir o que falta para terminar na data original.</p><button class="btn soft" data-j="red">Redistribuir leituras</button></div>';
-  h+='<details class="card" open><summary>🗺️ Jornada: '+total+' de 1189 capítulos</summary><div class="jm">'+B.map(function(b,i){var n=count(i);return '<div class="jf'+(n===b[1]?" on":"")+'">'+esc(b[0])+'<br>'+(n===b[1]?"★":n+"/"+b[1])+'</div>';}).join("")+'</div></details>';
+  h+=jornada(total);
   h+='<details class="card"><summary>🏅 Conquistas ('+bs.length+')</summary>'+(bs.length?bs.map(function(x,i){return '<p>'+x[0]+' '+esc(x[1])+' <button class="btn soft sm" data-j="share" data-i="'+i+'">Compartilhar</button></p>';}).join(""):'<p class="muted">Termine seu primeiro livro para ganhar um selo.</p>')+'</details>';
   var rank=[{n:"Você",c:total,s:streak()}].concat(j.grupo).sort(function(a,b){return b.c-a.c;});
   h+='<details class="card"><summary>👥 Meu grupo</summary>'+rank.map(function(m,i){return '<p>'+(i+1)+'º '+esc(m.n)+': '+m.c+' cap. · 🔥'+m.s+(m.d?' <small class="muted">em '+m.d+'</small>':'')+'</p>';}).join("")+'<input id="jn" placeholder="Seu nome" value="'+esc(j.nome)+'"><button class="btn soft" data-j="send">Enviar meu progresso</button><input id="jc" placeholder="Cole aqui o código de um amigo"><button class="btn soft" data-j="add">Adicionar ao grupo</button></details>';
