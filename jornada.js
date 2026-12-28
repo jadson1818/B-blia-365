@@ -55,11 +55,32 @@ renderHome=function(){
   h+='<div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-choose-plan="1">Trocar plano</button></div></div>';
   if(late>1&&list.length&&!j.red[plan.id])h+='<div class="card"><h3>Que bom te ver!</h3><p class="muted">Você pode seguir no seu ritmo ou dividir o que falta para terminar na data original.</p><button class="btn soft" data-j="red">Redistribuir leituras</button></div>';
   h+=jornada(total);
+  h+='<div class="card"><h3>⏰ Hora da leitura</h3><p class="muted">'+(j.aviso?"Lembrete ativo todos os dias às "+esc(j.hora)+".":"Escolha o horário para receber o aviso no celular.")+'</p><input type="time" id="jh" aria-label="Horário da leitura" value="'+esc(j.hora||"07:00")+'"><button class="btn gold" style="margin-top:10px" data-j="on">'+(j.aviso?"Mudar horário":"Ativar lembrete")+'</button>'+(j.aviso?'<button class="btn soft" style="margin-top:8px" data-j="off">Desativar</button>':'')+'</div>';
   h+='<details class="card"><summary>🏅 Conquistas ('+bs.length+')</summary>'+(bs.length?bs.map(function(x,i){return '<p>'+x[0]+' '+esc(x[1])+' <button class="btn soft sm" data-j="share" data-i="'+i+'">Compartilhar</button></p>';}).join(""):'<p class="muted">Termine seu primeiro livro para ganhar um selo.</p>')+'</details>';
   var rank=[{n:"Você",c:total,s:streak()}].concat(j.grupo).sort(function(a,b){return b.c-a.c;});
   h+='<details class="card"><summary>👥 Meu grupo</summary>'+rank.map(function(m,i){return '<p>'+(i+1)+'º '+esc(m.n)+': '+m.c+' cap. · 🔥'+m.s+(m.d?' <small class="muted">em '+m.d+'</small>':'')+'</p>';}).join("")+'<input id="jn" placeholder="Seu nome" value="'+esc(j.nome)+'"><button class="btn soft" data-j="send">Enviar meu progresso</button><input id="jc" placeholder="Cole aqui o código de um amigo"><button class="btn soft" data-j="add">Adicionar ao grupo</button></details>';
   appEl.innerHTML=h;barEl.innerHTML="";renderNav();
 };
+var SERVIDOR="https://luz-diaria.jadsonsilva35.workers.dev"; // endereço do Worker, sem barra no final
+async function lembrete(ligar){
+  try{
+    if(!SERVIDOR)return alert("O lembrete ainda não foi configurado.");
+    if(!("PushManager" in window)||!("Notification" in window))return alert("Este navegador não permite notificações. No iPhone, adicione o app à Tela de Início e abra por lá.");
+    var hora=document.getElementById("jh").value;
+    if(ligar&&!hora)return alert("Escolha um horário.");
+    if(ligar&&await Notification.requestPermission()!=="granted")return alert("Permita as notificações nas configurações do celular.");
+    var reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
+    if(ligar&&!sub){
+      var pub=await (await fetch(SERVIDOR)).text(),bin=atob(pub.replace(/-/g,"+").replace(/_/g,"/"));
+      sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(bin,function(c){return c.charCodeAt(0);})});
+    }
+    if(sub){
+      var r=await fetch(SERVIDOR+(ligar?"/entrar":"/sair"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint,hora:hora,tz:Intl.DateTimeFormat().resolvedOptions().timeZone})});
+      if(!r.ok)throw new Error();
+    }
+    J().aviso=ligar;if(ligar)J().hora=hora;saveState();render();
+  }catch(e){alert("Não foi possível salvar o lembrete. Verifique a internet e tente de novo.");}
+}
 function send(text,file){
   var data=file&&navigator.canShare&&navigator.canShare({files:[file]})?{files:[file],text:text}:{text:text};
   if(navigator.share)navigator.share(data).catch(function(){});
@@ -94,6 +115,7 @@ window.addEventListener("click",function(e){
   var p=getPlan(P.activePlan),g=getPlanProgress(p.id);
   if(a==="curto"){j.curto=true;S.L=chaptersForDay(p,g.dia).slice(0,g.chIndex+1);S.i=g.chIndex;S.fase="ler";S.vidas=3;S.combo=0;S.playing=true;render();return;}
   if(a==="red")j.red[p.id]={d:g.dia,c:doneIdx(p,g)-g.chIndex,n:Math.max(1,p.days-days(j.start[p.id],todayStr(0)))};
+  if(a==="on"||a==="off")return lembrete(a==="on");
   if(a==="share")return card(badges()[+t.dataset.i]);
   if(a==="send"){j.nome=document.getElementById("jn").value.trim()||"Amigo";saveState();return send("LUZ|"+j.nome.replace(/\|/g," ")+"|"+Object.keys(j.lidos).length+"|"+streak()+"|"+todayStr(0));}
   if(a==="add"){var m=document.getElementById("jc").value.match(/LUZ\|([^|]+)\|(\d+)\|(\d+)\|([\d-]+)/);if(!m)return alert("Código não reconhecido.");j.grupo=j.grupo.filter(function(x){return x.n!==m[1];});j.grupo.push({n:m[1],c:+m[2],s:+m[3],d:m[4]});}

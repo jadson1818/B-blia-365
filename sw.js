@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v9";
+const CACHE_NAME = "luz-diaria-pwa-v11";
 const ASSETS = [
   "./",
   "./index.html",
@@ -32,4 +32,17 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.match(e.request).then((cached) => cached || fetch(e.request))
   );
+});
+
+self.addEventListener("push", (e) => {
+  e.waitUntil(self.registration.showNotification("Luz Diária", {
+    body: "É hora da sua leitura bíblica 📖",
+    icon: "./icon-192.png",
+    tag: "leitura"
+  }));
+});
+
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(clients.matchAll({ type: "window" }).then((l) => l[0] ? l[0].focus() : clients.openWindow("./")));
 });
