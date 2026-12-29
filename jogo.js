@@ -7,7 +7,11 @@ FIG:[["eden","Jardim do Éden",function(g){return g.E.length>=1}],["arca","Arca 
 {id:"exodo",nome:"Êxodo",b:1,caps:40,chave:"jogoExodo",marcos:[0,6],FIM:[725,135],
 PT:[[770,2450],[590,2255],[795,2067],[796,1878],[571,1721],[751,1507],[682,1271],[746,1017],[619,844],[644,704],[925,640],[672,520],[694,391],[772,291]],
 W:[[[660,2370],[580,2300]],[[600,2210],[700,2130]],[[850,2030],[900,1950],[820,1890]],[[640,1800],[565,1730]],[[620,1650],[730,1570]],[[760,1480],[690,1390],[645,1310]],[[720,1230],[760,1170],[730,1080]],[[755,980],[790,940],[690,875]],[[530,805],[520,745],[640,705]],[[800,675]],[[925,640],[860,575],[700,530]],[[560,480],[580,440]],[[720,380],[865,350],[790,295]],[[645,260],[720,190]]],
-FIG:[["sarca","Sarça Ardente",function(g){return g.E.length>=1}],["travessia","Travessia do Mar",function(g){return g.E.length>=7}],["tabernaculo","O Tabernáculo",function(g){return g.fim}]]}
+FIG:[["sarca","Sarça Ardente",function(g){return g.E.length>=1}],["travessia","Travessia do Mar",function(g){return g.E.length>=7}],["tabernaculo","O Tabernáculo",function(g){return g.fim}]]},
+{id:"mateus",nome:"Mateus",b:39,caps:28,chave:"jogoMateus",marcos:[0,2],FIM:[700, 250],
+PT:[[700, 2430], [1000, 2180], [600, 1960], [330, 1730], [620, 1520], [1000, 1340], [780, 1100], [420, 940], [620, 700], [900, 500]],
+W:[[[760, 2305]], [[890, 2070]], [[375, 1845]], [[565, 1625]], [[720, 1430]], [[980, 1220]], [[510, 1020]], [[610, 820]], [[670, 600]], [[890, 375]]],
+FIG:[["belem","A Estrela de Belém",function(g){return g.E.length>=1}],["monte","Sermão do Monte",function(g){return g.E.length>=3}],["tumulo","O Túmulo Vazio",function(g){return g.fim}]]}
 ];
 var L=LIVROS[0],N,R,PT,W,FIG,NIV,MAX;
 function usar(k){L=LIVROS[k];var p=window.PERGUNTAS[L.id];N=p.N;R=p.R;PT=L.PT;W=L.W;FIG=L.FIG;NIV=N.length;MAX=NIV*3;}
@@ -106,17 +110,51 @@ function abrirJogo(k){
   q("[data-v]").onclick=function(){tela.remove();tela=null;andando=false;render();};
   rot();mapa();q("#jmapa img").onload=function(){rolar((andou<NIV?PT[andou]:L.FIM)[1]);};
 }
+var aberta={};
+document.addEventListener("toggle",function(e){var k=e.target.dataset&&e.target.dataset.pasta;if(k)aberta[k]=e.target.open;},true);
+function pasta(k,titulo,corpo){return '<details class="card" data-pasta="'+k+'"'+(aberta[k]?" open":"")+'><summary>'+titulo+'</summary>'+corpo+'</details>';}
+function liberados(){
+  var l={},plan=getPlan(P.activePlan),pr=getPlanProgress(plan.id);
+  for(var d=0;d<=Math.min(pr.dia,plan.days-1);d++)chaptersForDay(plan,d).forEach(function(c){l[c[0]]=1;});
+  Object.keys((P.j&&P.j.lidos)||{}).forEach(function(k){l[k.split("-")[0]]=1;});
+  return l;
+}
+function botao(l){
+  usar(l);var g=G();
+  return '<button class="btn gold" style="margin-top:8px" data-jogo="'+l+'">🗺️ '+L.nome+' · '+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+' · ★ '+total()+'</button>';
+}
+window.jogoTopo=function(){
+  var lib=liberados(),prontos="",breve=[];
+  B.forEach(function(b,n){
+    if(!lib[n])return;
+    var l=LIVROS.findIndex(function(x){return x.b===n});
+    if(l<0){breve.push(b[0]);return;}
+    usar(l);if(!G().fim)prontos+=botao(l);
+  });
+  if(!prontos&&!breve.length)return "";
+  var resumo=breve.slice(-4).join(", ")+(breve.length>4?" e outros":"");
+  return '<div class="card"><h3>🎮 Seus jogos liberados</h3>'+prontos+(breve.length?'<p class="muted" style="margin-top:10px;font-size:13px">Jogo em breve: '+resumo+'</p>':'')+'</div>';
+};
 window.jogoCard=function(){
-  var tem=0,quantas=0,h="",figs="";
+  var tem=0,quantas=0,jogos={},figs="",lib=liberados();
   LIVROS.forEach(function(livro,l){
     usar(l);var g=G();
-    h+='<div class="card"><h3>🗺️ Jogo de '+L.nome+'</h3><p class="muted">'+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+' · ★ '+total()+'</p><button class="btn gold" data-jogo="'+l+'">Jogar</button></div>';
+    if(lib[livro.b])jogos[livro.b]=botao(l);
+    usar(l);g=G();
     FIG.forEach(function(f,k){
       quantas++;if(f[2](g))tem++;
       figs+=f[2](g)?'<img data-fig="'+l+'-'+k+'" src="img/'+f[0]+'.webp" alt="'+f[1]+'" style="width:100%;border-radius:10px">':'<div style="border:2px dashed var(--line);border-radius:12px;padding:24px 4px">🔒<br>'+f[1]+'</div>';
     });
   });
-  return h+'<details class="card" open><summary>🖼️ Figurinhas ('+tem+' de '+quantas+')</summary><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;font-size:12px">'+figs+'</div></details>';
+  var lista=[["Antigo Testamento",0,39],["Novo Testamento",39,66]].map(function(t){
+    var prontos="",breve="";
+    B.slice(t[1],t[2]).forEach(function(b,i){
+      var n=t[1]+i;
+      if(jogos[n])prontos+=jogos[n];else breve+='<div style="border:1px dashed var(--line);border-radius:10px;padding:8px 2px">'+(lib[n]?"⏳":"🔒")+'<br>'+b[0]+'</div>';
+    });
+    return '<p style="font-weight:800;margin-top:14px">'+t[0]+'</p>'+prontos+'<div class="muted" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center;font-size:11px">'+breve+'</div>';
+  }).join("");
+  return pasta("jogos","📚 Todos os jogos ("+Object.keys(lib).length+" de 66 liberados)",lista)+pasta("figs","🖼️ Figurinhas ("+tem+" de "+quantas+")",'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;font-size:12px">'+figs+'</div>');
 };
 document.addEventListener("click",function(e){
   if(!e.target.closest)return;
