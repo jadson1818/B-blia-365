@@ -1145,7 +1145,7 @@ function renderPlay(){
         '</div>' +
       '</div>' +
       '<div class="reader-box" id="daily-reader"></div>' +
-      '<button class="btn gold" data-done-read="1" style="margin-top:14px">Concluir leitura e responder →</button>' +
+      (cur[0]===0?'<button class="btn gold" data-next-ch="1" style="margin-top:14px">Marcar como lido ✓</button>':'<button class="btn gold" data-done-read="1" style="margin-top:14px">Concluir leitura e responder →</button>') +
     '</div>';
     appEl.innerHTML = h;
     renderChapterInto("daily-reader", book, ch, false);
@@ -1340,6 +1340,7 @@ document.addEventListener("click", function(e){
   }
   if(d.nextCh){
     barEl.innerHTML = "";
+    if(S.fase === "ler") P.xp += 10;
     var pl = getPlan(P.activePlan), prg = getPlanProgress(pl.id);
     S.i++; S.fase = "ler";
     if(S.i >= S.L.length){
@@ -1427,6 +1428,7 @@ seedOfflineDBIfEmpty().then(function(){
   render();
 });
 </script>
+<script src="./jogo.js"></script>
 <script src="./jornada.js"></script>
 </body>
 </html>
