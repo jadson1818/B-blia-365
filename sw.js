@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v23";
+const CACHE_NAME = "luz-diaria-pwa-v25";
 const ASSETS = [
   "./",
   "./index.html",
@@ -16,9 +16,6 @@ const ASSETS = [
   './perguntas/exodo.js',
   './perguntas/mateus.js',
   './img/mateus.webp',
-  './img/belem.webp',
-  './img/monte.webp',
-  './img/tumulo.webp',
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png",
