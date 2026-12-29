@@ -55,7 +55,8 @@ renderHome=function(){
   h+='<div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-choose-plan="1">Trocar plano</button></div></div>';
   if(late>1&&list.length&&!j.red[plan.id])h+='<div class="card"><h3>Que bom te ver!</h3><p class="muted">Você pode seguir no seu ritmo ou dividir o que falta para terminar na data original.</p><button class="btn soft" data-j="red">Redistribuir leituras</button></div>';
   h+=jornada(total);
-  h+='<div class="card"><h3>⏰ Hora da leitura</h3><p class="muted">'+(j.aviso?"Lembrete ativo todos os dias às "+esc(j.hora)+".":"Escolha o horário para receber o aviso no celular.")+'</p><input type="time" id="jh" aria-label="Horário da leitura" value="'+esc(j.hora||"07:00")+'"><button class="btn gold" style="margin-top:10px" data-j="on">'+(j.aviso?"Mudar horário":"Ativar lembrete")+'</button>'+(j.aviso?'<button class="btn soft" style="margin-top:8px" data-j="off">Desativar</button>':'')+'</div>';
+  var av=null;try{av=localStorage.getItem("luzLembrete");}catch(e){}
+  h+='<div class="card"><h3>⏰ Hora da leitura</h3>'+(av?'<p style="color:var(--sage);font-weight:700">✅ Lembrete ativo todos os dias às '+esc(av)+'</p>':'<p class="muted">Escolha o horário para receber o aviso no celular.</p>')+'<input type="time" id="jh" aria-label="Horário da leitura" value="'+esc(av||"07:00")+'"><button class="btn '+(av?"soft":"gold")+'" style="margin-top:10px" data-j="on">'+(av?"Mudar horário":"Ativar lembrete")+'</button>'+(av?'<button class="btn soft" style="margin-top:8px" data-j="off">Desativar lembrete</button>':'')+'</div>';
   h+='<details class="card"><summary>🏅 Conquistas ('+bs.length+')</summary>'+(bs.length?bs.map(function(x,i){return '<p>'+x[0]+' '+esc(x[1])+' <button class="btn soft sm" data-j="share" data-i="'+i+'">Compartilhar</button></p>';}).join(""):'<p class="muted">Termine seu primeiro livro para ganhar um selo.</p>')+'</details>';
   var rank=[{n:"Você",c:total,s:streak()}].concat(j.grupo).sort(function(a,b){return b.c-a.c;});
   h+='<details class="card"><summary>👥 Meu grupo</summary>'+rank.map(function(m,i){return '<p>'+(i+1)+'º '+esc(m.n)+': '+m.c+' cap. · 🔥'+m.s+(m.d?' <small class="muted">em '+m.d+'</small>':'')+'</p>';}).join("")+'<input id="jn" placeholder="Seu nome" value="'+esc(j.nome)+'"><button class="btn soft" data-j="send">Enviar meu progresso</button><input id="jc" placeholder="Cole aqui o código de um amigo"><button class="btn soft" data-j="add">Adicionar ao grupo</button></details>';
@@ -78,7 +79,7 @@ async function lembrete(ligar){
       var r=await fetch(SERVIDOR+(ligar?"/entrar":"/sair"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({endpoint:sub.endpoint,hora:hora,tz:Intl.DateTimeFormat().resolvedOptions().timeZone})});
       if(!r.ok)throw new Error();
     }
-    J().aviso=ligar;if(ligar)J().hora=hora;saveState();render();
+    if(ligar)localStorage.setItem("luzLembrete",hora);else localStorage.removeItem("luzLembrete");render();
   }catch(e){alert("Não foi possível salvar o lembrete. Verifique a internet e tente de novo.");}
 }
 function send(text,file){
