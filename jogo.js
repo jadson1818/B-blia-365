@@ -1,21 +1,22 @@
 (function(){
-var N=[
-[["Em que dia Deus criou o ser humano?","Sexto","Quarto","Sétimo"],["De que Deus formou o homem?","Do pó da terra","Da água","De uma árvore"],["Quem enganou Eva?","A serpente","O corvo","O leão"]],
-[["Quem matou Abel?","Caim","Sete","Lameque"],["Quem viveu mais anos?","Matusalém","Adão","Enoque"],["Quem construiu a arca?","Noé","Abrão","Ló"]],
-[["Quantos dias durou a chuva do dilúvio?","40","7","100"],["Que ave voltou com uma folha de oliveira?","A pomba","O corvo","A águia"],["Qual foi o sinal da aliança com Noé?","O arco-íris","Uma estrela","O fogo"]],
-[["Qual torre os homens começaram a construir?","Babel","Siloé","Davi"],["Para qual terra Abrão foi?","Canaã","Babilônia","Moabe"],["Como se chamava a esposa de Abrão?","Sarai","Rebeca","Raquel"]],
-[["Que região Ló escolheu?","A planície do Jordão","O monte Sinai","O Egito"],["Quem era rei de Salém e sacerdote?","Melquisedeque","Abimeleque","Faraó"],["Com o que Deus comparou a descendência de Abrão em Gênesis 15?","Estrelas","Árvores","Peixes"]]];
-N.push.apply(N,[[["Quem era a mãe de Ismael?", "Agar", "Sara", "Rebeca"], ["Que novo nome Deus deu a Abrão?", "Abraão", "Israel", "Isaque"], ["Quem riu ao ouvir que teria um filho já idosa?", "Sara", "Agar", "Raquel"]], [["Em que se transformou a mulher de Ló?", "Estátua de sal", "Pedra", "Árvore"], ["Como se chamou o filho de Abraão e Sara?", "Isaque", "Ismael", "Jacó"], ["Que rei de Gerar mandou buscar Sara?", "Abimeleque", "Faraó", "Melquisedeque"]], [["Para que região Abraão levou Isaque?", "Moriá", "Gósen", "Edom"], ["Onde Sara foi sepultada?", "Caverna de Macpela", "Betel", "Siquém"], ["Quem deu água ao servo e aos camelos?", "Rebeca", "Raquel", "Lia"]], [["Por que comida Esaú vendeu a primogenitura?", "Guisado de lentilhas", "Pão com mel", "Figos"], ["Quem era o irmão gêmeo de Jacó?", "Esaú", "José", "Labão"], ["Quem abençoou Jacó pensando ser Esaú?", "Isaque", "Abraão", "Labão"]], [["Com o que Jacó sonhou?", "Uma escada", "Uma arca", "Uma torre"], ["Que nome Jacó deu àquele lugar?", "Betel", "Babel", "Salém"], ["Quantos anos Jacó combinou trabalhar por Raquel?", "7", "3", "12"]], [["Quem perseguiu Jacó quando ele partiu?", "Labão", "Esaú", "Faraó"], ["Que novo nome Jacó recebeu?", "Israel", "Judá", "Abraão"], ["Quem abraçou Jacó no reencontro?", "Esaú", "Labão", "Isaque"]], [["Como se chamava a filha de Jacó?", "Diná", "Tamar", "Lia"], ["Quem morreu depois de dar à luz Benjamim?", "Raquel", "Lia", "Rebeca"], ["Por qual outro nome Esaú é conhecido?", "Edom", "Moabe", "Amom"]], [["O que Jacó fez especialmente para José?", "Uma túnica", "Um anel", "Uma harpa"], ["Quem era a nora de Judá?", "Tamar", "Diná", "Rute"], ["Quem comprou José no Egito?", "Potifar", "Abimeleque", "Labão"]], [["José interpretou os sonhos do copeiro e de quem?", "Do padeiro", "Do pastor", "Do carcereiro"], ["Quantas vacas gordas Faraó viu no sonho?", "7", "10", "12"], ["Que irmão ficou preso no Egito?", "Simeão", "Rúben", "Judá"]], [["Que irmão foi levado na segunda viagem?", "Benjamim", "Levi", "Dã"], ["O que José mandou esconder no saco de Benjamim?", "Um copo de prata", "Uma túnica", "Um cajado"], ["Quem chorou e se revelou aos irmãos?", "José", "Judá", "Rúben"]], [["Em que terra a família de Jacó foi morar?", "Gósen", "Canaã", "Midiã"], ["Quantos filhos de José Jacó abençoou?", "2", "3", "12"], ["Quem recebeu a mão direita de Jacó?", "Efraim", "Manassés", "Benjamim"]], [["Que filho de Jacó é comparado a um leão?", "Judá", "Levi", "José"], ["Onde Jacó foi sepultado?", "Caverna de Macpela", "Egito", "Betel"], ["José disse que Deus transformou o mal em quê?", "Bem", "Silêncio", "Castigo"]]]);
-var R=[["Como se chamava o filho de Adão nascido depois da morte de Abel?","Sete","Enos","Cam"],["Em que montes a arca parou?","Ararate","Sinai","Carmelo"],["Quem era o pai de Abrão?","Terá","Naor","Harã"],["Qual destes era filho de Noé?","Sem","Ló","Isaque"],["Como se chamava o jardim?","Éden","Getsêmani","Gerar"]];
-var PT=[[680,2470],[940,2350],[700,2190],[690,2050],[960,1750],[1120,1610],[890,1520],[600,1485],[370,1410],[620,1290],[760,1190],[360,930],[380,790],[640,710],[890,600],[660,470],[850,320]];
-var W=[[[800,2420]],[[950,2270],[830,2210]],[[560,2140],[620,2080]],[[750,2040],[900,1950],[1040,1870]],[[1040,1690]],[[1030,1540]],[[740,1505]],[[460,1470]],[[420,1350],[540,1305]],[[720,1260]],[[830,1130],[700,1030],[480,990]],[[280,870],[300,820]],[[430,750],[540,730]],[[760,690],[880,640]],[[960,560],[800,510]],[[640,420],[760,350]],[[900,290]]];
-
-var FIG=[["eden","Jardim do Éden",function(g){return g.E.length>=1}],["arca","Arca de Noé",function(g){return g.E.length>=9}],["jose","José no Egito",function(g){return g.fim}]];
+var LIVROS=[
+{id:"genesis",nome:"Gênesis",b:0,caps:50,chave:"jogo",marcos:[0,8],FIM:[1090,210],
+PT:[[680,2470],[940,2350],[700,2190],[690,2050],[960,1750],[1120,1610],[890,1520],[600,1485],[370,1410],[620,1290],[760,1190],[360,930],[380,790],[640,710],[890,600],[660,470],[850,320]],
+W:[[[800,2420]],[[950,2270],[830,2210]],[[560,2140],[620,2080]],[[750,2040],[900,1950],[1040,1870]],[[1040,1690]],[[1030,1540]],[[740,1505]],[[460,1470]],[[420,1350],[540,1305]],[[720,1260]],[[830,1130],[700,1030],[480,990]],[[280,870],[300,820]],[[430,750],[540,730]],[[760,690],[880,640]],[[960,560],[800,510]],[[640,420],[760,350]],[[900,290]]],
+FIG:[["eden","Jardim do Éden",function(g){return g.E.length>=1}],["arca","Arca de Noé",function(g){return g.E.length>=9}],["jose","José no Egito",function(g){return g.fim}]]},
+{id:"exodo",nome:"Êxodo",b:1,caps:40,chave:"jogoExodo",marcos:[0,6],FIM:[725,135],
+PT:[[770,2450],[590,2255],[795,2067],[796,1878],[571,1721],[751,1507],[682,1271],[746,1017],[619,844],[644,704],[925,640],[672,520],[694,391],[772,291]],
+W:[[[660,2370],[580,2300]],[[600,2210],[700,2130]],[[850,2030],[900,1950],[820,1890]],[[640,1800],[565,1730]],[[620,1650],[730,1570]],[[760,1480],[690,1390],[645,1310]],[[720,1230],[760,1170],[730,1080]],[[755,980],[790,940],[690,875]],[[530,805],[520,745],[640,705]],[[800,675]],[[925,640],[860,575],[700,530]],[[560,480],[580,440]],[[720,380],[865,350],[790,295]],[[645,260],[720,190]]],
+FIG:[["sarca","Sarça Ardente",function(g){return g.E.length>=1}],["travessia","Travessia do Mar",function(g){return g.E.length>=7}],["tabernaculo","O Tabernáculo",function(g){return g.fim}]]}
+];
+var L=LIVROS[0],N,R,PT,W,FIG,NIV,MAX;
+function usar(k){L=LIVROS[k];var p=window.PERGUNTAS[L.id];N=p.N;R=p.R;PT=L.PT;W=L.W;FIG=L.FIG;NIV=N.length;MAX=NIV*3;}
 var tela,andando=false;
-function G(){P.j=P.j||{lidos:{},start:{},red:{},grupo:[],nome:""};return P.j.jogo=P.j.jogo||{E:[],ganhas:0,fim:false,menina:false};}
+function estado(chave){P.j=P.j||{lidos:{},start:{},red:{},grupo:[],nome:""};return P.j[chave]=P.j[chave]||{E:[],ganhas:0,fim:false};}
+function G(){return estado(L.chave);}
 function total(){return G().E.reduce(function(a,b){return a+b},0)+G().ganhas;}
-function lido(c){return !!(P.j&&P.j.lidos["0-"+c]);}
-function caps(i){return [1,2,3].map(function(x){return i*3+x}).filter(function(c){return c<=50});}
+function lido(c){return !!(P.j&&P.j.lidos[L.b+"-"+c]);}
+function caps(i){return [1,2,3].map(function(x){return i*3+x}).filter(function(c){return c<=L.caps});}
 function q(s){return tela.querySelector(s);}
 var andou=0;
 var st=document.createElement("style");
@@ -38,7 +39,7 @@ function quiz(lista,titulo,acabou){
     };});
   })();
 }
-var trecho=function(i){return [PT[i]].concat(W[i],[i<16?PT[i+1]:[1090,210]]);};
+var trecho=function(i){return [PT[i]].concat(W[i],[i<NIV-1?PT[i+1]:L.FIM]);};
 function pontos(pts,ate){
   var h="",prox=45,feito=0,fim=pts[0];
   for(var k=1;k<pts.length;k++){
@@ -51,20 +52,20 @@ function pontos(pts,ate){
   return {h:h,fim:fim,total:feito};
 }
 function boneco(x,y){
-  var m=G().menina,cor=m?"#e8559a":"#2478e0";
+  var m=estado("jogo").menina,cor=m?"#e8559a":"#2478e0";
   return '<g transform="translate('+x+' '+y+')" stroke="#fff" stroke-width="5"><path d="M-12 -30V0M12 -30V0" stroke="#4a2f1a" stroke-width="12"/><path d="'+(m?"M-32 -22L-13 -76H13L32 -22Z":"M-23 -24V-70Q0 -84 23 -70V-24Z")+'" fill="'+cor+'"/><circle cy="-100" r="27" fill="#f1c29a"/><path d="'+(m?"M-30 -78Q-42 -140 0 -134Q42 -140 30 -78Q27 -118 0 -116Q-27 -118 -30 -78Z":"M-27 -106Q-24 -138 6 -132Q30 -128 27 -106Q0 -120 -27 -106Z")+'" fill="#5a3418" stroke="none"/><path d="M-9 -98h.1M9 -98h.1" stroke="#222" stroke-width="7" stroke-linecap="round"/></g>';
 }
 function trilha(){var h="";for(var i=0;i<andou;i++)h+=pontos(trecho(i),1e9).h;return h;}
 function mapa(){
   var g=G(),n=g.E.length,m=q("#jmapa");
   var pos=function(p){return "left:"+p[0]/14.49+"%;top:"+p[1]/25.76+"%"};
-  var p=andou<17?PT[andou]:[1090,210];
-  m.innerHTML='<img src="img/genesis.webp" alt="Mapa de Gênesis">'+PT.map(function(pt,i){
+  var p=andou<NIV?PT[andou]:L.FIM;
+  m.innerHTML='<img src="img/'+L.id+'.webp" alt="Mapa de '+L.nome+'">'+PT.map(function(pt,i){
     return '<button class="n '+(i<n?"ok":i===n?"at":"")+'" data-n="'+i+'" style="'+pos(pt)+'">'+(i===n&&!caps(i).every(lido)?"🔒":i+1)+(i<n?'<span class="e">'+"★".repeat(g.E[i])+"☆".repeat(3-g.E[i])+'</span>':"")+'</button>';
-  }).join("")+'<button class="tr" data-t="1" style="'+pos([1090,210])+'" aria-label="Desafio final">🏆</button><svg viewBox="0 0 1449 2576">'+trilha()+boneco(p[0]-80,p[1]+25)+'</svg>';
-  q("#jtot").textContent="★ "+total()+"/51";
+  }).join("")+'<button class="tr" data-t="1" style="'+pos(L.FIM)+'" aria-label="Desafio final">🏆</button><svg viewBox="0 0 1449 2576">'+trilha()+boneco(p[0]-80,p[1]+25)+'</svg>';
+  q("#jtot").textContent="★ "+total()+"/"+MAX;
   [].forEach.call(m.querySelectorAll("[data-n]"),function(b){b.onclick=function(){nivel(+b.dataset.n)}});
-  q("[data-t]").onclick=function(){if(n===17&&!g.fim)final();else if(g.fim)figura(2);};
+  q("[data-t]").onclick=function(){if(n===NIV&&!g.fim)final();else if(g.fim)figura(2);};
 }
 function rolar(y){var m=q("#jmapa");tela.scrollTo({top:m.offsetTop+y*m.offsetWidth/1449-tela.clientHeight*.65,behavior:"smooth"});}
 function andar(depois){
@@ -81,36 +82,45 @@ function andar(depois){
 function nivel(i){
   var g=G();
   if(andando||i!==g.E.length)return;
-  if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ Gênesis "+c+" marcado como lido":"Leia o capítulo "+c+" de Gênesis")+"</p>"}).join(""),"Voltar ao mapa");
+  if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ "+L.nome+" "+c+" marcado como lido":"Leia o capítulo "+c+" de "+L.nome)+"</p>"}).join(""),"Voltar ao mapa");
   quiz(N[i],"Nível "+(i+1),function(ok){
     g.E.push(ok);P.xp+=ok*5;saveState();mapa();
-    aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(i===0?function(){figura(0,function(){})}:i===8?function(){figura(1,function(){})}:i===16?final:null);});
+    aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(i===L.marcos[0]?function(){figura(0,function(){})}:i===L.marcos[1]?function(){figura(1,function(){})}:i===NIV-1?final:null);});
   });
 }
 function final(){
-  var g=G(),falta=51-total();
-  var fecha=function(ok){g.ganhas=ok;g.fim=true;saveState();mapa();aviso("<h3>Gênesis concluído</h3><p>Você terminou com "+total()+" de 51 estrelas.</p>","Ver figurinha",function(){figura(2,function(){})});};
+  var g=G(),falta=MAX-total();
+  var fecha=function(ok){g.ganhas=ok;g.fim=true;saveState();mapa();aviso("<h3>"+L.nome+" concluído</h3><p>Você terminou com "+total()+" de "+MAX+" estrelas.</p>","Ver figurinha",function(){figura(2,function(){})});};
   if(!falta)return fecha(0);
   var n=Math.min(5,falta);
   aviso("<h3>Desafio final</h3><p>Responda "+n+" pergunta(s) para recuperar estrelas.</p>","Começar",function(){quiz(R.slice(0,n),"Recuperação",fecha);});
 }
-function abrirJogo(){
+function abrirJogo(k){
+  usar(k);
   if(typeof sync==="function")sync();
   tela=document.createElement("div");tela.id="jogo";
   tela.innerHTML='<header><button data-v="1">‹ Voltar</button><button data-b="1"></button><b id="jtot"></b></header><div id="jmapa"></div>';
   document.body.appendChild(tela);andou=G().E.length;
-  var b=q("[data-b]"),rot=function(){b.textContent=G().menina?"Boneco: menina":"Boneco: menino";b.style.background=G().menina?"#e8559a":"#2478e0";};
-  b.onclick=function(){if(andando)return;G().menina=!G().menina;saveState();rot();mapa();};
+  var b=q("[data-b]"),rot=function(){b.textContent=estado("jogo").menina?"Boneco: menina":"Boneco: menino";b.style.background=estado("jogo").menina?"#e8559a":"#2478e0";};
+  b.onclick=function(){if(andando)return;estado("jogo").menina=!estado("jogo").menina;saveState();rot();mapa();};
   q("[data-v]").onclick=function(){tela.remove();tela=null;andando=false;render();};
-  rot();mapa();q("#jmapa img").onload=function(){rolar((andou<17?PT[andou]:[1090,210])[1]);};
+  rot();mapa();q("#jmapa img").onload=function(){rolar((andou<NIV?PT[andou]:L.FIM)[1]);};
 }
 window.jogoCard=function(){
-  var g=G(),tem=FIG.filter(function(f){return f[2](g)}).length;
-  return '<div class="card"><h3>🗺️ Jogo de Gênesis</h3><p class="muted">Nível '+Math.min(g.E.length+1,17)+' de 17 · ★ '+total()+'</p><button class="btn gold" data-jogo="1">Jogar</button></div><details class="card" open><summary>🖼️ Figurinhas ('+tem+' de 3)</summary><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;font-size:12px">'+FIG.map(function(f,k){return f[2](g)?'<img data-fig="'+k+'" src="img/'+f[0]+'.webp" alt="'+f[1]+'" style="width:100%;border-radius:10px">':'<div style="border:2px dashed var(--line);border-radius:12px;padding:24px 4px">🔒<br>'+f[1]+'</div>';}).join("")+'</div></details>';
+  var tem=0,quantas=0,h="",figs="";
+  LIVROS.forEach(function(livro,l){
+    usar(l);var g=G();
+    h+='<div class="card"><h3>🗺️ Jogo de '+L.nome+'</h3><p class="muted">'+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+' · ★ '+total()+'</p><button class="btn gold" data-jogo="'+l+'">Jogar</button></div>';
+    FIG.forEach(function(f,k){
+      quantas++;if(f[2](g))tem++;
+      figs+=f[2](g)?'<img data-fig="'+l+'-'+k+'" src="img/'+f[0]+'.webp" alt="'+f[1]+'" style="width:100%;border-radius:10px">':'<div style="border:2px dashed var(--line);border-radius:12px;padding:24px 4px">🔒<br>'+f[1]+'</div>';
+    });
+  });
+  return h+'<details class="card" open><summary>🖼️ Figurinhas ('+tem+' de '+quantas+')</summary><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;font-size:12px">'+figs+'</div></details>';
 };
 document.addEventListener("click",function(e){
   if(!e.target.closest)return;
-  if(e.target.closest("[data-jogo]"))abrirJogo();
-  var f=e.target.closest("[data-fig]");if(f)figura(+f.dataset.fig);
+  var j=e.target.closest("[data-jogo]");if(j)abrirJogo(+j.dataset.jogo);
+  var f=e.target.closest("[data-fig]");if(f){var p=f.dataset.fig.split("-");usar(+p[0]);figura(+p[1]);}
 });
 })();
