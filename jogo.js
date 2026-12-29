@@ -11,7 +11,7 @@ FIG:[["sarca","Sarça Ardente",function(g){return g.E.length>=1}],["travessia","
 {id:"mateus",nome:"Mateus",b:39,caps:28,chave:"jogoMateus",marcos:[0,2],FIM:[1045,360],
 PT:[[760,2500],[596,2236],[905,2045],[635,1847],[850,1610],[894,1393],[799,1109],[546,944],[797,751],[1247,624]],
 W:[[[620,2420],[480,2340],[470,2280]],[[600,2235],[750,2210],[770,2160],[700,2100],[810,2085]],[[940,2030],[1000,1970],[930,1910],[760,1870]],[[600,1840],[520,1790],[560,1730],[680,1675],[850,1610]],[[1040,1555],[1100,1500],[1020,1430]],[[850,1380],[730,1320],[740,1270],[860,1200],[880,1145]],[[780,1100],[600,1075],[460,1035],[440,985],[540,945]],[[700,910],[830,860],[875,810],[830,770],[770,745]],[[900,775],[1040,720],[1150,690],[1260,650]],[[1240,610],[1120,575],[1070,530],[995,485],[1060,440],[1070,405],[1010,385]]],
-FIG:[["belem","A Estrela de Belém",function(g){return g.E.length>=1}],["monte","Sermão do Monte",function(g){return g.E.length>=3}],["tumulo","O Túmulo Vazio",function(g){return g.fim}]]}
+FIG:[["nascimento","O Nascimento",function(g){return g.E.length>=1}],["milagres","Os Milagres",function(g){return g.E.length>=3}],["ressuscitou","Ressuscitou",function(g){return g.fim}]]}
 ];
 var L=LIVROS[0],N,R,PT,W,FIG,NIV,MAX;
 function usar(k){L=LIVROS[k];var p=window.PERGUNTAS[L.id];N=p.N;R=p.R;PT=L.PT;W=L.W;FIG=L.FIG;NIV=N.length;MAX=NIV*3;}
