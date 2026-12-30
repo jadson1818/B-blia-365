@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v30";
+const CACHE_NAME = "luz-diaria-pwa-v31";
 const ASSETS = [
   "./",
   "./index.html",
@@ -45,7 +45,7 @@ const ASSETS = [
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).catch(() => {})
   );
   self.skipWaiting();
 });
@@ -59,9 +59,26 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
+// Página e código: busca primeiro na internet; sem internet, usa a cópia salva.
+// Imagens e textos: usa a cópia salva.
 self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  const codigo = url.origin === location.origin &&
+    (req.mode === "navigate" || /\.(js|html)$/.test(url.pathname));
+  if (!codigo) {
+    e.respondWith(caches.match(req).then((c) => c || fetch(req)));
+    return;
+  }
   e.respondWith(
-    caches.match(e.request).then((cached) => cached || fetch(e.request))
+    fetch(req.url, { cache: "no-cache" }).then((res) => {
+      if (res.ok) {
+        const copia = res.clone();
+        e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copia)));
+      }
+      return res;
+    }).catch(() => caches.match(req).then((c) => c || Response.error()))
   );
 });
 
