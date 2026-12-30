@@ -31,7 +31,7 @@ function selos(){
   var full=function(a){return a.every(function(b){return count(b)===B[b][1];});};
   var faixa=function(a,z){var r=[];for(var i=a;i<z;i++)r.push(i);return r;};
   var total=Object.keys(j.lidos).length;
-  var jogos=["jogo","jogoExodo","jogoLevitico","jogoNumeros","jogoDeuteronomio","jogoMateus","jogoMarcos","jogoLucas","jogoSalmos","jogoJosue","jogoJuizesRute","jogo1Samuel","jogo2Samuel","jogo1Reis","jogo2Reis","jogo1Cronicas","jogo2Cronicas","jogoEsdrasNeemiasEster","jogoJo","jogoProverbios","jogoEclesiastesCantares","jogoJeremias","jogoIsaias"].map(function(k){return j[k];}).filter(function(g){return g&&g.fim;});
+  var jogos=["jogo","jogoExodo","jogoLevitico","jogoNumeros","jogoDeuteronomio","jogoMateus","jogoMarcos","jogoLucas","jogoSalmos","jogoJosue","jogoJuizesRute","jogo1Samuel","jogo2Samuel","jogo1Reis","jogo2Reis","jogo1Cronicas","jogo2Cronicas","jogoEsdrasNeemiasEster","jogoJo","jogoProverbios","jogoEclesiastesCantares","jogoJeremias","jogoIsaias","jogoLamentacoesDaniel","jogoEzequiel","jogoProfetas1","jogoProfetas2","jogoJoao","jogoAtos"].map(function(k){return j[k];}).filter(function(g){return g&&g.fim;});
   var perfeito=jogos.some(function(g){return g.E.reduce(function(a,b){return a+b},0)+g.ganhas===g.E.length*3;});
   var plano=!!P.activePlan&&getPlanProgress(P.activePlan).dia>=getPlan(P.activePlan).days;
   var L=[["🌱","Primeiro passo","Leia o primeiro capítulo",total>0]];
