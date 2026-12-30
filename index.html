@@ -1425,7 +1425,9 @@ loadState();
 if (P.version !== "NVI") P.version = "ARC";
 seedOfflineDBIfEmpty().then(function(){
   autoLoadLocalBibleJSON();
-  render();
+  // espera jogo.js e jornada.js carregarem antes de desenhar a tela
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ render(); });
+  else render();
 });
 </script>
 <script src="./perguntas/genesis.js"></script>
