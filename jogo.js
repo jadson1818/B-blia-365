@@ -20,6 +20,30 @@ W:[[[975,2357],[934,2280],[786,2215]],[[605,2164],[451,2099],[406,2048],[451,199
 FIG:[["moises","Moisés Ensina",function(g){return g.E.length>=1}],["tabuas","As Tábuas da Lei",function(g){return g.E.length>=4}],["nebo","Monte Nebo",function(g){return g.fim}]],
 PT:[[889,2434],[634,2172],[630,1936],[1122,1775],[733,1570],[432,1350],[940,1227],[809,1011],[348,855],[848,735],[952,552],[435,479]],
 W:[[[975,2357],[934,2280],[786,2215]],[[605,2164],[451,2099],[406,2048],[451,1996]],[[824,1896],[1005,1842]],[[1149,1707],[1082,1642],[902,1595]],[[696,1565],[515,1526],[386,1468],[361,1404]],[[618,1301],[824,1256]],[[1005,1211],[1095,1146],[1075,1082],[953,1034]],[[773,1005],[554,960],[399,914]],[[386,818],[541,779],[721,753]],[[927,724],[1088,676],[1136,625],[1082,577]],[[927,547],[773,531],[631,518]],[[283,444],[209,390],[258,337],[374,290]]]},
+{id:"josue",nome:"Josué",b:5,caps:24,chave:"jogoJosue",marcos:[0,3],FIM:[644,487],
+FIG:[["josue-1","A Travessia do Jordão",function(g){return g.E.length>=1}],["josue-2","O Sol Parou",function(g){return g.E.length>=4}],["josue-3","Eu e Minha Casa",function(g){return g.fim}]],
+PT:[[605,2447],[1016,2044],[786,1728],[352,1469],[979,1294],[580,1089],[742,861],[840,650]],
+W:[[[567,2357],[644,2260],[721,2190],[850,2112],[979,2061]],[[1095,2009],[1153,1932],[1153,1855],[1082,1797],[953,1758]],[[580,1700],[412,1662],[309,1597],[296,1520]],[[374,1449],[515,1404],[721,1359],[927,1314]],[[1043,1269],[1075,1211],[1030,1166],[902,1133],[721,1114]],[[541,1082],[399,1030],[367,972],[438,921],[580,882]],[[773,857],[953,824],[1069,779],[1088,734],[1030,689],[902,657]],[[721,638],[554,612],[451,580],[431,547],[489,522]]]},
+{id:"juizes-rute",nome:"Juízes e Rute",b:6,caps:25,partes:[[6,21],[7,4]],chave:"jogoJuizesRute",marcos:[0,4],FIM:[857,496],
+FIG:[["juizes-rute-1","Otniel, o Primeiro Juiz",function(g){return g.E.length>=1}],["juizes-rute-2","Sansão",function(g){return g.E.length>=5}],["juizes-rute-3","Rute nos Campos",function(g){return g.fim}]],
+PT:[[760,2492],[656,2232],[1031,2048],[1059,1754],[528,1628],[649,1370],[1063,1156],[554,980],[735,738]],
+W:[[[902,2434],[940,2383],[876,2318],[734,2273]],[[625,2215],[605,2164],[657,2112],[773,2076],[902,2048]],[[1095,2048],[1236,1996],[1249,1919],[1159,1842]],[[876,1707],[644,1662]],[[464,1610],[374,1533],[374,1468],[477,1410]],[[670,1365],[902,1327],[1056,1262],[1088,1185]],[[1030,1121],[876,1063],[670,1018]],[[489,960],[412,895],[438,837],[580,779]],[[773,728],[927,683],[1018,631],[1024,580],[966,535]]]},
+{id:"1samuel",nome:"1 Samuel",b:8,caps:31,chave:"jogo1Samuel",marcos:[0,5],FIM:[702,242],
+FIG:[["1samuel-1","Samuel Ouve Deus",function(g){return g.E.length>=1}],["1samuel-2","Davi e Golias",function(g){return g.E.length>=6}],["1samuel-3","Davi Poupa Saul",function(g){return g.fim}]],
+PT:[[824,2473],[1230,2185],[750,1995],[305,1763],[810,1593],[760,1397],[704,1214],[856,1018],[1065,786],[549,658],[705,467]],
+W:[[[1030,2409],[1198,2318],[1243,2215]],[[1198,2112],[1082,2041],[902,2009]],[[696,1990],[515,1945],[386,1893],[296,1816]],[[309,1739],[425,1674],[618,1629]],[[1005,1546],[1030,1494],[966,1443],[799,1404]],[[618,1372],[489,1327],[496,1275],[605,1230]],[[760,1204],[902,1166],[1005,1127],[1030,1082],[902,1030]],[[760,992],[721,953],[773,902],[927,857],[1056,811]],[[1005,734],[824,702],[618,676]],[[451,631],[374,580],[425,535],[580,496]],[[747,457],[831,419],[824,386],[721,361],[605,332],[592,303]]]},
+{id:"2samuel",nome:"2 Samuel",b:9,caps:24,chave:"jogo2Samuel",marcos:[0,2],FIM:[683,316],
+FIG:[["2samuel-1","Davi é Rei",function(g){return g.E.length>=1}],["2samuel-2","Mefibosete à Mesa",function(g){return g.E.length>=3}],["2samuel-3","O Altar de Davi",function(g){return g.fim}]],
+PT:[[618,2479],[950,2162],[477,1875],[961,1591],[511,1297],[992,1033],[612,776],[660,539]],
+W:[[[837,2409],[992,2318],[1018,2241]],[[850,2112],[721,2074],[580,2022],[477,1945]],[[580,1803],[773,1739],[927,1674]],[[902,1520],[747,1468],[567,1404],[489,1340]],[[528,1262],[670,1198],[876,1146],[992,1095]],[[902,979],[721,914],[554,857],[554,799]],[[670,753],[824,702],[902,644],[850,586]],[[489,496],[399,451],[451,406],[580,367]]]},
+{id:"1reis",nome:"1 Reis",b:10,caps:22,chave:"jogo1Reis",marcos:[0,3],FIM:[702,374],
+FIG:[["1reis-1","A Sabedoria de Salomão",function(g){return g.E.length>=1}],["1reis-2","A Rainha de Sabá",function(g){return g.E.length>=4}],["1reis-3","Fogo no Carmelo",function(g){return g.fim}]],
+PT:[[773,2473],[953,2095],[601,1781],[965,1473],[824,1193],[760,985],[968,713],[456,533]],
+W:[[[953,2409],[1069,2318],[1082,2215],[1018,2125]],[[850,2048],[670,1990],[541,1919],[528,1842]],[[773,1719],[940,1662],[1030,1584],[1024,1507]],[[902,1436],[721,1378],[631,1314],[644,1256],[773,1204]],[[953,1166],[1082,1121],[1018,1063],[889,1024]],[[683,927],[734,876],[902,837],[1043,792],[1050,747]],[[940,702],[747,670],[541,638],[425,586]],[[605,502],[786,477],[876,444],[837,406]]]},
+{id:"2reis",nome:"2 Reis",b:11,caps:25,chave:"jogo2Reis",marcos:[0,3],FIM:[618,435],
+FIG:[["2reis-1","O Carro de Fogo",function(g){return g.E.length>=1}],["2reis-2","O Menino Rei Joás",function(g){return g.E.length>=4}],["2reis-3","O Livro Encontrado",function(g){return g.fim}]],
+PT:[[1030,2473],[567,2167],[1043,1950],[601,1727],[702,1508],[543,1327],[667,1088],[852,874],[831,631]],
+W:[[[902,2396],[824,2318],[696,2228]],[[567,2112],[696,2061],[876,2022],[1030,1971]],[[1069,1906],[1018,1842],[850,1790],[644,1739]],[[451,1687],[399,1629],[477,1571],[605,1526]],[[773,1494],[876,1455],[863,1404],[734,1365]],[[386,1269],[361,1211],[438,1153],[592,1114]],[[721,1069],[902,1037],[1005,998],[992,940],[876,889]],[[786,831],[811,779],[953,734],[1018,689],[953,644]],[[773,625],[567,586],[470,528],[502,477]]]},
 {id:"mateus",nome:"Mateus",b:39,caps:28,chave:"jogoMateus",marcos:[0,2],FIM:[1045,360],
 PT:[[760,2500],[596,2236],[905,2045],[635,1847],[850,1610],[894,1393],[799,1109],[546,944],[797,751],[1247,624]],
 W:[[[620,2420],[480,2340],[470,2280]],[[600,2235],[750,2210],[770,2160],[700,2100],[810,2085]],[[940,2030],[1000,1970],[930,1910],[760,1870]],[[600,1840],[520,1790],[560,1730],[680,1675],[850,1610]],[[1040,1555],[1100,1500],[1020,1430]],[[850,1380],[730,1320],[740,1270],[860,1200],[880,1145]],[[780,1100],[600,1075],[460,1035],[440,985],[540,945]],[[700,910],[830,860],[875,810],[830,770],[770,745]],[[900,775],[1040,720],[1150,690],[1260,650]],[[1240,610],[1120,575],[1070,530],[995,485],[1060,440],[1070,405],[1010,385]]],
@@ -43,7 +67,11 @@ var tela,andando=false;
 function estado(chave){P.j=P.j||{lidos:{},start:{},red:{},grupo:[],nome:""};return P.j[chave]=P.j[chave]||{E:[],ganhas:0,fim:false};}
 function G(){return estado(L.chave);}
 function total(){return G().E.reduce(function(a,b){return a+b},0)+G().ganhas;}
-function lido(c){return !!(P.j&&P.j.lidos[L.b+"-"+c]);}
+// jogo com livros juntos: partes=[[livro,capitulos],...]; o capitulo c conta de um livro para o outro
+function partes(l){return l.partes||[[l.b,l.caps]];}
+function onde(c){var p=partes(L),k=0;while(c>p[k][1]&&k<p.length-1)c-=p[k++][1];return [p[k][0],c];}
+function lido(c){return !!(P.j&&P.j.lidos[onde(c).join("-")]);}
+function nomeCap(c){var o=onde(c);return [B[o[0]][0],o[1]];}
 function caps(i){return [1,2,3].map(function(x){return i*3+x}).filter(function(c){return c<=L.caps});}
 function q(s){return tela.querySelector(s);}
 var andou=0;
@@ -132,7 +160,7 @@ function subir(depois){
 function nivel(i){
   var g=G();
   if(andando||i!==g.E.length)return;
-  if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ "+L.nome+" "+c+" marcado como lido":"Leia o capítulo "+c+" de "+L.nome)+"</p>"}).join(""),"Voltar ao mapa");
+  if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ "+nomeCap(c).join(" ")+" marcado como lido":"Leia o capítulo "+nomeCap(c)[1]+" de "+nomeCap(c)[0])+"</p>"}).join(""),"Voltar ao mapa");
   quiz(N[i],"Nível "+(i+1),function(ok){
     g.E.push(ok);P.xp+=ok*5;saveState();mapa();
     aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(L.marcos.indexOf(i)>=0?function(){figura(L.marcos.indexOf(i),function(){})}:i===NIV-1?final:null);});
@@ -165,16 +193,18 @@ function liberados(){
   Object.keys((P.j&&P.j.lidos)||{}).forEach(function(k){l[k.split("-")[0]]=1;});
   return l;
 }
+function doLivro(n){return LIVROS.findIndex(function(x){return partes(x).some(function(p){return p[0]===n})});}
 function botao(l){
   usar(l);var g=G();
   return '<button class="btn gold" style="margin-top:8px" data-jogo="'+l+'">🗺️ '+L.nome+' · '+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+(L.mapas?' · parte '+(mapaDe(Math.min(g.E.length,NIV-1))+1)+' de '+L.mapas.length:'')+' · ★ '+total()+'</button>';
 }
 window.jogoTopo=function(){
-  var lib=liberados(),prontos="",breve=[];
+  var lib=liberados(),prontos="",breve=[],foi={};
   B.forEach(function(b,n){
     if(!lib[n])return;
-    var l=LIVROS.findIndex(function(x){return x.b===n});
+    var l=doLivro(n);
     if(l<0){breve.push(b[0]);return;}
+    if(foi[l])return;foi[l]=1;
     usar(l);if(!G().fim)prontos+=botao(l);
   });
   if(!prontos&&!breve.length)return "";
@@ -185,7 +215,8 @@ window.jogoCard=function(){
   var tem=0,quantas=0,jogos={},figs="",lib=liberados();
   LIVROS.forEach(function(livro,l){
     usar(l);var g=G();
-    if(lib[livro.b])jogos[livro.b]=botao(l);
+    var ps=partes(livro).map(function(p){return p[0]}).filter(function(n){return lib[n]});
+    ps.forEach(function(n,i){jogos[n]=i?" ":botao(l)});
     usar(l);g=G();
     FIG.forEach(function(f,k){
       quantas++;if(f[2](g))tem++;
