@@ -1323,14 +1323,14 @@ document.addEventListener("click", function(e){
     document.querySelectorAll(".opt").forEach(function(o){ o.disabled = true; });
     if(!q){
       P.xp += 10; saveState(); btn.classList.add("right"); confetti("✨");
-      barEl.innerHTML = '<div class="bar ok"><div class="in"><h3>Reflexão concluída! +10 XP</h3><p>Continue firme na sua jornada diária.</p><button class="btn" data-next-ch="1">Continuar</button></div></div>';
+      barEl.innerHTML = '<div class="bar ok"><div class="in"><h3>Reflexão concluída!</h3><p>Continue firme na sua jornada diária.</p><button class="btn" data-next-ch="1">Continuar</button></div></div>';
       return;
     }
     if(k === q[2]){
       var pts = (S.tent === 0 ? 15 : 8) + (S.tent === 0 && S.combo > 0 ? S.combo * 2 : 0);
       if(S.tent === 0) S.combo++; else S.combo = 0;
       P.xp += pts; saveState(); btn.classList.add("right"); confetti("✨");
-      barEl.innerHTML = '<div class="bar ok"><div class="in"><h3>Resposta correta! +' + pts + ' XP</h3><p>' + (S.combo > 1 ? "Sequência de " + S.combo + " acertos 🔥" : "Excelente leitura!") + '</p><button class="btn" data-next-ch="1">Continuar</button></div></div>';
+      barEl.innerHTML = '<div class="bar ok"><div class="in"><h3>Resposta correta!</h3><p>' + (S.combo > 1 ? "Sequência de " + S.combo + " acertos 🔥" : "Excelente leitura!") + '</p><button class="btn" data-next-ch="1">Continuar</button></div></div>';
     } else {
       S.tent++; S.combo = 0; S.vidas = Math.max(0, S.vidas - 1);
       btn.classList.add("wrong");

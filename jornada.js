@@ -17,14 +17,43 @@ function days(a,b){return Math.round((new Date(b)-new Date(a))/864e5);}
 function canRest(){return !J().folga||days(J().folga,todayStr(0))>=7;}
 function streak(){if(!P.ult)return 0;var g=days(P.ult,todayStr(0));return g<=1||(g===2&&canRest())?P.seq:0;}
 function rest(){if(P.ult===todayStr(-2)&&canRest()){J().folga=todayStr(0);P.ult=todayStr(-1);}}
-function badges(){
-  var full=function(a){return a.every(function(b){return count(b)===B[b][1];});},L=[];
-  B.forEach(function(b,i){if(full([i]))L.push(["📘",b[0]]);});
-  if(full([0,1,2,3,4]))L.push(["🏔️","Pentateuco"]);
-  if(full([39,40,41,42]))L.push(["✝️","Evangelhos"]);
-  [7,30,100,365].forEach(function(n){if(P.seq>=n)L.push(["🔥",n+" dias seguidos"]);});
+// terminou um livro antes do dia previsto no plano
+function adiantou(){
+  if(!P.activePlan)return false;
+  var plan=getPlan(P.activePlan),pr=getPlanProgress(plan.id),ini=J().start[plan.id];
+  if(!ini)return false;
+  var lidos=doneIdx(plan,pr),hoje=days(ini,todayStr(0)),n=0,fimDe={};
+  for(var d=0;d<plan.days;d++)chaptersForDay(plan,d).forEach(function(c){fimDe[c[0]]={i:++n,d:d,c:c[1]};});
+  return Object.keys(fimDe).some(function(b){var f=fimDe[b];return f.c===B[b][1]&&lidos>=f.i&&hoje<f.d&&count(+b)===B[b][1];});
+}
+function selos(){
+  var j=J();j.selos=j.selos||{};
+  var full=function(a){return a.every(function(b){return count(b)===B[b][1];});};
+  var faixa=function(a,z){var r=[];for(var i=a;i<z;i++)r.push(i);return r;};
+  var total=Object.keys(j.lidos).length;
+  var jogos=["jogo","jogoExodo","jogoMateus","jogoSalmos"].map(function(k){return j[k];}).filter(function(g){return g&&g.fim;});
+  var perfeito=jogos.some(function(g){return g.E.reduce(function(a,b){return a+b},0)+g.ganhas===g.E.length*3;});
+  var plano=!!P.activePlan&&getPlanProgress(P.activePlan).dia>=getPlan(P.activePlan).days;
+  var L=[["🌱","Primeiro passo","Leia o primeiro capítulo",total>0]];
+  var livros=B.map(function(b,i){return i;}).filter(function(i){return full([i]);});
+  if(livros.length)livros.forEach(function(i){L.push(["📘",B[i][0],"Livro concluído",true]);});
+  else L.push(["📘","Primeiro livro","Termine um livro inteiro",false]);
+  L.push(["⏩","Adiantado","Termine um livro antes do dia previsto no plano",adiantou()],
+    ["🎯","Plano concluído","Chegue ao fim do seu plano de leitura",plano],
+    ["🗺️","Primeiro jogo","Termine o jogo de um livro",jogos.length>0],
+    ["🌟","Nota máxima","Termine um jogo com todas as estrelas",perfeito],
+    ["🏔️","Pentateuco","Leia de Gênesis a Deuteronômio",full(faixa(0,5))],
+    ["✝️","Evangelhos","Leia Mateus, Marcos, Lucas e João",full(faixa(39,43))],
+    ["🕊️","Novo Testamento","Leia todo o Novo Testamento",full(faixa(39,66))],
+    ["💯","100 capítulos","Leia 100 capítulos",total>=100],
+    ["📚","500 capítulos","Leia 500 capítulos",total>=500],
+    ["👑","Bíblia inteira","Leia os 66 livros",full(faixa(0,66))]);
+  [7,30,100,365].forEach(function(n){L.push(["🔥",n+" dias seguidos","Leia "+n+" dias sem parar",P.seq>=n]);});
+  // selo conquistado não se perde, mesmo se a sequência zerar
+  L.forEach(function(s){if(s[3])j.selos[s[1]]=1;else if(j.selos[s[1]])s[3]=true;});
   return L;
 }
+function badges(){return selos().filter(function(s){return s[3];});}
 function pc(n,t){if(n>=t)return "100%";var v=n/t*100;return (v<10&&n?Math.max(.1,Math.floor(v*10)/10):Math.floor(v)).toString().replace(".",",")+"%";}
 function jornada(total){
   var h='<section class="card"><div class="jt"><div class="jr" style="--p:'+(total/1189*100)+'"><b>'+pc(total,1189)+'</b></div><div><h3>Sua jornada</h3><p class="muted">'+total+' de 1189 capítulos lidos</p></div></div>';
@@ -60,7 +89,7 @@ renderHome=function(){
   var late=days(j.start[plan.id],todayStr(0))-pr.dia;
   var total=Object.keys(j.lidos).length,bs=badges();
   saveState();
-  var h=topbar()+'<div class="hud"><span class="pill">🔥 '+streak()+' dias</span><span class="pill">⭐ '+P.xp+' XP</span><span class="pill">'+(canRest()?"🛌 1 folga":"🛌 folga usada")+'</span></div>';
+  var h=topbar()+'<div class="hud"><span class="pill">🔥 '+streak()+' dias</span></div>';
   h+=jogoTopo();
   if(feito)h+='<div class="card"><h3>🎉 '+frase()+'</h3></div>';
   h+='<div class="card"><small class="muted">'+(feito?"Leitura de hoje feita ✅":"Hoje")+' · dia '+Math.min(pr.dia+1,plan.days)+'</small><h2 style="font-size:28px">'+esc(list.length?groupTitle(list):"Plano concluído 🎉")+'</h2><div class="jb"><i style="width:'+(list.length?pr.chIndex/list.length*100:100)+'%"></i></div><p class="muted">'+pr.chIndex+' de '+list.length+' capítulos</p>';
@@ -68,7 +97,10 @@ renderHome=function(){
   h+='<div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-choose-plan="1">Trocar plano</button></div></div>';
   if(late>1&&list.length&&!j.red[plan.id])h+='<div class="card"><h3>Que bom te ver!</h3><p class="muted">Você pode seguir no seu ritmo ou dividir o que falta para terminar na data original.</p><button class="btn soft" data-j="red">Redistribuir leituras</button></div>';
   h+=jogoCard();
-  h+='<details class="card"><summary>🏅 Conquistas ('+bs.length+')</summary>'+(bs.length?bs.map(function(x,i){return '<p>'+x[0]+' '+esc(x[1])+' <button class="btn soft sm" data-j="share" data-i="'+i+'">Compartilhar</button></p>';}).join(""):'<p class="muted">Termine seu primeiro livro para ganhar um selo.</p>')+'</details>';
+  var k=0;
+  h+='<details class="card"><summary>🏅 Conquistas ('+bs.length+')</summary>'+selos().map(function(s){
+    return '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-size:26px;width:34px;text-align:center">'+(s[3]?s[0]:"🔒")+'</span><div style="flex:1"><b>'+esc(s[1])+'</b><br><small class="muted">'+esc(s[2])+'</small></div>'+(s[3]?'<button class="btn soft sm" style="width:auto" data-j="share" data-i="'+(k++)+'">Compartilhar</button>':'')+'</div>';
+  }).join("")+'</details>';
   h+=jornada(total);
   var av=null;try{av=localStorage.getItem("luzLembrete");}catch(e){}
   h+='<div class="card"><h3>⏰ Hora da leitura</h3>'+(av?'<p style="color:var(--sage);font-weight:700">✅ Lembrete ativo todos os dias às '+esc(av)+'</p>':'<p class="muted">Escolha o horário para receber o aviso no celular.</p>')+'<input type="time" id="jh" aria-label="Horário da leitura" value="'+esc(av||"07:00")+'"><button class="btn '+(av?"soft":"gold")+'" style="margin-top:10px" data-j="on">'+(av?"Mudar horário":"Ativar lembrete")+'</button>'+(av?'<button class="btn soft" style="margin-top:8px" data-j="off">Desativar lembrete</button>':'')+'</div>';
