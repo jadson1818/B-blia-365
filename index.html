@@ -965,7 +965,7 @@ function renderChapterInto(targetId, book, chapter, fullMode){
         '<sup class="vnum">' + esc(vn) + '</sup>' + esc(txt) + '</p>';
     }).join("");
     html += '<p class="muted" style="font-family:var(--font-sans);font-size:11px;margin-top:10px">' +
-      esc(res.usedVersion) + ' · ' + esc(res.record.source || "IndexedDB local") + ' · Toque em um versículo para destacar/favoritar</p>';
+      esc(res.usedVersion) + ' · ' + esc(res.record.source || "IndexedDB local") + ' · Toque em um versículo para destacar. Segure para compartilhar</p>';
     live.innerHTML = html;
     refreshOfflineStatsBadge();
   });
@@ -1203,7 +1203,7 @@ function renderJournalTab(){
     h += '<p class="muted" style="font-size:14px">Toque em qualquer versículo durante a leitura para destacá-lo aqui.</p>';
   } else {
     h += P.favorites.map(function(f, idx){
-      return '<div class="item-card"><small>' + esc(f.ref) + ' · ' + esc(f.version) + '</small><p style="font-family:var(--font-serif);font-size:15px">' + esc(f.text) + '</p><button class="back" data-del-fav="' + idx + '" style="margin-top:4px;font-size:12px">Remover</button></div>';
+      return '<div class="item-card"><small>' + esc(f.ref) + ' · ' + esc(f.version) + '</small><p style="font-family:var(--font-serif);font-size:15px">' + esc(f.text) + '</p><button class="btn soft sm" data-share-fav="' + idx + '" style="margin:8px 12px 0 0">Compartilhar imagem</button><button class="back" data-del-fav="' + idx + '" style="margin-top:4px;font-size:12px">Remover</button></div>';
     }).join("");
   }
   h += '<div class="section-title"><h2>💭 Minhas notas (' + P.journal.length + ')</h2></div>';
@@ -1467,5 +1467,6 @@ seedOfflineDBIfEmpty().then(function(){
  <script src="./perguntas/apocalipse.js"></script>
  <script src="./jogo.js"></script>
 <script src="./jornada.js"></script>
+<script src="./compartilhar.js"></script>
 </body>
 </html>
