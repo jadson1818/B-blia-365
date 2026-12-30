@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v38";
+const CACHE_NAME = "luz-diaria-pwa-v39";
 const ASSETS = [
   "./",
   "./index.html",
@@ -101,6 +101,21 @@ const ASSETS = [
   './img/esdras-neemias-ester-1.webp',
   './img/esdras-neemias-ester-2.webp',
   './img/esdras-neemias-ester-3.webp',
+  './perguntas/jo.js',
+  './img/jo.webp',
+  './img/jo-1.webp',
+  './img/jo-2.webp',
+  './img/jo-3.webp',
+  './perguntas/proverbios.js',
+  './img/proverbios.webp',
+  './img/proverbios-1.webp',
+  './img/proverbios-2.webp',
+  './img/proverbios-3.webp',
+  './perguntas/eclesiastes-cantares.js',
+  './img/eclesiastes-cantares.webp',
+  './img/eclesiastes-cantares-1.webp',
+  './img/eclesiastes-cantares-2.webp',
+  './img/eclesiastes-cantares-3.webp',
   './img/nascimento.webp',
   './img/milagres.webp',
   './img/ressuscitou.webp',
