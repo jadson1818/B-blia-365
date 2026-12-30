@@ -9,7 +9,7 @@ N:[
 [["Por quantos anos a mulher que Jesus curou no sábado andou encurvada?","18","7","40"],["Quem Jesus disse para convidar para um banquete?","Os pobres e os cegos","Os vizinhos ricos","Os parentes"],["De que animais o filho perdido foi cuidar?","Porcos","Ovelhas","Camelos"]],
 [["Como se chamava o mendigo que ficava à porta do rico?","Lázaro","Bartimeu","Zaqueu"],["Dos dez leprosos curados, quantos voltaram para agradecer a Jesus?","1","3","9"],["Na parábola, quem orou batendo no peito e pedindo misericórdia?","O publicano","O fariseu","O sacerdote"]],
 [["Em que árvore Zaqueu subiu para ver Jesus?","Numa figueira brava","Numa oliveira","Numa palmeira"],["De quem era a imagem na moeda que mostraram a Jesus?","De César","De Herodes","De Davi"],["De que construção Jesus disse que não ficaria pedra sobre pedra?","O templo","O palácio de Herodes","O muro de Jericó"]],
-[["Quem Jesus enviou para preparar a Páscoa?","Pedro e João","Tiago e André","Filipe e Tomé"],["Onde Jesus disse ao homem crucificado que ele estaria com ele naquele dia?","No paraíso","No templo","Na Galileia"],["Para onde iam os dois discípulos quando Jesus ressuscitado caminhou com eles?","Emaús","Betânia","Cafarnaum"]]
+[["Quem Jesus enviou para preparar a Páscoa?","Pedro e João","Tiago e André","Filipe e Tomé"],["Onde Jesus disse ao criminoso crucificado que os dois estariam juntos naquele dia?","No paraíso","No templo","Na Galileia"],["Para onde iam os dois discípulos quando Jesus ressuscitado caminhou com eles?","Emaús","Betânia","Cafarnaum"]]
 ],
 R:[
 ["Quem anunciou a Maria que ela teria um filho?","O anjo Gabriel","O profeta Isaías","O sacerdote Zacarias"],
