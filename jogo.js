@@ -11,7 +11,11 @@ FIG:[["sarca","Sarça Ardente",function(g){return g.E.length>=1}],["travessia","
 {id:"mateus",nome:"Mateus",b:39,caps:28,chave:"jogoMateus",marcos:[0,2],FIM:[1045,360],
 PT:[[760,2500],[596,2236],[905,2045],[635,1847],[850,1610],[894,1393],[799,1109],[546,944],[797,751],[1247,624]],
 W:[[[620,2420],[480,2340],[470,2280]],[[600,2235],[750,2210],[770,2160],[700,2100],[810,2085]],[[940,2030],[1000,1970],[930,1910],[760,1870]],[[600,1840],[520,1790],[560,1730],[680,1675],[850,1610]],[[1040,1555],[1100,1500],[1020,1430]],[[850,1380],[730,1320],[740,1270],[860,1200],[880,1145]],[[780,1100],[600,1075],[460,1035],[440,985],[540,945]],[[700,910],[830,860],[875,810],[830,770],[770,745]],[[900,775],[1040,720],[1150,690],[1260,650]],[[1240,610],[1120,575],[1070,530],[995,485],[1060,440],[1070,405],[1010,385]]],
-FIG:[["nascimento","O Nascimento",function(g){return g.E.length>=1}],["milagres","Os Milagres",function(g){return g.E.length>=3}],["ressuscitou","Ressuscitou",function(g){return g.fim}]]}
+FIG:[["nascimento","O Nascimento",function(g){return g.E.length>=1}],["milagres","Os Milagres",function(g){return g.E.length>=3}],["ressuscitou","Ressuscitou",function(g){return g.fim}]]},
+{id:"salmos",nome:"Salmos",b:18,caps:150,chave:"jogoSalmos",marcos:[0,8,16,17,25,33,34,41],FIM:[480,660],FIG:[["sl-pastor","O Bom Pastor",function(g){return g.E.length>=1}],["sl-arvore","A Árvore Plantada",function(g){return g.E.length>=9}],["sl-ceus","Os Céus Declaram",function(g){return g.E.length>=17}],["sl-sede","Sede de Deus",function(g){return g.E.length>=18}],["sl-refugio","Meu Refúgio",function(g){return g.E.length>=26}],["sl-coracao","Coração Puro",function(g){return g.E.length>=34}],["sl-lampada","Lâmpada para os Pés",function(g){return g.E.length>=35}],["sl-subida","A Subida",function(g){return g.E.length>=42}],["sl-aleluia","Aleluia",function(g){return g.fim}]],
+mapas:[{"img":"salmos1","nome":"O Pastor","ini":0,"n":17,"FIM":[720,260]},{"img":"salmos2","nome":"O Deserto","ini":17,"n":17,"FIM":[720,250]},{"img":"salmos3","nome":"A Subida","ini":34,"n":16,"FIM":[480,660]}],
+PT:[[640,2500],[969,2353],[707,2181],[357,2069],[519,1873],[877,1783],[1099,1589],[743,1537],[388,1443],[674,1302],[922,1126],[743,1003],[379,947],[538,764],[887,641],[766,510],[812,383],[660,2500],[938,2309],[603,2191],[295,2025],[586,1852],[924,1732],[998,1560],[642,1528],[412,1386],[749,1278],[977,1096],[673,997],[328,914],[588,735],[925,617],[720,503],[830,379],[660,2500],[926,2360],[802,2216],[505,2153],[311,1981],[583,1853],[871,1756],[1109,1615],[823,1540],[523,1494],[484,1363],[762,1260],[940,1117],[785,1014],[483,983],[396,846]],
+W:[[[720,2440],[830,2420],[960,2370]],[[990,2310],[940,2250],[800,2200]],[[600,2160],[450,2120]],[[340,2060],[290,2000],[320,1950],[420,1900]],[[530,1870],[700,1840]],[[950,1760],[1060,1720],[1130,1660],[1120,1600]],[[1030,1555],[870,1520],[780,1540]],[[640,1530],[500,1490]],[[380,1440],[370,1400],[450,1360],[600,1320]],[[720,1290],[750,1260],[720,1230],[740,1190],[850,1150]],[[970,1110],[1000,1070],[950,1040],[820,1010]],[[600,990],[430,970]],[[320,920],[310,870],[380,820],[520,770]],[[680,720],[850,660]],[[990,590],[980,555],[860,525]],[[700,500],[620,470],[640,440],[760,400]],[[850,370],[870,345],[780,320],[660,300],[660,280]],[[800,2420],[930,2360],[940,2310]],[[860,2260],[700,2220]],[[500,2160],[350,2090]],[[290,2020],[330,1960],[450,1900]],[[620,1840],[780,1780]],[[960,1720],[1090,1660],[1110,1610],[1000,1560]],[[850,1540],[650,1530]],[[500,1500],[390,1450],[370,1410]],[[440,1370],[600,1330],[720,1300]],[[760,1270],[730,1230],[740,1200],[850,1160],[970,1110]],[[990,1070],[940,1040],[800,1010]],[[600,990],[420,960]],[[320,910],[320,860],[400,800],[540,750]],[[700,700],[860,650]],[[980,590],[980,560],[870,525]],[[700,500],[610,470],[640,440],[760,400]],[[860,370],[860,340],[760,320],[660,300],[660,270]],[[760,2430],[900,2380]],[[990,2310],[960,2260],[830,2220]],[[680,2200],[520,2160]],[[390,2100],[300,2050],[300,1990]],[[360,1940],[480,1890]],[[620,1840],[780,1790]],[[940,1730],[1060,1690],[1120,1630]],[[1090,1590],[980,1560]],[[820,1540],[660,1520]],[[500,1490],[380,1450],[380,1410],[460,1370]],[[600,1330],[740,1290]],[[770,1250],[730,1220],[760,1180],[850,1140]],[[970,1110],[1000,1070],[920,1040],[800,1015]],[[640,1000]],[[460,980],[350,950],[310,900],[360,860]],[[460,820],[470,790],[420,750],[400,710],[430,690]]]}
 ];
 var L=LIVROS[0],N,R,PT,W,FIG,NIV,MAX;
 function usar(k){L=LIVROS[k];var p=window.PERGUNTAS[L.id];N=p.N;R=p.R;PT=L.PT;W=L.W;FIG=L.FIG;NIV=N.length;MAX=NIV*3;}
@@ -28,7 +32,7 @@ st.textContent='#jogo{position:fixed;inset:0;z-index:50;overflow:auto;background
 document.head.appendChild(st);
 function caixa(){var d=document.getElementById("jd");if(!d){d=document.createElement("dialog");d.id="jd";d.addEventListener("cancel",function(e){e.preventDefault()});document.body.appendChild(d);}return d;}
 function aviso(h,bt,f){var d=caixa();d.innerHTML=h+"<button>"+bt+"</button>";if(!d.open)d.showModal();d.querySelector("button").onclick=function(){d.close();if(f)f();};}
-function figura(k,f){aviso('<h3>'+(f?'Nova figurinha!':'Sua figurinha')+'</h3><img src="img/'+FIG[k][0]+'.webp" alt="'+FIG[k][1]+'">',f?"Guardar":"Fechar",f);}
+function figura(k,f){if(!FIG[k]){if(f)f();return;}aviso('<h3>'+(f?'Nova figurinha!':'Sua figurinha')+'</h3><img src="img/'+FIG[k][0]+'.webp" alt="'+FIG[k][1]+'">',f?"Guardar":"Fechar",f);}
 function quiz(lista,titulo,acabou){
   var k=0,ok=0,d=caixa();
   (function prox(){
@@ -43,7 +47,9 @@ function quiz(lista,titulo,acabou){
     };});
   })();
 }
-var trecho=function(i){return [PT[i]].concat(W[i],[i<NIV-1?PT[i+1]:L.FIM]);};
+function mapaDe(i){var M=L.mapas;if(!M)return 0;for(var k=M.length-1;k>0;k--)if(i>=M[k].ini)return k;return 0;}
+function topo(k){return L.mapas?L.mapas[k].FIM:L.FIM;}
+var trecho=function(i){return [PT[i]].concat(W[i],[i<NIV-1&&mapaDe(i+1)===mapaDe(i)?PT[i+1]:topo(mapaDe(i))]);};
 function pontos(pts,ate){
   var h="",prox=45,feito=0,fim=pts[0];
   for(var k=1;k<pts.length;k++){
@@ -59,17 +65,19 @@ function boneco(x,y){
   var m=estado("jogo").menina,cor=m?"#e8559a":"#2478e0";
   return '<g transform="translate('+x+' '+y+')" stroke="#fff" stroke-width="5"><path d="M-12 -30V0M12 -30V0" stroke="#4a2f1a" stroke-width="12"/><path d="'+(m?"M-32 -22L-13 -76H13L32 -22Z":"M-23 -24V-70Q0 -84 23 -70V-24Z")+'" fill="'+cor+'"/><circle cy="-100" r="27" fill="#f1c29a"/><path d="'+(m?"M-30 -78Q-42 -140 0 -134Q42 -140 30 -78Q27 -118 0 -116Q-27 -118 -30 -78Z":"M-27 -106Q-24 -138 6 -132Q30 -128 27 -106Q0 -120 -27 -106Z")+'" fill="#5a3418" stroke="none"/><path d="M-9 -98h.1M9 -98h.1" stroke="#222" stroke-width="7" stroke-linecap="round"/></g>';
 }
-function trilha(){var h="";for(var i=0;i<andou;i++)h+=pontos(trecho(i),1e9).h;return h;}
+function trilha(){var h="";for(var i=0;i<andou;i++)if(mapaDe(i)===mapaDe(andou))h+=pontos(trecho(i),1e9).h;return h;}
 function mapa(){
   var g=G(),n=g.E.length,m=q("#jmapa");
   var pos=function(p){return "left:"+p[0]/14.49+"%;top:"+p[1]/25.76+"%"};
   var p=andou<NIV?PT[andou]:L.FIM;
-  m.innerHTML='<img src="img/'+L.id+'.webp" alt="Mapa de '+L.nome+'">'+PT.map(function(pt,i){
+  var k=mapaDe(andou),img=L.mapas?L.mapas[k].img:L.id,ultimo=!L.mapas||k===L.mapas.length-1;
+  m.innerHTML='<img src="img/'+img+'.webp" alt="Mapa de '+L.nome+'">'+PT.map(function(pt,i){
+    if(mapaDe(i)!==k)return "";
     return '<button class="n '+(i<n?"ok":i===n?"at":"")+'" data-n="'+i+'" style="'+pos(pt)+'">'+(i===n&&!caps(i).every(lido)?"🔒":i+1)+(i<n?'<span class="e">'+"★".repeat(g.E[i])+"☆".repeat(3-g.E[i])+'</span>':"")+'</button>';
-  }).join("")+'<button class="tr" data-t="1" style="'+pos(L.FIM)+'" aria-label="Desafio final">🏆</button><svg viewBox="0 0 1449 2576">'+trilha()+boneco(p[0]-80,p[1]+25)+'</svg>';
+  }).join("")+(ultimo?'<button class="tr" data-t="1" style="'+pos(L.FIM)+'" aria-label="Desafio final">🏆</button>':"")+'<svg viewBox="0 0 1449 2576">'+trilha()+boneco(p[0]-80,p[1]+25)+'</svg>';
   q("#jtot").textContent="★ "+total()+"/"+MAX;
   [].forEach.call(m.querySelectorAll("[data-n]"),function(b){b.onclick=function(){nivel(+b.dataset.n)}});
-  q("[data-t]").onclick=function(){if(n===NIV&&!g.fim)final();else if(g.fim)figura(2);};
+  if(ultimo)q("[data-t]").onclick=function(){if(n===NIV&&!g.fim)final();else if(g.fim)figura(FIG.length-1);};
 }
 function rolar(y){var m=q("#jmapa");tela.scrollTo({top:m.offsetTop+y*m.offsetWidth/1449-tela.clientHeight*.65,behavior:"smooth"});}
 function andar(depois){
@@ -80,8 +88,25 @@ function andar(depois){
     t0=t0||t;var f=Math.min(1,(t-t0)/1800),r=pontos(pts,len*f);
     s.innerHTML=antes+r.h+boneco(r.fim[0],r.fim[1]-Math.abs(Math.sin(f*25))*14);
     if(f<1)return requestAnimationFrame(passo);
-    andou++;andando=false;mapa();if(depois)depois();
+    andou++;
+    if(L.mapas&&andou<NIV&&mapaDe(andou)!==mapaDe(andou-1))return subir(depois);
+    andando=false;mapa();if(depois)depois();
   });
+}
+function subir(depois){
+  var m=q("#jmapa"),k=mapaDe(andou),op={duration:900,easing:"ease-in-out",fill:"forwards"};
+  var sai=m.animate([{transform:"translateY(0)",opacity:1},{transform:"translateY(60%)",opacity:0}],op);
+  sai.onfinish=function(){
+    if(!tela){andando=false;return;}
+    mapa();
+    var pronto=function(){
+      rolar(PT[andou][1]);sai.cancel();
+      m.animate([{transform:"translateY(-60%)",opacity:0},{transform:"translateY(0)",opacity:1}],op).onfinish=function(){
+        andando=false;aviso("<h3>Você subiu!</h3><p>Parte "+(k+1)+" de "+L.mapas.length+": "+L.mapas[k].nome+"</p>","Continuar",depois);
+      };
+    };
+    var im=q("#jmapa img");if(im.complete)pronto();else im.onload=im.onerror=pronto;
+  };
 }
 function nivel(i){
   var g=G();
@@ -89,12 +114,12 @@ function nivel(i){
   if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ "+L.nome+" "+c+" marcado como lido":"Leia o capítulo "+c+" de "+L.nome)+"</p>"}).join(""),"Voltar ao mapa");
   quiz(N[i],"Nível "+(i+1),function(ok){
     g.E.push(ok);P.xp+=ok*5;saveState();mapa();
-    aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(i===L.marcos[0]?function(){figura(0,function(){})}:i===L.marcos[1]?function(){figura(1,function(){})}:i===NIV-1?final:null);});
+    aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(L.marcos.indexOf(i)>=0?function(){figura(L.marcos.indexOf(i),function(){})}:i===NIV-1?final:null);});
   });
 }
 function final(){
   var g=G(),falta=MAX-total();
-  var fecha=function(ok){g.ganhas=ok;g.fim=true;saveState();mapa();aviso("<h3>"+L.nome+" concluído</h3><p>Você terminou com "+total()+" de "+MAX+" estrelas.</p>","Ver figurinha",function(){figura(2,function(){})});};
+  var fecha=function(ok){g.ganhas=ok;g.fim=true;saveState();mapa();aviso("<h3>"+L.nome+" concluído</h3><p>Você terminou com "+total()+" de "+MAX+" estrelas.</p>",FIG.length?"Ver figurinha":"Continuar",function(){figura(FIG.length-1,function(){})});};
   if(!falta)return fecha(0);
   var n=Math.min(5,falta);
   aviso("<h3>Desafio final</h3><p>Responda "+n+" pergunta(s) para recuperar estrelas.</p>","Começar",function(){quiz(R.slice(0,n),"Recuperação",fecha);});
@@ -121,7 +146,7 @@ function liberados(){
 }
 function botao(l){
   usar(l);var g=G();
-  return '<button class="btn gold" style="margin-top:8px" data-jogo="'+l+'">🗺️ '+L.nome+' · '+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+' · ★ '+total()+'</button>';
+  return '<button class="btn gold" style="margin-top:8px" data-jogo="'+l+'">🗺️ '+L.nome+' · '+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+(L.mapas?' · parte '+(mapaDe(Math.min(g.E.length,NIV-1))+1)+' de '+L.mapas.length:'')+' · ★ '+total()+'</button>';
 }
 window.jogoTopo=function(){
   var lib=liberados(),prontos="",breve=[];
