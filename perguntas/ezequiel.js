@@ -1,0 +1,28 @@
+// A resposta certa é a primeira; o jogo embaralha a ordem.
+window.PERGUNTAS=window.PERGUNTAS||{};
+window.PERGUNTAS.ezequiel={
+N:[
+[["Junto a que rio Ezequiel estava quando os céus se abriram?","Quebar","Jordão","Nilo"],["O que Ezequiel viu na mão que se estendeu para ele?","O rolo de um livro","Uma espada","Uma coroa"],["O rolo que Ezequiel comeu era doce como o quê?","Mel","Uva","Figo"]],
+[["Em que Ezequiel desenhou a cidade de Jerusalém?","Num tijolo","Num pano","Numa folha"],["O que Ezequiel devia rapar?","A cabeça e a barba","Só as mãos","A lã das ovelhas"],["Contra o que Ezequiel devia virar o rosto e profetizar?","Os montes de Israel","O mar","As estrelas"]],
+[["O que o povo jogaria pelas ruas?","A sua prata","O seu pão","As suas sandálias"],["Por onde Ezequiel foi pego e levantado na visão?","Pelos cabelos","Pelos pés","Pela roupa"],["Onde o homem vestido de linho devia pôr um sinal nas pessoas?","Na testa","Na mão","No pé"]],
+[["Com o que o homem vestido de linho devia encher as mãos?","Brasas acesas","Água","Areia"],["Deus prometeu tirar o coração de pedra e dar um coração de quê?","De carne","De ouro","De ferro"],["Por onde Ezequiel devia passar a sua bagagem?","Por um buraco no muro","Pela janela do templo","Por cima de uma ponte"]],
+[["O que os profetas falsos (tolos) seguiam?","O próprio espírito","A lei de Moisés","O conselho de Ezequiel"],["Que três homens Deus citou juntos por serem justos?","Noé, Daniel e Jó","Abraão, Isaque e Jacó","Pedro, Tiago e João"],["Para que serve a madeira da videira, que Deus comparou a Jerusalém?","Para queimar no fogo","Para fazer barcos","Para fazer tronos"]],
+[["O que Deus disse que pôs na cabeça de Jerusalém, comparada a uma moça?","Uma linda coroa","Um chapéu de palha","Um cesto"],["Que ave veio ao Líbano e pegou a ponta de um cedro, na parábola?","Uma grande águia","Uma pomba","Um corvo"],["No provérbio, que fruta verde os pais comeram?","Uvas","Figos","Romãs"]],
+[["A mãe dos príncipes de Israel foi comparada a que animal?","Uma leoa","Uma ovelha","Uma raposa"],["O que Deus deu ao povo como sinal entre Ele e eles?","Os sábados","As estrelas","As trombetas"],["Como estava a espada da mensagem de Ezequiel?","Afiada e polida","Quebrada","Enferrujada"]],
+[["Quantos homens Deus achou para ficar na brecha do muro pela terra?","Nenhum","Sete","Doze"],["A mulher chamada Oolibá representa que cidade?","Jerusalém","Belém","Damasco"],["O que Ezequiel devia pôr no fogo com água, na parábola?","Uma panela","Uma pedra","Um vaso de flores"]],
+[["A cidade de Rabá viraria um lugar para que animais?","Camelos","Leões","Peixes"],["Para que a cidade de Tiro serviria no meio do mar?","Para estender redes de pesca","Para guardar ouro","Para criar cavalos"],["De que árvore do Líbano era o mastro de Tiro, comparada a um navio?","Cedro","Figueira","Oliveira"]],
+[["O que o orgulhoso governante de Tiro dizia ser?","Um deus","Um pastor","Um servo"],["Por quantos anos ninguém moraria na terra do Egito?","Quarenta anos","Sete anos","Cem anos"],["Que parte do corpo do Faraó Deus disse que quebrou?","O braço","O pé","O dedo"]],
+[["A Assíria foi comparada a que árvore do Líbano?","Um cedro","Uma figueira","Uma oliveira"],["Entre as nações, o Faraó foi comparado a que animal?","Um leão","Um cordeiro","Um camelo"],["O que a sentinela (atalaia) deve tocar quando vê a espada chegando?","A trombeta","A harpa","O tambor"]],
+[["Deus mandou Ezequiel profetizar contra quem, por cuidarem só de si mesmos?","Os pastores de Israel","Os pescadores de Tiro","Os ferreiros do Egito"],["Contra que monte Ezequiel devia profetizar?","Monte Seir","Monte Carmelo","Monte Sinai"],["A terra que estava arrasada ficaria como que jardim?","O jardim do Éden","O jardim do Getsêmani","O jardim do rei Acabe"]],
+[["O vale para onde Ezequiel foi levado estava cheio de quê?","Ossos","Flores","Ovelhas"],["Contra quem, da terra de Magogue, Ezequiel devia profetizar?","Gogue","Golias","Hamã"],["Quantos meses o povo de Israel levaria para enterrar os mortos de Gogue?","Sete meses","Dois meses","Doze meses"]],
+[["O homem que Ezequiel viu na porta tinha na mão um cordão de linho e o que mais?","Uma vara (cana) de medir","Uma espada","Uma lâmpada"],["Os querubins do templo tinham rosto de homem e rosto de que animal?","Leão","Cavalo","Cordeiro"],["Para que servia o muro em volta da área do templo?","Para separar o santo do comum (profano)","Para guardar os cavalos","Para segurar a água do rio"]],
+[["A voz de Deus que Ezequiel ouviu era como o som de quê?","Muitas águas","Um sino","Uma flauta"],["O que os sacerdotes não podiam beber quando entravam no pátio (átrio) interno?","Vinho","Água","Leite"],["Que festa seria comemorada no dia catorze do primeiro mês?","A Páscoa","A festa de Purim","A festa das Trombetas"]],
+[["A porta do pátio interno ficava fechada nos dias de trabalho. Em que dia da semana ela era aberta?","No sábado","Na segunda-feira","Na quarta-feira"],["O que Ezequiel viu saindo de debaixo da entrada do templo?","Água","Fogo","Fumaça"],["Como a cidade passaria a se chamar?","O Senhor está ali (aqui)","Cidade das Palmeiras","Casa do Pão"]]
+],
+R:[
+["Quem da família de Ezequiel morreu numa tarde?","A mulher dele","O irmão dele","A mãe dele"],
+["Na visão, os ossos secos voltaram a viver e formaram o quê?","Um grande exército","Um rebanho de ovelhas","Uma torre"],
+["Na visão do rio que saía do templo, para que serviam as folhas das árvores?","De remédio","De roupa","De telhado"],
+["Na visão de Ezequiel, os quatro seres viventes tinham rosto de homem, de leão, de águia e de que outro animal?","Boi","Cavalo","Camelo"],
+["Deus disse que cuidaria do seu povo como quem cuida de que animais?","Ovelhas","Camelos","Pombas"]
+]};
