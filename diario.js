@@ -70,7 +70,7 @@ function jogarDia(){
   },{k:t.k,ok:t.ok,salvar:function(k,ok){t.k=k;t.ok=ok;saveState();},sair:render});
   // fechou o app depois da última resposta: só falta concluir
 }
-function premio(n){return n.length?"<p><b>🏆 Troféu novo</b><br>"+n.join("<br>")+"</p>":"";}
+function premio(n){return n.length?"<p><b>🏆 Troféu novo</b><br>"+n.map(esc).join("<br>")+"</p>":"";}
 
 // ---- jogo da memória
 function baralho(n){
@@ -275,7 +275,7 @@ window.luzHoje=function(){
   if(P.ult&&P.ult<=h&&!d.dias[P.ult])acender(P.ult);
   var m=h.slice(0,7),q=QUADRO[+m.slice(5)-1],n=noMes(m),alvo=NIVEL.filter(function(x){return n<x[2];})[0],t=doDia(),feito=aceso();
   return '<section class="card luz"><div class="luz-topo"><img src="img/'+q[1]+'.webp" alt=""><div><h3>'+(feito?"Luz acesa ✅":"✨ Luz de hoje")+'</h3><p class="muted">'+(feito?"Até amanhã, se Deus quiser.":"Leia ou brinque um pouquinho para acender.")+'</p><div class="jb"><i style="width:'+(alvo?n/alvo[2]*100:100)+'%"></i></div><small class="muted">'+(alvo?q[0]+": "+n+" de "+alvo[2]+" dias para "+alvo[1]+" "+alvo[0]:q[0]+": quadro completo 🍇")+'</small></div></div>'+
-    (d.novos.length?'<p style="font-weight:800;margin-bottom:12px">🏆 Troféu novo: '+d.novos[d.novos.length-1]+'</p>':'')+
+    (d.novos.length?'<p style="font-weight:800;margin-bottom:12px">🏆 Troféu novo: '+esc(d.novos[d.novos.length-1])+'</p>':'')+
     (t&&!t.fim?'<button class="btn" data-luz="perguntas">'+(t.k?"Continuar as 3 perguntas":"Responder 3 perguntas")+'</button>':'')+
     '<div class="luz-mais"><button class="toda" data-luz="quem">🤔 Quem sou eu?</button><button data-luz="memoria">🧠 Memória</button><button data-luz="sala">🏆 Troféus</button></div></section>';
 };
@@ -290,4 +290,5 @@ document.addEventListener("click",function(e){
   else if(a==="sala")sala();
   else{if(a==="sair-quem"&&window.calarTexto)calarTexto();fechar(a.slice(5));render();}
 });
+window.acenderDia=acender;
 })();

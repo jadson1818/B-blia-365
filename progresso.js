@@ -28,7 +28,7 @@ function guardar(){
 }
 // só aceita uma cópia inteira e do formato certo
 function abrirCopia(t){
-  var c=JSON.parse(t.slice(t.indexOf("{"))),p=c.P,obj=function(o){return !!o&&typeof o==="object"&&!Array.isArray(o);};
+  var c=JSON.parse(t.slice(t.indexOf("{")),function(k,v){return k==="__proto__"?undefined:v;}),p=c.P,obj=function(o){return !!o&&typeof o==="object"&&!Array.isArray(o);};
   if(c.app!=="luz-diaria"||c.v!==1||!obj(p)||!obj(p.plans)||!Array.isArray(p.favorites)||!Array.isArray(p.journal))throw 0;
   if(p.activePlan&&!PLANS.some(function(x){return x.id===p.activePlan;}))throw 0;
   if(p.j&&(!obj(p.j)||!obj(p.j.lidos)))throw 0;

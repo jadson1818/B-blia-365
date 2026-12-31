@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v54";
+const CACHE_NAME = "luz-diaria-pwa-v55";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,20 @@ const ASSETS = [
   "./visual.js",
   "./progresso.js",
   "./instalar.js",
+  "./correcao-letras.js",
+  "./visual-ajustes.js",
+  "./correcao-titulo.js",
+  "./correcao-reserva.js",
+  "./correcao-recomecar.js",
+  "./correcao-guardar.js",
+  "./func-procurar.js",
+  "./func-ouvir-tudo.js",
+  "./func-letra-grande.js",
+  "./func-palavra.js",
+  "./jogo-versiculo.js",
+  "./jogo-caca-palavras.js",
+  "./jogo-linha-do-tempo.js",
+  "./visual-inicio.js",
   "./diario.js",
   "./img/logo-topo.webp",
   "./fonte-baloo2.woff2",
@@ -292,6 +306,7 @@ self.addEventListener("activate", (e) => {
 
 // Página e código: busca primeiro na internet; sem internet, usa a cópia salva.
 // Imagens e textos: usa a cópia salva.
+let lentaAte = 0; // a internet acabou de demorar: os proximos arquivos saem direto da copia, sem esperar de novo
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
@@ -302,15 +317,24 @@ self.addEventListener("fetch", (e) => {
     e.respondWith(caches.match(req).then((c) => c || fetch(req)));
     return;
   }
-  e.respondWith(
-    fetch(req.url, { cache: "no-cache" }).then((res) => {
-      if (res.ok) {
-        const copia = res.clone();
-        e.waitUntil(caches.open(CACHE_NAME).then((c) => c.put(req, copia)));
-      }
-      return res;
-    }).catch(() => caches.match(req).then((c) => c || Response.error()))
-  );
+  // sem internet, ou se ela demorar mais de 3 segundos, usa a copia salva
+  const chave = url.origin + url.pathname; // sem o "?...": links do Facebook chegam com ?fbclid= e nao achavam a copia
+  let copia, veio = false;
+  const rede = fetch(req.url, { cache: "no-cache" }).then((res) => {
+    veio = true;
+    if (res.ok) copia = res.clone();
+    return res;
+  });
+  e.waitUntil(rede.then(() => copia && caches.open(CACHE_NAME).then((c) => c.put(chave, copia))).catch(() => {}));
+  e.respondWith((async () => {
+    const salvo = await caches.match(chave).catch(() => undefined);
+    if (!salvo) return rede;
+    if (Date.now() < lentaAte) return salvo;
+    return Promise.race([
+      rede.then((r) => r.ok ? r : salvo).catch(() => salvo), // servidor com erro: melhor a copia do que a pagina de erro
+      new Promise((pronto) => setTimeout(() => { if (!veio) lentaAte = Date.now() + 15000; pronto(salvo); }, 3000))
+    ]);
+  })());
 });
 
 self.addEventListener("push", (e) => {

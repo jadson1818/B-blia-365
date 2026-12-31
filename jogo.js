@@ -147,7 +147,28 @@ function usar(k){L=LIVROS[k];var p=window.PERGUNTAS[L.id];N=p.N;R=p.R;PT=L.PT;W=
 var tela,andando=false;
 function estado(chave){P.j=P.j||{lidos:{},start:{},red:{},grupo:[],nome:""};return P.j[chave]=P.j[chave]||{E:[],ganhas:0,fim:false};}
 function G(){return estado(L.chave);}
-function total(){return G().E.reduce(function(a,b){return a+b},0)+G().ganhas;}
+function soma(g){return g.E.reduce(function(a,b){return a+b},0);}
+function total(){var g=G(),m=meio(g);return soma(g)+g.ganhas+(m?m.ok:0);}
+function estrelas(n){return "★".repeat(n)+"☆".repeat(3-n);}
+function desafio(g){return R.slice(0,Math.min(5,MAX-soma(g)));}
+// cada pergunta vale uma vez só: a resposta fica guardada na hora em g.m={i:nível,k:respondidas,ok:certas}; no desafio final, i é NIV
+function meio(g){
+  var m=g.m,n=g.E.length;
+  return m&&!g.fim&&m.i===n&&Number.isInteger(m.k)&&Number.isInteger(m.ok)&&m.k>0&&m.ok>=0&&m.ok<=m.k&&m.k<=(n<NIV?3:desafio(g).length)?m:null;
+}
+function umaVez(g,i,onde){
+  var m=meio(g),antes=m?m.ok:0;
+  return {k:m?m.k:0,ok:antes,onde:onde,salvar:function(k,ok){
+    var m=meio(g),certo=ok-antes;antes=ok;
+    // se outra janela já respondeu esta pergunta, fica valendo a primeira resposta
+    if(g.E.length===i&&!g.fim&&(m?m.k:0)===k-1)g.m={i:i,k:k,ok:(m?m.ok:0)+certo};
+    saveState();
+  },sair:function(){
+    var m=meio(g);if(!m)return;
+    mapa();
+    aviso("<h3>Suas respostas ficaram guardadas</h3>"+(m.ok?"<h2>"+"★".repeat(m.ok)+"</h2>":"")+"<p>"+(m.ok?"Você já garantiu "+m.ok+(m.ok===1?" estrela. ":" estrelas. "):"")+"Quando voltar, continua da pergunta "+(m.k+1)+".</p>","Voltar ao mapa");
+  }};
+}
 // jogo com livros juntos: partes=[[livro,capitulos],...]; o capitulo c conta de um livro para o outro
 function partes(l){return l.partes||[[l.b,l.caps]];}
 function onde(c){var p=partes(L),k=0;while(c>p[k][1]&&k<p.length-1)c-=p[k++][1];return [p[k][0],c];}
@@ -217,7 +238,7 @@ function mapa(){
   var k=mapaDe(andou),img=L.mapas?L.mapas[k].img:L.id,ultimo=!L.mapas||k===L.mapas.length-1;
   m.innerHTML='<img src="img/'+img+'.webp" alt="Mapa de '+L.nome+'">'+PT.map(function(pt,i){
     if(mapaDe(i)!==k)return "";
-    return '<button class="n '+(i<n?"ok":i===n?"at":"")+'" data-n="'+i+'" style="'+pos(pt)+'">'+(i===n&&!caps(i).every(lido)?"🔒":i+1)+(i<n?'<span class="e">'+"★".repeat(g.E[i])+"☆".repeat(3-g.E[i])+'</span>':"")+'</button>';
+    return '<button class="n '+(i<n?"ok":i===n?"at":"")+'" data-n="'+i+'" style="'+pos(pt)+'">'+(i===n&&!caps(i).every(lido)?"🔒":i+1)+(i<n||i===n&&meio(g)?'<span class="e">'+estrelas(i<n?g.E[i]:meio(g).ok)+'</span>':"")+'</button>';
   }).join("")+(ultimo?'<button class="tr" data-t="1" style="'+pos(L.FIM)+'" aria-label="Desafio final">🏆</button>':"")+'<svg viewBox="0 0 1449 2576">'+trilha()+boneco(p[0]-128,p[1]+32)+'</svg>';
   q("#jtot").textContent="★ "+total()+"/"+MAX;
   [].forEach.call(m.querySelectorAll("[data-n]"),function(b){b.onclick=function(){nivel(+b.dataset.n)}});
@@ -258,31 +279,24 @@ function nivel(i){
   if(i<g.E.length)return rever(i);
   if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ "+nomeCap(c).join(" ")+" marcado como lido":"Leia o capítulo "+nomeCap(c)[1]+" de "+nomeCap(c)[0])+"</p>"}).join(""),"Voltar ao mapa");
   quiz(N[i],"Nível "+(i+1),function(ok){
+    var m=meio(g);if(m)ok=m.ok;
     // o mesmo nível pode ter sido vencido em outra janela enquanto este estava aberto
-    if(g.E.length>i)g.E[i]=Math.max(g.E[i],ok);else{g.E.push(ok);P.xp+=ok*5;}
+    if(g.E.length>i)ok=g.E[i];else{delete g.m;g.E.push(ok);P.xp+=ok*5;}
     saveState();mapa();
-    aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(L.marcos.indexOf(i)>=0?function(){figura(L.marcos.indexOf(i),function(){})}:i===NIV-1?final:null);});
-  },{onde:trechoLido(i)});
+    aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+estrelas(ok)+"</h2>","Continuar",function(){andar(L.marcos.indexOf(i)>=0?function(){figura(L.marcos.indexOf(i),function(){})}:i===NIV-1?final:null);});
+  },umaVez(g,i,trechoLido(i)));
 }
 function trechoLido(i){return caps(i).map(function(c){return nomeCap(c).join(" ")}).join(", ").replace(/, ([^,]*)$/," ou $1");}
-// nível já vencido pode ser repetido; fica sempre a melhor nota
+// nível já vencido não se repete: quem errou recupera estrelas no desafio final
 function rever(i){
-  var g=G(),d=caixa(),es=function(n){return "★".repeat(n)+"☆".repeat(3-n)};
-  d.innerHTML="<h3>Nível "+(i+1)+"</h3><h2>"+es(g.E[i])+"</h2><button>Jogar de novo</button><button>Fechar</button>";
-  d.onclose=null;if(!d.open)d.showModal();
-  var b=d.querySelectorAll("button");
-  b[1].onclick=function(){d.close();};
-  b[0].onclick=function(){quiz(N[i],"Nível "+(i+1),function(ok){
-    if(ok>g.E[i]){g.E[i]=ok;g.ganhas=Math.min(g.ganhas,MAX-g.E.reduce(function(a,b){return a+b},0));saveState();mapa();}
-    aviso("<h3>Nível "+(i+1)+"</h3><h2>"+es(ok)+"</h2><p>Sua melhor nota: "+es(g.E[i])+"</p>","Continuar");
-  },{onde:trechoLido(i)});};
+  var g=G();
+  aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+estrelas(g.E[i])+"</h2><p>"+(g.E[i]===3?"Você acertou as 3 perguntas!":"Cada pergunta vale uma vez só."+(g.fim?"":" No desafio final 🏆, no fim do mapa, você pode recuperar estrelas."))+"</p>","Voltar ao mapa");
 }
 function final(){
-  var g=G(),falta=MAX-total();
-  var fecha=function(ok){g.ganhas=ok;g.fim=true;saveState();mapa();aviso("<h3>"+L.nome+" concluído</h3><p>Você terminou com "+total()+" de "+MAX+" estrelas.</p>",FIG.length?"Ver figurinha":"Continuar",function(){figura(FIG.length-1,function(){})});};
-  if(!falta)return fecha(0);
-  var n=Math.min(5,falta);
-  aviso("<h3>Desafio final</h3><p>Responda "+n+(n===1?" pergunta para recuperar 1 estrela.":" perguntas para recuperar estrelas.")+"</p>","Começar",function(){quiz(R.slice(0,n),"Recuperação",fecha);});
+  var g=G(),lista=desafio(g),n=lista.length,m=meio(g);
+  var fecha=function(ok){var v=meio(g);if(v)ok=v.ok;if(!g.fim){delete g.m;g.ganhas=ok;g.fim=true;}saveState();mapa();aviso("<h3>"+L.nome+" concluído</h3><p>Você terminou com "+total()+" de "+MAX+" estrelas.</p>",FIG.length?"Ver figurinha":"Continuar",function(){figura(FIG.length-1,function(){})});};
+  if(!n||m&&m.k===n)return fecha(0);
+  aviso("<h3>Desafio final</h3><p>"+(m?"Você já respondeu "+m.k+" de "+n+". Continue de onde parou.":"Responda "+n+(n===1?" pergunta para recuperar 1 estrela.":" perguntas para recuperar estrelas.")+" Cada pergunta vale uma vez só.")+"</p>",m?"Continuar":"Começar",function(){quiz(lista,"Recuperação",fecha,umaVez(g,NIV));});
 }
 function abrirJogo(k){
   usar(k);
