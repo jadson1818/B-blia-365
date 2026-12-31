@@ -5,6 +5,8 @@
 <title>Luz Diária · Bíblia em 1 Ano</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-maskable-192.png">
 <meta name="theme-color" content="#1F4D36">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1001,7 +1003,6 @@ function topbar(){
       '<div class="brand-txt"><b>Luz Diária</b><small>' + (on ? "Bíblia em 1 ano" : "Sem internet") + '</small></div>' +
     '</div>' +
     '<div class="icon-row">' +
-      '<button class="icon-btn" data-open-offline="1" title="Gerenciar Bíblia offline" aria-label="Bíblia offline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>' +
       '<button class="icon-btn" data-toggle-theme="1" title="Visual claro ou escuro" aria-label="Visual claro ou escuro">' + (P.theme === "dark" ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.5 10.5z"/></svg>') + '</button>' +
     '</div>' +
   '</header>';
@@ -1048,7 +1049,7 @@ function renderPlanSelector(showBack){
   });
   h += '</div>' +
     '<div class="notice sage" style="margin-top:16px">' +
-    '<b>Leitura 100% offline:</b> use o botão <b>📦</b> no topo para importar um arquivo JSON da Bíblia (ARC ou NVI) e salvar no IndexedDB do aparelho.' +
+    '<b>Leitura sem internet:</b> a Bíblia fica salva no aparelho depois da primeira vez que você abre o app com internet.' +
     '</div>';
   appEl.innerHTML = h;
   barEl.innerHTML = "";

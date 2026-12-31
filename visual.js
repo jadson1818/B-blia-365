@@ -11,7 +11,7 @@ NOITE+'{--bg:#0F2526;--bg-soft:#1B3A3A;--card:#16302F;--ink:#E9F3EC;--mute:#B5CD
 'h1,h2,h3{font-family:var(--titulo);letter-spacing:0;line-height:1.1}'+NOITE+' :is(h1,h2,h3){font-weight:600}'+
 // topo
 '.topbar{background:var(--bg);color:var(--ink);border:0;border-radius:0;box-shadow:none}'+
-'.brand-mark{background:var(--acao);color:var(--acao-txt);box-shadow:none}.brand-txt b{font:800 20px/1.1 var(--titulo)}.brand-txt small{color:var(--mute)}'+NOITE+' .brand-txt b{font-weight:600}'+
+'.brand-mark{background:url(./img/logo-topo.webp) center/cover;width:44px;height:44px;box-shadow:none}.brand-mark svg{display:none}.brand-txt b{font:800 20px/1.1 var(--titulo)}.brand-txt small{color:var(--mute)}'+NOITE+' .brand-txt b{font-weight:600}'+
 '.topbar .icon-btn{background:var(--suave);color:var(--suave-txt);width:44px;height:44px}'+
 // botões e quadros
 '.btn,'+NOITE+' .btn:not(.soft){background:var(--acao);color:var(--acao-txt);font-weight:800;font-size:17px;border-radius:16px}'+DIA+' .btn:not(.soft){box-shadow:0 4px 0 var(--sombra-acao)}'+DIA+' .btn:not(.soft):active{transform:translateY(3px);box-shadow:0 1px 0 var(--sombra-acao)}'+NOITE+' .btn{font-weight:600;box-shadow:none}'+
