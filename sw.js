@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v53";
+const CACHE_NAME = "luz-diaria-pwa-v54";
 const ASSETS = [
   "./",
   "./index.html",
