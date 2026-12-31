@@ -11,7 +11,7 @@ N:[
 [["Que animal Jesus citou ao falar do fundo de uma agulha?","Camelo","Boi","Cavalo"],["Os trabalhadores da parábola foram contratados para trabalhar onde?","Numa vinha","Num moinho","Num barco de pesca"],["Em que animal Jesus entrou em Jerusalém?","Num jumentinho","Num cavalo","Num camelo"]],
 [["Qual é o primeiro e maior mandamento?","Amar a Deus de todo o coração","Guardar o sábado","Dar o dízimo"],["A que Jesus comparou os mestres da lei e fariseus hipócritas?","A sepulcros caiados","A figueiras secas","A candeias apagadas"],["O que Jesus disse que jamais passará?","As suas palavras","O céu e a terra","O templo"]],
 [["Na parábola das dez virgens, quantas eram prudentes?","5","3","7"],["Por quantas moedas de prata Judas entregou Jesus?","30","20","50"],["Quem foi obrigado a carregar a cruz de Jesus?","Simão de Cirene","José de Arimateia","Nicodemos"]],
-[["Quem foi ver o sepulcro no primeiro dia da semana?","Maria Madalena e a outra Maria","Pedro e João","Marta e Maria"],["Quem removeu a pedra do sepulcro?","Um anjo do Senhor","Os soldados romanos","Os discípulos"],["O que Jesus mandou os discípulos fazerem com todas as nações?","Ensinar e batizar","Cobrar impostos","Construir templos"]]
+[["No capítulo 28 de Mateus, quem foi ver o sepulcro?","Maria Madalena e a outra Maria","Tiago e André","Marta e Maria"],["Quem removeu a pedra do sepulcro?","Um anjo do Senhor","Os soldados romanos","Os discípulos"],["O que Jesus mandou os discípulos fazerem com todas as nações?","Ensinar e batizar","Cobrar impostos","Construir templos"]]
 ],
 R:[
 ["Em que cidade Jesus nasceu?","Belém","Nazaré","Jerusalém"],
