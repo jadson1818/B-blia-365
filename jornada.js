@@ -6,12 +6,39 @@ function J(){P.j=P.j||{lidos:{},start:{},red:{},grupo:[],nome:""};return P.j;}
 var base=chaptersForDay;
 chaptersForDay=function(plan,day){
   var r=J().red[plan.id];
-  if(!r||day<r.d) return base(plan,day);
+  if(!r)return base(plan,day);
+  // antes da divisão: os capítulos já percorridos, na mesma soma de r.c
+  if(day<r.d)return plan.chapters.slice(Math.floor(day*r.c/r.d),Math.floor((day+1)*r.c/r.d));
   var rem=plan.chapters.length-r.c,k=day-r.d;
   return plan.chapters.slice(r.c+Math.floor(k*rem/r.n),r.c+Math.floor((k+1)*rem/r.n));
 };
 function doneIdx(plan,pr){var n=0;for(var d=0;d<pr.dia&&d<plan.days;d++)n+=chaptersForDay(plan,d).length;return pr.dia>=plan.days?plan.chapters.length:n+pr.chIndex;}
-function sync(){Object.keys(P.plans).forEach(function(id){var p=getPlan(id);p.chapters.slice(0,doneIdx(p,P.plans[id])).forEach(function(c){J().lidos[c[0]+"-"+c[1]]=1;});});}
+// o plano Misto ganhou o livro de Jó (42 capítulos) no fim; quem estava no meio continua do mesmo capítulo
+function misto(){
+  var j=J(),pr=P.plans.misto,plan=getPlan("misto"),r=j.red.misto,velho=1147;
+  if(j.mistoJo)return;
+  j.mistoJo=1;
+  if(!pr||!pr.dia)return; // o primeiro dia é igual nos dois
+  if(pr.dia>=plan.days){j.mistoFim=velho;return;}
+  var pos=(r&&pr.dia>=r.d?r.c+Math.floor((pr.dia-r.d)*(velho-r.c)/r.n):Math.floor(pr.dia*velho/plan.days))+pr.chIndex;
+  var fim=r?r.d+r.n:plan.days,q=r&&r.q;
+  j.red.misto={d:pr.dia,c:Math.min(pos,velho),n:Math.max(1,fim-pr.dia),q:q||todayStr(0)};pr.chIndex=0;
+}
+// quantos dias a pessoa está atrás do combinado (do plano ou da última divisão)
+function atraso(plan,pr){
+  var r=J().red[plan.id],ini=J().start[plan.id];
+  if(!r)return days(ini,todayStr(0))-pr.dia;
+  return days(r.q||somar(ini,plan.days-r.n),todayStr(0))-(pr.dia-r.d);
+}
+function somar(d,n){return new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);}
+// divide o que falta nos dias que restam, mas nunca passa do dobro do ritmo normal do plano
+function dividir(plan,pr){
+  var j=J(),feitos=doneIdx(plan,pr),c=feitos-pr.chIndex,falta=plan.chapters.length-c,r=j.red[plan.id],vagas=plan.days-pr.dia;
+  var restam=(r?r.d+r.n:plan.days)-pr.dia-atraso(plan,pr);
+  var minimo=Math.ceil(falta/(2*plan.chapters.length/plan.days));
+  j.red[plan.id]={d:pr.dia,c:c,n:Math.max(1,Math.min(vagas,Math.max(restam,minimo))),q:todayStr(0)};
+}
+function sync(){misto();Object.keys(P.plans).forEach(function(id){var p=getPlan(id);p.chapters.slice(0,id==="misto"&&J().mistoFim||doneIdx(p,P.plans[id])).forEach(function(c){J().lidos[c[0]+"-"+c[1]]=1;});});}
 function count(b){var n=0;for(var c=1;c<=B[b][1];c++)if(J().lidos[b+"-"+c])n++;return n;}
 function days(a,b){return Math.round((new Date(b)-new Date(a))/864e5);}
 function canRest(){return !J().folga||days(J().folga,todayStr(0))>=7;}
@@ -71,42 +98,33 @@ var JA={};
 document.addEventListener("toggle",function(e){var g=e.target.dataset&&e.target.dataset.g;if(g!==undefined)JA[g]=e.target.open;},true);
 var FRASES=["Parabéns! Você concluiu a meta de hoje.", "Continue assim, crescendo no saber!", "Mais um dia alimentando a fé. Muito bem!", "Sua constância está dando frutos.", "Um passo de cada vez, você vai longe.", "Que a leitura de hoje ilumine o seu dia.", "Meta cumprida! Guarde a Palavra no coração.", "Você separou tempo para o que importa.", "Muito bem! Amanhã tem mais.", "Cada capítulo é uma semente plantada.", "Sua dedicação é inspiradora.", "Firme no propósito! Continue.", "Hoje você cresceu um pouco mais.", "Que o que você leu vire prática.", "Excelente! A jornada continua.", "Perseverar vale a pena. Parabéns!", "Mais perto de ler a Bíblia toda!", "Que a paz acompanhe você hoje.", "Lindo compromisso. Siga em frente!", "Que tal compartilhar o que aprendeu?", "Você está construindo um ótimo hábito.", "Leitura feita, coração fortalecido.", "Não desanime: você está avançando.", "Deus abençoe a sua caminhada.", "Bom trabalho! Medite no que leu.", "Pequenos passos fazem grandes jornadas.", "Sua luz de hoje está acesa.", "Continue buscando sabedoria.", "Parabéns pela fidelidade de hoje!", "Meta vencida. Celebre essa conquista!"];
 function frase(){return FRASES[Math.floor(Date.parse(todayStr(0))/864e5)%FRASES.length];}
-function parabens(){
-  var h=todayStr(0);
-  try{if(localStorage.getItem("luzFrase")===h)return;localStorage.setItem("luzFrase",h);}catch(e){}
-  var d=document.createElement("div");
-  d.style.cssText="position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:24px;background:rgba(10,25,18,.6)";
-  d.innerHTML='<div class="card" style="max-width:340px;text-align:center"><div style="font-size:48px">🎉</div><h3>Meta do dia concluída!</h3><p style="font-size:18px">'+frase()+'</p><button class="btn gold">Amém</button></div>';
-  d.querySelector("button").onclick=function(){d.remove();};
-  document.body.appendChild(d);
-}
+window.fraseDia=frase;
+window.conquistas=function(){
+  var k=0;
+  return selos().map(function(s){
+    return '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-size:26px;width:34px;text-align:center">'+(s[3]?s[0]:"🔒")+'</span><div style="flex:1"><b>'+esc(s[1])+'</b><br><small class="muted">'+esc(s[2])+'</small></div>'+(s[3]?'<button class="btn soft sm" style="width:auto" data-j="share" data-i="'+(k++)+'">Compartilhar</button>':'')+'</div>';
+  }).join("");
+};
 renderHome=function(){
   if(!P.activePlan||S.choosePlan){renderPlanSelector(!!P.activePlan);return;}
   sync();
   var plan=getPlan(P.activePlan),pr=getPlanProgress(plan.id),j=J();
   if(!j.start[plan.id])j.start[plan.id]=todayStr(-pr.dia);
   var list=pr.dia<plan.days?chaptersForDay(plan,pr.dia):[],feito=P.ult===todayStr(0);
-  var late=days(j.start[plan.id],todayStr(0))-pr.dia;
-  var total=Object.keys(j.lidos).length,bs=badges();
+  var late=atraso(plan,pr);
+  var total=Object.keys(j.lidos).length;
   saveState();
-  var h=topbar()+'<div class="hud"><span class="pill">🔥 '+streak()+' dias</span></div>';
-  h+=jogoTopo();
-  if(feito)h+='<div class="card"><h3>🎉 '+frase()+'</h3></div>';
-  h+='<div class="card"><small class="muted">'+(feito?"Leitura de hoje feita ✅":"Hoje")+' · dia '+Math.min(pr.dia+1,plan.days)+'</small><h2 style="font-size:28px">'+esc(list.length?groupTitle(list):"Plano concluído 🎉")+'</h2><div class="jb"><i style="width:'+(list.length?pr.chIndex/list.length*100:100)+'%"></i></div><p class="muted">'+pr.chIndex+' de '+list.length+' capítulos</p>';
-  if(list.length)h+='<button class="btn gold" data-start-day="1">Continuar leitura</button><div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-j="curto">Dia corrido: só 1 capítulo</button></div>';
-  h+='<div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-choose-plan="1">Trocar plano</button></div></div>';
-  if(late>1&&list.length&&!j.red[plan.id])h+='<div class="card"><h3>Que bom te ver!</h3><p class="muted">Você pode seguir no seu ritmo ou dividir o que falta para terminar na data original.</p><button class="btn soft" data-j="red">Redistribuir leituras</button></div>';
-  h+=jogoCard();
-  var k=0;
-  h+='<details class="card"><summary>🏅 Conquistas ('+bs.length+')</summary>'+selos().map(function(s){
-    return '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)"><span style="font-size:26px;width:34px;text-align:center">'+(s[3]?s[0]:"🔒")+'</span><div style="flex:1"><b>'+esc(s[1])+'</b><br><small class="muted">'+esc(s[2])+'</small></div>'+(s[3]?'<button class="btn soft sm" style="width:auto" data-j="share" data-i="'+(k++)+'">Compartilhar</button>':'')+'</div>';
-  }).join("")+'</details>';
+  var h=topbar()+'<div class="hud">'+(streak()?'<span class="pill">🔥 '+streak()+(streak()===1?' dia':' dias')+'</span>':'')+'</div>';
+  h+='<div class="card hoje"><small class="muted">'+(feito?"Leitura de hoje feita ✅":"Hoje")+' · dia '+Math.min(pr.dia+1,plan.days)+'</small><h2 style="font-size:28px">'+esc(list.length?groupTitle(list):"Plano concluído 🎉")+'</h2><div class="jb"><i style="width:'+(list.length?pr.chIndex/list.length*100:100)+'%"></i></div>'+(list.length?'<p class="muted">'+pr.chIndex+' de '+list.length+' capítulos</p>':'');
+  if(list.length)h+='<button class="btn gold" data-start-day="1">'+(pr.dia||pr.chIndex?"Continuar leitura":"Começar a ler")+'</button>'+(list.length-pr.chIndex>1?'<div class="btn-row" style="margin-top:10px"><button class="btn soft sm" style="flex:1" data-j="curto">Dia corrido: só 1 capítulo</button></div>':'');
+  else h+='<button class="btn" data-choose-plan="1">Escolher outro plano</button>';
+  h+='</div>';
+  if(late>1&&list.length)h+='<div class="card"><h3>Que bom te ver!</h3><p class="muted">Você pode seguir no seu ritmo ou dividir o que falta em partes um pouco maiores.</p><button class="btn soft" data-j="red">Dividir o que falta</button></div>';
+  h+=luzHoje()+jogoTopo()+jogoCard();
   h+=jornada(total);
   var av=null;try{av=localStorage.getItem("luzLembrete");}catch(e){}
   h+='<div class="card"><h3>⏰ Hora da leitura</h3>'+(av?'<p style="color:var(--sage);font-weight:700">✅ Lembrete ativo todos os dias às '+esc(av)+'</p>':'<p class="muted">Escolha o horário para receber o aviso no celular.</p>')+'<input type="time" id="jh" aria-label="Horário da leitura" value="'+esc(av||"07:00")+'"><button class="btn '+(av?"soft":"gold")+'" style="margin-top:10px" data-j="on">'+(av?"Mudar horário":"Ativar lembrete")+'</button>'+(av?'<button class="btn soft" style="margin-top:8px" data-j="off">Desativar lembrete</button>':'')+'</div>';
-  var rank=[{n:"Você",c:total,s:streak()}].concat(j.grupo).sort(function(a,b){return b.c-a.c;});
-  h+='<details class="card"><summary>👥 Meu grupo</summary>'+rank.map(function(m,i){return '<p>'+(i+1)+'º '+esc(m.n)+': '+m.c+' cap. · 🔥'+m.s+(m.d?' <small class="muted">em '+m.d+'</small>':'')+'</p>';}).join("")+'<input id="jn" placeholder="Seu nome" value="'+esc(j.nome)+'"><button class="btn soft" data-j="send">Enviar meu progresso</button><input id="jc" placeholder="Cole aqui o código de um amigo"><button class="btn soft" data-j="add">Adicionar ao grupo</button></details>';
-  appEl.innerHTML=h;barEl.innerHTML="";renderNav();if(feito)parabens();
+  appEl.innerHTML=h;barEl.innerHTML="";renderNav();
 };
 var SERVIDOR="https://luz-diaria.jadsonsilva35.workers.dev"; // endereço do Worker, sem barra no final
 async function lembrete(ligar){
@@ -162,11 +180,9 @@ window.addEventListener("click",function(e){
   e.stopImmediatePropagation();
   var p=getPlan(P.activePlan),g=getPlanProgress(p.id);
   if(a==="curto"){j.curto=true;S.L=chaptersForDay(p,g.dia).slice(0,g.chIndex+1);S.i=g.chIndex;S.fase="ler";S.vidas=3;S.combo=0;S.playing=true;render();return;}
-  if(a==="red")j.red[p.id]={d:g.dia,c:doneIdx(p,g)-g.chIndex,n:Math.max(1,p.days-days(j.start[p.id],todayStr(0)))};
+  if(a==="red")dividir(p,g);
   if(a==="on"||a==="off")return lembrete(a==="on");
   if(a==="share")return card(badges()[+t.dataset.i]);
-  if(a==="send"){j.nome=document.getElementById("jn").value.trim()||"Amigo";saveState();return send("LUZ|"+j.nome.replace(/\|/g," ")+"|"+Object.keys(j.lidos).length+"|"+streak()+"|"+todayStr(0));}
-  if(a==="add"){var m=document.getElementById("jc").value.match(/LUZ\|([^|]+)\|(\d+)\|(\d+)\|([\d-]+)/);if(!m)return alert("Código não reconhecido.");j.grupo=j.grupo.filter(function(x){return x.n!==m[1];});j.grupo.push({n:m[1],c:+m[2],s:+m[3],d:m[4]});}
   saveState();render();
 },true);
 })();

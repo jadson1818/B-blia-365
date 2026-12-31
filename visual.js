@@ -33,6 +33,7 @@ NOITE+' .com-cena .hud{min-height:150px}'+NOITE+' .hoje{background:none;padding:
 '.jogos-topo{background:none!important;box-shadow:none!important;border:0;padding:0}.jogos-topo .btn[data-mapa]{min-height:92px;justify-content:flex-start;align-items:flex-end;text-align:left;border-radius:22px;padding:12px 14px;color:#fff!important;font:800 18px/1.2 var(--titulo);background-size:cover!important;background-position:50% 45%!important;box-shadow:none!important;text-shadow:0 1px 4px #000}'+
 '.jogos-topo:has([data-mapa]:nth-of-type(3)){display:grid;grid-template-columns:1fr 1fr;gap:10px}.jogos-topo:has([data-mapa]:nth-of-type(3)) :is(h3,p){grid-column:1/-1}.jogos-topo:has([data-mapa]:nth-of-type(3)) .btn{margin:0!important;min-height:112px;font-size:16px}'+
 // escolha do visual
+'.icon-btn{min-width:44px;min-height:44px}.back{min-height:44px}details>summary{min-height:44px;align-content:center}.btn:disabled{opacity:.4}'+
 '.escolha{display:grid;gap:10px;margin:14px 0}.escolha .btn{justify-content:space-between;min-height:58px;text-align:left}.escolha small{font-weight:500;font-size:14px}';
 document.head.appendChild(st);
 
@@ -47,15 +48,10 @@ renderHome=function(){
   appEl.classList.remove("com-cena");
   if(!P.activePlan||S.choosePlan)return;
   var plano=getPlan(P.activePlan),pr=getPlanProgress(plano.id),lista=pr.dia<plano.days?chaptersForDay(plano,pr.dia):[];
-  var c=lista[pr.chIndex]||lista[0]||[65,22],hud=appEl.querySelector(".hud"),comecar=appEl.querySelector("[data-start-day]");
-  if(!hud)return;
+  var c=lista[pr.chIndex]||lista[0]||[65,22],hud=appEl.querySelector(".hud"),hoje=appEl.querySelector(".hoje"),comecar=appEl.querySelector("[data-start-day]");
+  if(!hud||!hoje)return;
   var cena=document.createElement("div");cena.className="cena";cena.style.backgroundImage="url("+mapa(B[c[0]][0]+" "+c[1]+":1")+")";
   appEl.prepend(cena);appEl.classList.add("com-cena");
-  // a leitura de hoje vem primeiro, em cima do desenho
-  var trocar=[].slice.call(appEl.querySelectorAll("[data-choose-plan]")).pop(),hoje=(comecar||trocar).closest(".card");
-  hoje.classList.add("hoje");hud.after(hoje);
-  // os dois botões menores ficam na mesma linha
-  var linhas=hoje.querySelectorAll(".btn-row");if(linhas.length===2){linhas[0].append(trocar);linhas[1].remove();}
   if(comecar&&window.speechSynthesis&&window.SpeechSynthesisUtterance){
     var o=document.createElement("button");o.className="btn soft";o.dataset.ouvirHoje="1";o.textContent="🔊 Ouvir";comecar.after(o);
   }

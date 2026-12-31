@@ -73,6 +73,13 @@ function tocar(){
   aviso("");if(!pos)montar();
   fala.cancel();tocando=true;acordado(true);desenhar();falar();
 }
+// lê frases soltas, como as perguntas dos jogos
+window.falarTexto=function(frases){
+  if(tocando)pausar();
+  fala.cancel();var v=voz();
+  window.luzFrases=frases.map(function(t){var u=new SpeechSynthesisUtterance(t);u.lang=v?v.lang:"pt-BR";if(v)u.voice=v;u.rate=VEL[vel][1];fala.speak(u);return u;});
+};
+window.calarTexto=function(){fala.cancel();};
 var abrirCapitulo=renderChapterInto;
 renderChapterInto=function(alvo,livro,cap,cheio){
   if(barra){parar();barra.remove();barra=null;}

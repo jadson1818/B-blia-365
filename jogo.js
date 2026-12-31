@@ -157,23 +157,37 @@ function caps(i){return [1,2,3].map(function(x){return i*3+x}).filter(function(c
 function q(s){return tela.querySelector(s);}
 var andou=0;
 var st=document.createElement("style");
-st.textContent='#jogo{position:fixed;inset:0;z-index:50;overflow:auto;background:#173527;color:#fff}#jogo header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#1F4D36;border-bottom:3px solid #E9A52F}#jogo header button{min-height:38px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;padding:0 10px}#jmapa{position:relative;max-width:520px;margin:0 auto}#jmapa img{display:block;width:100%}#jmapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#jmapa .n,#jmapa .tr{position:absolute;z-index:2;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#8a5a2b;color:#fff;width:38px;height:38px;font-weight:700;padding:0}#jmapa .ok{background:#E9A52F}#jmapa .at{background:#fff;color:#1F4D36;box-shadow:0 0 0 7px #ffffff80}#jmapa .tr{width:52px;height:52px;font-size:28px}#jmapa .e{position:absolute;left:50%;top:-18px;transform:translateX(-50%);white-space:nowrap;font-size:14px;text-shadow:0 1px 3px #000;color:#ffd54a}#jd{width:min(92vw,380px);border:4px solid #E9A52F;border-radius:20px;background:#FFFDF8;color:#173527;padding:18px;text-align:center}#jd::backdrop{background:#0a1912bb}#jd button{display:block;width:100%;min-height:48px;margin-top:10px;border:2px solid #1F4D36;border-radius:12px;background:#fff;color:#173527;font-size:16px}#jd button.c{background:#1F7A45;color:#fff}#jd button.x{background:#A83A2E;color:#fff}#jd img{max-width:100%;max-height:55vh}#jd p.s{color:#fff;border-radius:10px;padding:10px;background:#A83A2E}#jd p.s.sim{background:#1F7A45}';
+st.textContent='#jogo{position:fixed;inset:0;z-index:50;overflow:auto;background:#173527;color:#fff}#jogo header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#1F4D36;border-bottom:3px solid #E9A52F}#jogo header button{min-height:44px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;padding:0 10px}#jmapa{position:relative;max-width:520px;margin:0 auto}#jmapa img{display:block;width:100%}#jmapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#jmapa .n,#jmapa .tr{position:absolute;z-index:2;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#8a5a2b;color:#fff;width:38px;height:38px;font-weight:700;padding:0}#jmapa .ok{background:#E9A52F}#jmapa .at{background:#fff;color:#1F4D36;box-shadow:0 0 0 7px #ffffff80}#jmapa .tr{width:52px;height:52px;font-size:28px}#jmapa .e{position:absolute;left:50%;top:-18px;transform:translateX(-50%);white-space:nowrap;font-size:14px;text-shadow:0 1px 3px #000;color:#ffd54a}#jd{width:min(92vw,380px);border:4px solid #E9A52F;border-radius:20px;background:#FFFDF8;color:#173527;padding:18px;text-align:center}#jd::backdrop{background:#0a1912bb}#jd button{display:block;width:100%;min-height:48px;margin-top:10px;border:2px solid #1F4D36;border-radius:12px;background:#fff;color:#173527;font-size:16px}#jd button.c{background:#1F7A45;color:#fff}#jd button.x{background:#A83A2E;color:#fff}#jd img{max-width:100%;max-height:55vh}#jd p.s{color:#fff;border-radius:10px;padding:10px;background:#A83A2E}#jd p.s.sim{background:#1F7A45}';
 st.textContent+='#jogo header .esc{display:flex;gap:6px}#jogo header .esc button{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:3px 6px;font-size:11px;background:transparent;border:2px solid rgba(255,255,255,.3);opacity:.6}#jogo header .esc button.on{opacity:1;border-color:#E9A52F;background:#fff;color:#1F4D36}#jogo header .esc img{height:40px}';
+st.textContent+="#jd .q{display:flex;gap:8px;margin-top:6px}#jd .q button{min-height:44px;font-size:15px;border-color:#b9c7bd}#jd .r p{margin:12px 0 0}";
 document.head.appendChild(st);
 function caixa(){var d=document.getElementById("jd");if(!d){d=document.createElement("dialog");d.id="jd";d.addEventListener("cancel",function(e){e.preventDefault()});document.body.appendChild(d);}return d;}
-function aviso(h,bt,f){var d=caixa();d.innerHTML=h+"<button>"+bt+"</button>";if(!d.open)d.showModal();d.querySelector("button").onclick=function(){d.close();if(f)f();};}
+function aviso(h,bt,f){var d=caixa();d.innerHTML=h+"<button>"+bt+"</button>";if(!d.open)d.showModal();d.onclose=function(){d.onclose=null;if(f)f();};d.querySelector("button").onclick=function(){d.close();};}
 function figura(k,f){if(!FIG[k]){if(f)f();return;}aviso('<h3>'+(f?'Nova figurinha!':'Sua figurinha')+'</h3><img src="img/'+FIG[k][0]+'.webp" alt="'+FIG[k][1]+'">',f?"Guardar":"Fechar",f);}
-function quiz(lista,titulo,acabou){
-  var k=0,ok=0,d=caixa();
+// op: k/ok retomam de onde parou, salvar guarda cada resposta, onde diz os capítulos para reler
+function quiz(lista,titulo,acabou,op){
+  op=op||{};
+  var k=op.k||0,ok=op.ok||0,d=caixa(),vez=null;
+  var calar=function(){if(window.calarTexto)calarTexto();};
+  d.onclose=function(){d.onclose=null;clearTimeout(vez);calar();if(op.sair)op.sair();};
+  if(k>=lista.length)return acabou(ok);
   (function prox(){
     var p=lista[k],c=p[1],o=p.slice(1).sort(function(){return Math.random()-.5});
-    d.innerHTML="<small>"+titulo+", pergunta "+(k+1)+" de "+lista.length+"</small><h3>"+p[0]+"</h3>"+o.map(function(x){return "<button>"+x+"</button>"}).join("");
+    d.innerHTML="<small>"+titulo+", pergunta "+(k+1)+" de "+lista.length+"</small><h3>"+p[0]+"</h3>"+o.map(function(x){return '<button class="o">'+x+"</button>"}).join("")+'<div class="r" role="status"></div><div class="q">'+(window.falarTexto?'<button data-f="ouvir">🔊 Ouvir</button>':"")+'<button data-f="sair">Sair</button></div>';
     if(!d.open)d.showModal();
-    var bs=[].slice.call(d.querySelectorAll("button"));
+    d.scrollTop=0;
+    var bs=[].slice.call(d.querySelectorAll(".o")),seguir=function(){calar();k<lista.length?prox():acabou(ok);};
+    if(window.falarTexto)d.querySelector("[data-f=ouvir]").onclick=function(){falarTexto([p[0]].concat(o.map(function(x,i){return ["Primeira","Segunda","Terceira","Quarta"][i]+" resposta: "+x+"."})));};
+    d.querySelector("[data-f=sair]").onclick=function(){d.close();};
     bs.forEach(function(b){b.onclick=function(){
-      bs.forEach(function(z){z.onclick=null;if(z.textContent===c)z.className="c"});
-      if(b.textContent===c)ok++;else b.className="x";
-      setTimeout(function(){++k<lista.length?prox():acabou(ok)},1100);
+      calar();
+      bs.forEach(function(z){z.onclick=null;if(z.textContent===c)z.classList.add("c")});
+      var certo=b.textContent===c,r=d.querySelector(".r");
+      if(certo)ok++;else b.classList.add("x");
+      k++;if(op.salvar)op.salvar(k,ok);
+      if(certo){r.innerHTML="<p><b>Isso! ✨</b></p>";vez=setTimeout(seguir,1100);return;}
+      r.innerHTML="<p><b>Quase!</b> A resposta certa está em verde."+(op.onde?" Está em "+op.onde+".":"")+"</p><button>Continuar</button>";
+      r.querySelector("button").onclick=seguir;r.querySelector("button").scrollIntoView({block:"nearest"});
     };});
   })();
 }
@@ -209,7 +223,7 @@ function mapa(){
   [].forEach.call(m.querySelectorAll("[data-n]"),function(b){b.onclick=function(){nivel(+b.dataset.n)}});
   if(ultimo)q("[data-t]").onclick=function(){if(n===NIV&&!g.fim)final();else if(g.fim)figura(FIG.length-1);};
 }
-function rolar(y){var m=q("#jmapa");tela.scrollTo({top:m.offsetTop+y*m.offsetWidth/1449-tela.clientHeight*.65,behavior:"smooth"});}
+function rolar(y){if(!tela)return;var m=q("#jmapa");tela.scrollTo({top:m.offsetTop+y*m.offsetWidth/1449-tela.clientHeight*.65,behavior:"smooth"});}
 function andar(depois){
   var pts=trecho(andou),len=pontos(pts,0).total,s=q("#jmapa svg"),antes=trilha(),t0;
   andando=true;rolar(pts[0][1]);
@@ -240,12 +254,26 @@ function subir(depois){
 }
 function nivel(i){
   var g=G();
-  if(andando||i!==g.E.length)return;
+  if(andando||i>g.E.length)return;
+  if(i<g.E.length)return rever(i);
   if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ "+nomeCap(c).join(" ")+" marcado como lido":"Leia o capítulo "+nomeCap(c)[1]+" de "+nomeCap(c)[0])+"</p>"}).join(""),"Voltar ao mapa");
   quiz(N[i],"Nível "+(i+1),function(ok){
     g.E.push(ok);P.xp+=ok*5;saveState();mapa();
     aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(L.marcos.indexOf(i)>=0?function(){figura(L.marcos.indexOf(i),function(){})}:i===NIV-1?final:null);});
-  });
+  },{onde:trechoLido(i)});
+}
+function trechoLido(i){return caps(i).map(function(c){return nomeCap(c).join(" ")}).join(", ").replace(/, ([^,]*)$/," ou $1");}
+// nível já vencido pode ser repetido; fica sempre a melhor nota
+function rever(i){
+  var g=G(),d=caixa(),es=function(n){return "★".repeat(n)+"☆".repeat(3-n)};
+  d.innerHTML="<h3>Nível "+(i+1)+"</h3><h2>"+es(g.E[i])+"</h2><button>Jogar de novo</button><button>Fechar</button>";
+  d.onclose=null;if(!d.open)d.showModal();
+  var b=d.querySelectorAll("button");
+  b[1].onclick=function(){d.close();};
+  b[0].onclick=function(){quiz(N[i],"Nível "+(i+1),function(ok){
+    if(ok>g.E[i]){g.E[i]=ok;g.ganhas=Math.min(g.ganhas,MAX-g.E.reduce(function(a,b){return a+b},0));saveState();mapa();}
+    aviso("<h3>Nível "+(i+1)+"</h3><h2>"+es(ok)+"</h2><p>Sua melhor nota: "+es(g.E[i])+"</p>","Continuar");
+  },{onde:trechoLido(i)});};
 }
 function final(){
   var g=G(),falta=MAX-total();
@@ -279,20 +307,21 @@ function botao(l){
   usar(l);var g=G();
   return '<button class="btn gold" style="margin-top:8px" data-jogo="'+l+'" data-mapa="'+(L.id==="salmos"?"salmos1":L.id)+'">🗺️ '+L.nome+' · '+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+(L.mapas?' · parte '+(mapaDe(Math.min(g.E.length,NIV-1))+1)+' de '+L.mapas.length:'')+' · ★ '+total()+'</button>';
 }
+// na tela inicial entram no máximo 2: os que têm nível para jogar agora; se não houver, o do livro da leitura
 window.jogoTopo=function(){
-  var lib=liberados(),prontos="",breve=[],foi={};
+  var lib=liberados(),foi={},prontos=[],atual=-1;
+  var plan=getPlan(P.activePlan),pr=getPlanProgress(plan.id),hoje=pr.dia<plan.days?chaptersForDay(plan,pr.dia)[pr.chIndex]:null;
   B.forEach(function(b,n){
     if(!lib[n])return;
-    var l=doLivro(n);
-    if(l<0){breve.push(b[0]);return;}
-    if(foi[l])return;foi[l]=1;
-    usar(l);if(!G().fim)prontos+=botao(l);
+    var l=doLivro(n);if(l<0||foi[l])return;foi[l]=1;
+    usar(l);var g=G();if(g.fim)return;
+    var ehHoje=hoje&&hoje[0]===n;if(ehHoje)atual=l;
+    if(g.E.length>=NIV||caps(g.E.length).every(lido))ehHoje?prontos.unshift(l):prontos.push(l);
   });
-  if(!prontos&&!breve.length)return "";
-  var resumo=breve.slice(-4).join(", ")+(breve.length>4?" e outros":"");
-  return '<div class="card"><h3>🎮 Seus jogos liberados</h3>'+prontos+(breve.length?'<p class="muted" style="margin-top:10px;font-size:13px">Jogo em breve: '+resumo+'</p>':'')+'</div>';
-};
-window.jogoCard=function(){
+  if(!prontos.length&&atual>=0)prontos=[atual];
+  if(!prontos.length)return "";
+  return '<div class="card"><h3>🎮 Jogar agora</h3>'+prontos.slice(0,2).map(botao).join("")+'</div>';
+};window.jogoCard=function(){
   var tem=0,quantas=0,jogos={},figs="",lib=liberados();
   LIVROS.forEach(function(livro,l){
     usar(l);var g=G();
@@ -312,11 +341,12 @@ window.jogoCard=function(){
     });
     return '<p style="font-weight:800;margin-top:14px">'+t[0]+'</p>'+prontos+'<div class="muted" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;text-align:center;font-size:11px">'+breve+'</div>';
   }).join("");
-  return pasta("jogos","📚 Todos os jogos ("+Object.keys(lib).length+" de 66 liberados)",lista)+pasta("figs","🖼️ Figurinhas ("+tem+" de "+quantas+")",'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;font-size:12px">'+figs+'</div>');
+  return pasta("jogos","📚 Todos os jogos",lista)+pasta("figs","🖼️ Figurinhas ("+tem+" de "+quantas+")",'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center;font-size:12px">'+figs+'</div>');
 };
 document.addEventListener("click",function(e){
   if(!e.target.closest)return;
   var j=e.target.closest("[data-jogo]");if(j)abrirJogo(+j.dataset.jogo);
   var f=e.target.closest("[data-fig]");if(f){var p=f.dataset.fig.split("-");usar(+p[0]);figura(+p[1]);}
 });
+window.JOGO={livros:LIVROS,quiz:quiz,aviso:aviso};
 })();

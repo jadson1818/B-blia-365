@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v47";
+const CACHE_NAME = "luz-diaria-pwa-v49";
 const ASSETS = [
   "./",
   "./index.html",
@@ -6,6 +6,8 @@ const ASSETS = [
   "./compartilhar.js",
   "./audio.js",
   "./visual.js",
+  "./progresso.js",
+  "./diario.js",
   "./img/logo-topo.webp",
   "./fonte-baloo2.woff2",
   "./fonte-nunito.woff2",
@@ -210,13 +212,29 @@ const ASSETS = [
   "./data/nvi.json"
 ];
 
+// Baixa em pequenos grupos e só baixa de novo o que mudou no servidor.
+// Se algo falhar, a versão nova não entra e a cópia antiga continua valendo; na próxima abertura ele continua de onde parou.
+async function instalar() {
+  const cache = await caches.open(CACHE_NAME);
+  const fila = ASSETS.slice();
+  let falhou = false;
+  await Promise.all(Array.from({ length: 6 }, async () => {
+    while (fila.length) {
+      const u = fila.shift();
+      try {
+        if (await cache.match(u)) continue;
+        const res = await fetch(new Request(u, { cache: "no-cache" }));
+        if (!res.ok) throw 0;
+        await cache.put(u, res);
+      } catch (e) { falhou = true; }
+    }
+  }));
+  if (falhou) throw new Error("instalação incompleta");
+}
 self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS.map((u) => new Request(u, { cache: "reload" })))).catch(() => {})
-  );
+  e.waitUntil(instalar());
   self.skipWaiting();
 });
-
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>

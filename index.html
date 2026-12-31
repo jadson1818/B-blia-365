@@ -342,7 +342,6 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;str
 <main id="app"></main>
 <div id="bar"></div>
 <div id="modal"></div>
-<input type="file" id="json-file-input" accept=".json,application/json" style="display:none">
 
 <script>
 /* =========================================================
@@ -408,7 +407,7 @@ function buildGospelsActs(){
   return expandBooks(["Mateus","Marcos","Lucas","João","Atos"]);
 }
 function buildMixed(){
-  var at = expandBooks(B.slice(0,17).concat(B.slice(19,39)).map(function(b){return b[0];}));
+  var at = expandBooks(B.slice(0,17).concat(B.slice(19,39),[B[17]]).map(function(b){return b[0];})); // Jó entra no fim para não mudar a ordem de quem já começou
   var nt = expandBooks(B.slice(39).map(function(b){return b[0];}));
   var sl = expandBooks(["Salmos"]);
   var out = [], ia=0, in_=0, is=0;
@@ -426,7 +425,7 @@ var PLANS = [
   { id:"cronologico", title:"Ordem Cronológica", icon:"⏳", days:365, tag:"Linha do tempo", desc:"Livros organizados na sequência histórica dos acontecimentos e cartas.", chapters:buildChronological() },
   { id:"nt_salmos", title:"Novo Testamento + Salmos", icon:"✨", days:365, tag:"Devocional", desc:"Leitura diária leve combinando os 150 Salmos e todo o Novo Testamento.", chapters:buildNTSalms() },
   { id:"evangelhos_atos", title:"Evangelhos e Atos", icon:"🕊️", days:90, tag:"90 dias", desc:"Foco direto na vida de Jesus e no nascimento da igreja primitiva.", chapters:buildGospelsActs() },
-  { id:"misto", title:"Misto (AT + NT + Salmos)", icon:"🧭", days:365, tag:"Equilibrado", desc:"Todo dia você lê um pouco do Antigo, do Novo Testamento e Salmos.", chapters:buildMixed() }
+  { id:"misto", title:"Misto (AT + NT + Salmos)", icon:"🧭", days:365, tag:"Equilibrado", desc:"Um pouco do Antigo Testamento, do Novo e dos Salmos, misturados.", chapters:buildMixed() }
 ];
 
 function getPlan(id){
@@ -486,18 +485,6 @@ var NIV = [[0,"Peregrino","🥾"],[150,"Discípulo","📜"],[600,"Sábio","🕯�
    ========================================================= */
 var SEED_BIBLE = {
   "ARC": {
-    "Gênesis": {
-      "1": {
-        "1":"No princípio, criou Deus os céus e a terra.",
-        "2":"E a terra era sem forma e vazia; e havia trevas sobre a face do abismo; e o Espírito de Deus se movia sobre a face das águas.",
-        "3":"E disse Deus: Haja luz. E houve luz.",
-        "4":"E viu Deus que era boa a luz; e fez Deus separação entre a luz e as trevas.",
-        "5":"E Deus chamou à luz Dia; e às trevas chamou Noite. E foi a tarde e a manhã: o dia primeiro.",
-        "6":"E disse Deus: Haja uma expansão no meio das águas, e haja separação entre águas e águas.",
-        "7":"E fez Deus a expansão e fez separação entre as águas que estavam debaixo da expansão e as águas que estavam sobre a expansão. E assim foi.",
-        "8":"E chamou Deus à expansão Céus; e foi a tarde e a manhã: o dia segundo."
-      }
-    },
     "Salmos": {
       "1": {
         "1":"Bem-aventurado o varão que não anda segundo o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores.",
@@ -940,19 +927,15 @@ function renderChapterInto(targetId, book, chapter, fullMode){
   if(!el) return;
   el.innerHTML = '<p class="muted">Abrindo ' + esc(book) + ' ' + chapter + ' (' + esc(P.version) + ')...</p>';
 
-  loadChapterWithFallback(book, chapter, P.version).then(function(res){
+  var espera = window.bibliaPronta && !bibliaCarregada[P.version] ? bibliaPronta[P.version] : null;
+  if(espera) el.innerHTML = '<p class="muted">Preparando a Bíblia. Na primeira vez pode demorar um pouco...</p>';
+  Promise.resolve(espera).then(function(){ return loadChapterWithFallback(book, chapter, P.version); }).then(function(res){
     var live = document.getElementById(targetId);
     if(!live) return;
     if(!res){
       live.innerHTML =
-        '<div class="notice">' +
-        '<b>' + esc(book) + ' ' + chapter + '</b> ainda não está salvo offline no aparelho.<br>' +
-        'Importe um arquivo JSON da Bíblia (' + esc(P.version) + ' ou ARC) em <b>Offline / JSON</b> para ler todos os 1.189 capítulos sem internet.' +
-        '</div>' +
-        '<div class="btn-row" style="margin-top:10px">' +
-          '<button class="btn teal sm" data-open-offline="1">Importar Bíblia JSON</button>' +
-          (navigator.onLine ? '<button class="btn soft sm" data-retry-read="1">Tentar online (ARC)</button>' : '') +
-        '</div>';
+        '<div class="notice"><b>Não foi possível abrir ' + esc(book) + ' ' + chapter + '.</b><br>Ligue a internet e tente de novo.</div>' +
+        '<button class="btn soft" style="margin-top:10px" data-retry-read="1">Tentar de novo</button>';
       return;
     }
 
@@ -975,20 +958,8 @@ function renderChapterInto(targetId, book, chapter, fullMode){
         '<sup class="vnum">' + esc(vn) + '</sup>' + esc(txt) + '</p>';
     }).join("");
     html += '<p class="muted" style="font-family:var(--font-sans);font-size:11px;margin-top:10px">' +
-      esc(res.usedVersion) + ' · ' + esc(res.record.source || "IndexedDB local") + ' · Toque em um versículo para destacar. Segure para compartilhar</p>';
+      esc(res.usedVersion) + ' · Toque em um versículo para destacar. Segure para compartilhar.</p>';
     live.innerHTML = html;
-    refreshOfflineStatsBadge();
-  });
-}
-
-function refreshOfflineStatsBadge(){
-  idbGetStats().then(function(st){
-    S.offlineStats = st;
-    var badge = document.getElementById("offline-count-badge");
-    if(badge){
-      badge.textContent = st.total > 0 ? ("📦 " + st.total + " cap. offline") : "📦 Importar Bíblia";
-      badge.className = "offline-badge" + (st.total > 0 ? "" : " warn");
-    }
   });
 }
 
@@ -1042,7 +1013,7 @@ function renderPlanSelector(showBack){
         '<div class="plan-meta">' +
           '<span class="tag gold">' + esc(pl.tag) + '</span>' +
           '<span class="tag">' + pl.chapters.length + ' cap.</span>' +
-          (pr.dia > 0 ? '<span class="tag sage">Dia ' + (pr.dia+1) + ' (' + pct + '%)</span>' : '') +
+          (pr.dia > 0 ? '<span class="tag sage">' + (pr.dia >= pl.days ? 'Concluído ✓' : 'Dia ' + (pr.dia+1) + ' (' + pct + '%)') + '</span>' : '') +
         '</div>' +
       '</div>' +
     '</button>';
@@ -1110,7 +1081,6 @@ function renderHome(){
 
   appEl.innerHTML = h;
   barEl.innerHTML = "";
-  refreshOfflineStatsBadge();
   renderNav();
 }
 
@@ -1131,9 +1101,11 @@ function renderPlay(){
     var pr = getPlanProgress(plan.id);
     h += '<div class="card" style="text-align:center;padding:28px 18px">' +
       '<div style="font-size:58px;margin-bottom:8px">🎉</div>' +
-      '<h2>Dia ' + pr.dia + ' concluído!</h2>' +
-      '<p class="muted" style="margin:6px 0 18px">Você leu ' + esc(groupTitle(L)) + '.</p>' +
-      '<button class="btn gold" data-start-day="1">Ir para o próximo dia</button>' +
+      '<h2>' + (pr.dia >= plan.days ? 'Plano concluído!' : 'Dia ' + pr.dia + ' concluído!') + '</h2>' +
+      '<p class="muted" style="margin:6px 0 10px">Você leu ' + esc(groupTitle(L)) + '.</p>' +
+      '<p style="font-size:18px;margin-bottom:18px">' + esc(window.fraseDia ? fraseDia() : "") + '</p>' +
+      '<button class="btn gold" data-exit-play="1">Voltar ao início</button>' +
+      (pr.dia < plan.days ? '<button class="btn soft" style="margin-top:10px" data-start-day="1">Ler o próximo dia</button>' : '') +
     '</div>';
     appEl.innerHTML = h;
     barEl.innerHTML = "";
@@ -1154,7 +1126,7 @@ function renderPlay(){
         '</div>' +
       '</div>' +
       '<div class="reader-box" id="daily-reader"></div>' +
-      (cur[0]===0?'<button class="btn gold" data-next-ch="1" style="margin-top:14px">Marcar como lido ✓</button>':'<button class="btn gold" data-done-read="1" style="margin-top:14px">Concluir leitura e responder →</button>') +
+      '<button class="btn gold" data-next-ch="1" style="margin-top:14px">Marcar como lido ✓</button>' +
     '</div>';
     appEl.innerHTML = h;
     renderChapterInto("daily-reader", book, ch, false);
@@ -1186,8 +1158,8 @@ function renderBibleTab(){
       '<select id="bible-ver-sel" class="ver-sel">' + ["ARC","NVI"].map(function(v){ return '<option value="' + v + '"' + (P.version===v?" selected":"") + '>' + v + '</option>'; }).join("") + '</select>' +
     '</div>' +
     '<div class="btn-row" style="margin-bottom:10px">' +
-      '<button class="btn soft sm" data-b-nav="-1"' + (S.bibleChapter<=1?" disabled":"") + '>← Anterior</button>' +
-      '<button class="btn soft sm" data-b-nav="1"' + (S.bibleChapter>=maxCh?" disabled":"") + '>Próximo →</button>' +
+      '<button class="btn soft sm" data-b-nav="-1"' + (bIdx===0&&S.bibleChapter<=1?" disabled":"") + '>← Anterior</button>' +
+      '<button class="btn soft sm" data-b-nav="1"' + (bIdx===65&&S.bibleChapter>=maxCh?" disabled":"") + '>Próximo →</button>' +
       '<button class="icon-btn" data-font="-2">A-</button>' +
       '<button class="icon-btn" data-font="2">A+</button>' +
     '</div>' +
@@ -1195,7 +1167,6 @@ function renderBibleTab(){
   appEl.innerHTML = h;
   barEl.innerHTML = "";
   renderChapterInto("full-reader", S.bibleBook, S.bibleChapter, true);
-  refreshOfflineStatsBadge();
   renderNav();
 }
 
@@ -1226,35 +1197,6 @@ function renderJournalTab(){
   appEl.innerHTML = h;
   barEl.innerHTML = "";
   renderNav();
-}
-
-function renderOfflineModal(){
-  idbGetStats().then(function(st){
-    var verSummary = Object.keys(st.byVersion).map(function(v){ return v + ": " + st.byVersion[v] + " cap."; }).join(" · ") || "Nenhum capítulo salvo ainda";
-    modalEl.innerHTML =
-      '<div class="modal-backdrop" data-close-modal="1">' +
-        '<div class="modal-sheet">' +
-          '<div class="section-title" style="margin-top:0"><h2>📦 Bíblia Offline (IndexedDB)</h2><button class="icon-btn" data-close-modal="1">✕</button></div>' +
-          '<div class="notice sage" style="margin-bottom:12px">' +
-            '<b>Status local:</b> ' + st.total + ' capítulos salvos no aparelho.<br>' +
-            '<small>' + esc(verSummary) + '</small>' +
-          '</div>' +
-          '<label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Versão do arquivo JSON que você vai importar</label>' +
-          '<select id="import-ver-sel" style="margin-bottom:10px">' +
-            ["NVI","ARC"].map(function(v){ return '<option value="' + v + '"' + (S.importTargetVersion===v?" selected":"") + '>' + v + '</option>'; }).join("") +
-          '</select>' +
-          '<button class="btn gold" data-pick-json="1">Selecionar arquivo Bíblia (.json)</button>' +
-          '<p class="muted" style="font-size:12px;margin-top:8px;line-height:1.45">' +
-            'Aceita formatos comuns: <code>{"Gênesis":{"1":{"1":"..."}}}</code> ou array com <code>chapters</code> (ex.: arquivos JSON em português de ARC/NVI). O fallback automático usa outra tradução local se a escolhida faltar.' +
-          '</p>' +
-          '<div id="import-status" style="margin-top:10px"></div>' +
-          '<div class="btn-row" style="margin-top:14px">' +
-            '<button class="btn soft sm" style="flex:1" data-reseed-db="1">Restaurar pacote inicial</button>' +
-            '<button class="btn bad sm" style="flex:1" data-clear-db="1">Limpar cache offline</button>' +
-          '</div>' +
-        '</div>' +
-      '</div>';
-  });
 }
 
 function render(){
@@ -1295,29 +1237,12 @@ document.addEventListener("click", function(e){
     saveState(); render(); return;
   }
   if(d.switchVer){ P.version = d.switchVer; saveState(); render(); return; }
-  if(d.openOffline){ renderOfflineModal(); return; }
   if(d.closeModal){ modalEl.innerHTML = ""; return; }
-  if(d.pickJson){ document.getElementById("json-file-input").click(); return; }
-  if(d.reseedDb){
-    seedOfflineDBIfEmpty().then(function(){
-      var st = document.getElementById("import-status");
-      if(st) st.innerHTML = '<div class="notice sage">Pacote inicial restaurado no IndexedDB.</div>';
-      refreshOfflineStatsBadge();
-    });
-    return;
-  }
-  if(d.clearDb){
-    idbClearAll().then(function(){
-      renderOfflineModal();
-      refreshOfflineStatsBadge();
-    });
-    return;
-  }
   if(d.selectPlan){ P.activePlan = d.selectPlan; S.choosePlan = false; S.tab = "home"; saveState(); render(); return; }
   if(d.choosePlan){ S.choosePlan = true; S.tab = "plans"; render(); return; }
   if(d.cancelPlan){ S.choosePlan = false; S.tab = "home"; render(); return; }
   if(d.exitPlay){ S.playing = false; barEl.innerHTML = ""; render(); return; }
-  if(d.retryRead){ render(); return; }
+  if(d.retryRead){ bibliaCarregada = {}; autoLoadLocalBibleJSON(); render(); return; }
   if(d.startDay){
     var plan = getPlan(P.activePlan), pr = getPlanProgress(plan.id);
     if(pr.dia >= plan.days) return;
@@ -1362,7 +1287,13 @@ document.addEventListener("click", function(e){
     saveState(); render(); return;
   }
   if(d.retryCh){ barEl.innerHTML = ""; if(S.vidas <= 0){ S.vidas = 3; S.fase = "ler"; } render(); return; }
-  if(d.bNav){ S.bibleChapter += parseInt(d.bNav,10); renderBibleTab(); return; }
+  if(d.bNav){
+    // no fim do livro passa para o vizinho
+    var passo = parseInt(d.bNav,10), li = BOOK_IDX[S.bibleBook] || 0, cap = S.bibleChapter + passo;
+    if(cap < 1 && li > 0){ S.bibleBook = B[li-1][0]; cap = B[li-1][1]; }
+    else if(cap > B[li][1] && li < 65){ S.bibleBook = B[li+1][0]; cap = 1; }
+    S.bibleChapter = cap; renderBibleTab(); scrollTo(0,0); return;
+  }
   if(d.saveNote){
     var inp = document.getElementById("journal-input");
     var val = inp ? inp.value.trim() : "";
@@ -1377,59 +1308,38 @@ document.addEventListener("change", function(e){
   if(e.target.id === "bible-book-sel"){ S.bibleBook = e.target.value; S.bibleChapter = 1; renderBibleTab(); }
   if(e.target.id === "bible-ch-sel"){ S.bibleChapter = parseInt(e.target.value,10); renderBibleTab(); }
   if(e.target.id === "bible-ver-sel"){ P.version = e.target.value; saveState(); renderBibleTab(); }
-  if(e.target.id === "import-ver-sel"){ S.importTargetVersion = e.target.value; }
 });
 
-document.getElementById("json-file-input").addEventListener("change", function(e){
-  var file = e.target.files && e.target.files[0];
-  if(!file) return;
-  var st = document.getElementById("import-status");
-  if(st) st.innerHTML = '<div class="notice">Lendo e gravando capítulos no IndexedDB...</div>';
-  var reader = new FileReader();
-  reader.onload = function(){
-    try{
-      var json = JSON.parse(String(reader.result));
-      var parsed = parseImportedBibleJSON(json, S.importTargetVersion);
-      if(!parsed.records.length){
-        if(st) st.innerHTML = '<div class="notice" style="background:var(--bad-soft);border-color:var(--bad)">Não encontrei capítulos válidos neste JSON. Verifique o formato.</div>';
-        return;
-      }
-      idbBulkPut(parsed.records).then(function(count){
-        if(st) st.innerHTML = '<div class="notice sage"><b>Sucesso!</b> ' + count + ' capítulos de <b>' + esc(parsed.version) + '</b> salvos offline no IndexedDB.</div>';
-        refreshOfflineStatsBadge();
-        e.target.value = "";
-      }).catch(function(err){
-        if(st) st.innerHTML = '<div class="notice" style="background:var(--bad-soft);border-color:var(--bad)">Erro ao gravar no IndexedDB: ' + esc(err && err.message || err) + '</div>';
-      });
-    }catch(err){
-      if(st) st.innerHTML = '<div class="notice" style="background:var(--bad-soft);border-color:var(--bad)">Arquivo JSON inválido.</div>';
-    }
-  };
-  reader.readAsText(file, "utf-8");
-});
-
-window.addEventListener("online", render);
-window.addEventListener("offline", render);
+// a internet caiu ou voltou: muda só o aviso do topo, sem redesenhar a tela
+function avisarInternet(){
+  var s = document.querySelector(".brand-txt small");
+  if(s) s.textContent = navigator.onLine ? "Bíblia em 1 ano" : "Sem internet";
+}
+window.addEventListener("online", avisarInternet);
+window.addEventListener("offline", avisarInternet);
 
 
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(function(){});
 }
-async function autoLoadLocalBibleJSON() {
-  for (const ver of ["ARC", "NVI"]) {
-    try {
-      const stats = await idbGetStats();
-      if ((stats.byVersion[ver] || 0) >= 1189) continue;
-      const res = await fetch("./data/" + ver.toLowerCase() + ".json");
-      if (!res.ok) continue;
-      const parsed = parseImportedBibleJSON(await res.json(), ver);
-      await idbBulkPut(parsed.records);
-      refreshOfflineStatsBadge();
-      if (S.tab === "bible" || S.playing) render();
-    } catch (e) {}
-  }
+// bibliaPronta[versão] termina quando a tradução está salva no aparelho (ou quando não deu para baixar)
+var bibliaPronta = {}, bibliaCarregada = {};
+function autoLoadLocalBibleJSON() {
+  var antes = Promise.resolve();
+  ["ARC", "NVI"].forEach(function(ver) {
+    antes = bibliaPronta[ver] = antes.then(async function() {
+      try {
+        const stats = await idbGetStats();
+        if ((stats.byVersion[ver] || 0) < 1189) {
+          const res = await fetch("./data/" + ver.toLowerCase() + ".json");
+          if (!res.ok) throw 0;
+          await idbBulkPut(parseImportedBibleJSON(await res.json(), ver).records);
+        }
+      } catch (e) {}
+      bibliaCarregada[ver] = true;
+    });
+  });
 }
-
 loadState();
 if (P.version !== "NVI") P.version = "ARC";
 seedOfflineDBIfEmpty().then(function(){
@@ -1476,8 +1386,10 @@ seedOfflineDBIfEmpty().then(function(){
  <script src="./perguntas/apocalipse.js"></script>
  <script src="./jogo.js"></script>
 <script src="./jornada.js"></script>
+<script src="./diario.js"></script>
 <script src="./compartilhar.js"></script>
 <script src="./audio.js"></script>
 <script src="./visual.js"></script>
+<script src="./progresso.js"></script>
 </body>
 </html>
