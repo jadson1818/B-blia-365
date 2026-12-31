@@ -277,7 +277,7 @@ function liberados(){
 function doLivro(n){return LIVROS.findIndex(function(x){return partes(x).some(function(p){return p[0]===n})});}
 function botao(l){
   usar(l);var g=G();
-  return '<button class="btn gold" style="margin-top:8px" data-jogo="'+l+'">🗺️ '+L.nome+' · '+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+(L.mapas?' · parte '+(mapaDe(Math.min(g.E.length,NIV-1))+1)+' de '+L.mapas.length:'')+' · ★ '+total()+'</button>';
+  return '<button class="btn gold" style="margin-top:8px" data-jogo="'+l+'" data-mapa="'+(L.id==="salmos"?"salmos1":L.id)+'">🗺️ '+L.nome+' · '+(g.fim?"Concluído":"Nível "+Math.min(g.E.length+1,NIV)+" de "+NIV)+(L.mapas?' · parte '+(mapaDe(Math.min(g.E.length,NIV-1))+1)+' de '+L.mapas.length:'')+' · ★ '+total()+'</button>';
 }
 window.jogoTopo=function(){
   var lib=liberados(),prontos="",breve=[],foi={};

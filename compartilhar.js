@@ -6,6 +6,7 @@ var FUNDO=("genesis exodo levitico numeros deuteronomio josue juizes-rute juizes
 "lamentacoes-daniel ezequiel lamentacoes-daniel profetas1 profetas1 profetas1 profetas1 profetas1 profetas2 profetas2 profetas2 profetas2 profetas2 profetas2 profetas2 "+
 "mateus marcos lucas joao atos romanos corintios corintios cartas1 cartas1 cartas1 cartas1 cartas2 cartas2 cartas2 cartas2 cartas2 cartas2 "+
 "cartas3 cartas3 cartas3 cartas3 cartas3 cartas3 cartas3 cartas3 apocalipse").split(" ");
+window.fundoLivro=fundo;
 function fundo(ref){
   var m=ref.match(/^(.*) (\d+):\d+$/),cap=+m[2],i=B.findIndex(function(l){return l[0]===m[1];}),f=FUNDO[i]||"genesis";
   if(f==="salmos")f=cap<=50?"salmos1":cap<=100?"salmos2":"salmos3";

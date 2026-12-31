@@ -857,8 +857,16 @@ function loadState(){
       P = Object.assign(P, parsed);
     }
   }catch(e){}
-  document.documentElement.setAttribute("data-theme", P.theme || "light");
+  if(!P.tema) P.tema = P.theme === "dark" ? "escuro" : "auto";
+  aplicarTema();
   document.documentElement.style.setProperty("--reader-size", (P.readerSize || 18) + "px");
+}
+// P.tema e a escolha da pessoa; P.theme e o que esta na tela agora
+function aplicarTema(){
+  var h = new Date().getHours();
+  P.theme = P.tema === "escuro" || (P.tema !== "claro" && (h < 6 || h >= 18)) ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", P.theme);
+  document.querySelector("meta[name=theme-color]").content = P.theme === "dark" ? "#0F2526" : "#FFFAF0";
 }
 function saveState(){
   try{ localStorage.setItem(STATE_KEY, JSON.stringify(P)); }catch(e){}
@@ -994,7 +1002,7 @@ function topbar(){
     '</div>' +
     '<div class="icon-row">' +
       '<button class="icon-btn" data-open-offline="1" title="Gerenciar Bíblia offline" aria-label="Bíblia offline"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></button>' +
-      '<button class="icon-btn" data-toggle-theme="1" title="Alternar tema" aria-label="Alternar tema">' + (P.theme === "dark" ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.5 10.5z"/></svg>') + '</button>' +
+      '<button class="icon-btn" data-toggle-theme="1" title="Visual claro ou escuro" aria-label="Visual claro ou escuro">' + (P.theme === "dark" ? '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.500 4a8 8 0 1 0 10.5 10.5z"/></svg>') + '</button>' +
     '</div>' +
   '</header>';
 }
@@ -1278,7 +1286,7 @@ document.addEventListener("click", function(e){
   var d = btn.dataset;
 
   if(d.tab){ S.playing = false; S.choosePlan = false; S.tab = d.tab; render(); return; }
-  if(d.toggleTheme){ P.theme = P.theme === "dark" ? "light" : "dark"; document.documentElement.setAttribute("data-theme", P.theme); saveState(); render(); return; }
+  if(d.toggleTheme){ abrirTema(); return; }
   if(d.font){ P.readerSize = Math.max(14, Math.min(26, (P.readerSize || 18) + parseInt(d.font,10))); document.documentElement.style.setProperty("--reader-size", P.readerSize + "px"); saveState(); return; }
   if(d.verCycle){
     var vs = ["ARC","NVI"];
@@ -1469,5 +1477,6 @@ seedOfflineDBIfEmpty().then(function(){
 <script src="./jornada.js"></script>
 <script src="./compartilhar.js"></script>
 <script src="./audio.js"></script>
+<script src="./visual.js"></script>
 </body>
 </html>
