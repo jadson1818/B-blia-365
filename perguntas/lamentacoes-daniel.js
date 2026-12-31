@@ -7,7 +7,7 @@ N:[
 [["De que era a cabeça da estátua do sonho?","De ouro","De barro","De ferro"],["Quantos homens o rei viu andando no meio do fogo?","Quatro","Dois","Dez"],["O que Nabucodonosor passou a comer, como os bois?","Capim","Peixe","Mel"]],
 [["O que apareceu escrevendo na parede do palácio?","Dedos de mão de homem","Um anjo com espada","Um pássaro"],["Quantas vezes por dia Daniel orava?","Três","Uma","Dez"],["De onde subiram os quatro grandes animais?","Do mar","Da montanha","Do deserto"]],
 [["Que animal com dois chifres Daniel viu primeiro?","Um carneiro","Um leão","Um urso"],["Quem veio até Daniel enquanto ele orava?","Gabriel","Elias","Moisés"],["Por quantas semanas Daniel ficou triste?","Três","Sete","Dez"]],
-[["O quarto rei da Pérsia seria mais o quê do que todos os outros?","Rico","Pobre","Velho"],["Que príncipe se levanta para proteger o povo?","Miguel","Dario","Belsazar"],["Que nome deram a Daniel na Babilônia?","Beltessazar","Sadraque","Mesaque"]]
+[["O quarto rei da Pérsia seria mais o quê do que todos os outros?","Rico","Pobre","Velho"],["Que príncipe se levanta para proteger o povo?","Miguel","Dario","Belsazar"],["Quem leva muitos à justiça vai brilhar como o quê?","As estrelas","Uma vela","O ouro"]]
 ],
 R:[
 ["Quem Deus enviou para fechar a boca dos leões?","Seu anjo","Um soldado","O rei"],

@@ -12,7 +12,7 @@ N:[
 [["O que vale mais que muitas riquezas?","Ter um bom nome","Ter um palácio","Ter muitos cavalos"],["As riquezas criam asas e voam como que ave?","A águia","A galinha","O pardal"],["Que alimento o pai manda o filho comer porque é bom?","Mel","Sal","Peixe"]],
 [["O que fazer se o seu inimigo tiver fome?","Dar comida a ele","Rir dele","Fugir dele"],["O que acontece com o fogo quando falta lenha?","Ele se apaga","Ele aumenta","Ele vira ouro"],["O que afia o ferro?","O ferro","A lã","A água"]],
 [["Os justos são corajosos como que animal?","O leão","O coelho","A ovelha"],["O que o sábio faz com a sua raiva?","Ele a controla","Ele grita com todos","Ele quebra tudo"],["Que animais pequenos moram nas rochas?","Os coelhos","Os gafanhotos","As formigas"]],
-[["Com o que a mulher exemplar trabalha com as mãos?","Lã e linho","Ferro e fogo","Barro e pedra"],["Que animal o preguiçoso diz que está lá fora?","Um leão","Um urso","Um lobo"],["Quando as formigas preparam a sua comida?","No verão","No inverno","Só à noite"]]
+[["Com o que a mulher exemplar trabalha com as mãos?","Lã e linho","Ferro e fogo","Barro e pedra"],["O valor da mulher exemplar (virtuosa) é maior que o de quê?","Rubis","Pão","Barro"],["A quem a mulher exemplar (virtuosa) estende as mãos?","Aos pobres e necessitados","Aos preguiçosos","Aos soldados"]]
 ],
 R:[
 ["Salomão, dos Provérbios, era filho de quem?","Davi","Saul","Moisés"],

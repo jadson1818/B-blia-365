@@ -10,7 +10,7 @@ N:[
 [["O que as mulheres levaram ao sepulcro?","Especiarias aromáticas","Pães e peixes","Ramos de palmeira"],["Como as mulheres encontraram a pedra do sepulcro?","Removida","Partida ao meio","Selada"],["O que o jovem de branco anunciou às mulheres?","Ele ressuscitou","Ele está dormindo","Ele voltou a Nazaré"]]
 ],
 R:[
-["Quem se vestia de pelos de camelo?","João Batista","Pedro","Elias"],
+["Quem se vestia de pelos de camelo?","João Batista","Pedro","Tomé"],
 ["A quem Jesus chamou de “filhos do trovão”?","Tiago e João","Pedro e André","Filipe e Tomé"],
 ["A filha de quem Jesus fez levantar?","Jairo","Pilatos","Zebedeu"],
 ["Como Jesus foi até os discípulos no mar?","Andando sobre as águas","Num segundo barco","Nadando"],

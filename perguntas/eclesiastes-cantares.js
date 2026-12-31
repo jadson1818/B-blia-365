@@ -8,7 +8,7 @@ N:[
 [["Que bicho morto estraga o perfume?","A mosca","O rato","A formiga"],["O que devemos lançar sobre as águas?","O pão","A rede","A espada"],["De quem devemos nos lembrar na juventude?","Do Criador","Do faraó","Do vizinho rico"]],
 [["A moça se comparou às tendas de que lugar?","Quedar","Egito","Roma"],["Que animais estragam as vinhas?","As raposas","Os leões","Os camelos"],["Quantos guerreiros cercavam a liteira de Salomão?","Sessenta","Dez","Mil"]],
 [["O pescoço da amada é comparado a que torre?","À torre de Davi","À torre de Babel","À torre de Siquém"],["Os cabelos do amado são pretos como que ave?","O corvo","A pomba","A águia"],["A amada é formosa como o quê no céu?","A lua","A chuva","O trovão"]],
-[["A altura da amada é comparada a que árvore?","À palmeira","À figueira","À oliveira"],["O que não consegue apagar o amor?","Muitas águas","Pouca luz","Um presente"],["De que lugar veio a madeira da liteira de Salomão?","Do Líbano","Do Egito","De Roma"]]
+[["A altura da amada é comparada a que árvore?","À palmeira","À figueira","À oliveira"],["O que não consegue apagar o amor?","Muitas águas","Pouca luz","Um presente"],["Cantares diz que o amor é forte como o quê?","A morte","O vento","O ferro"]]
 ],
 R:[
 ["Em Eclesiastes, o mestre (pregador) era filho de quem?","Davi","Moisés","Noé"],

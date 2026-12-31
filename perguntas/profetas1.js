@@ -12,7 +12,7 @@ N:[
 [["O homem que fugiu do leão encontrou que outro animal pelo caminho?","Um urso","Um lobo","Um touro"],["De que eram feitas as camas dos ricos que viviam tranquilos?","De marfim","De ferro","De palha"],["Na visão de Amós, o que o Senhor tinha na mão junto ao muro?","Um prumo","Um martelo","Uma lâmpada"]],
 [["O que Deus mostrou a Amós numa visão?","Um cesto de frutas","Um pote de mel","Um barco de pesca"],["A tenda caída de quem Deus prometeu levantar de novo?","De Davi","De Saul","De Golias"],["Deus disse a Edom que o derrubaria, mesmo que ele subisse alto como que ave?","A águia","A pomba","O pardal"]],
 [["Quantos dias e noites Jonas ficou dentro do grande peixe?","Três dias e três noites","Um dia e uma noite","Sete dias e sete noites"],["O que o peixe fez com Jonas quando Deus mandou?","Vomitou Jonas em terra","Levou Jonas para o fundo do mar","Deixou Jonas num navio"],["Jonas avisou que Nínive seria destruída em quantos dias?","Quarenta","Três","Cem"]],
-[["O que atacou a planta que fazia sombra para Jonas?","Uma lagarta (bicho)","Uma cabra","Um corvo"],["Para onde Jonas quis fugir de navio, em vez de obedecer a Deus?","Társis","Roma","Jericó"],["Quando ouviu a mensagem de Jonas, o rei de Nínive sentou-se sobre o quê?","Cinza","Uma pedra","Um cavalo"]]
+[["O que atacou a planta que fazia sombra para Jonas?","Uma lagarta (bicho)","Uma cabra","Um corvo"],["Para onde Jonas quis fugir de navio, em vez de obedecer a Deus?","Társis","Roma","Jericó"],["Como Jonas ficou quando Deus não destruiu Nínive?","Zangado","Alegre","Com sono"]]
 ],
 R:[
 ["A que cidade Deus mandou Jonas pregar?","Nínive","Belém","Jericó"],

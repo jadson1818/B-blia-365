@@ -8,8 +8,8 @@ N:[
 [["O livrinho que João comeu era doce como o quê na boca?","Mel","Uva","Leite"],["Quantas testemunhas iam profetizar vestidas de pano de saco?","Duas","Cinco","Dez"],["Quem lutou com seus anjos contra o dragão?","Miguel","Davi","Sansão"]],
 [["Qual é o número da besta?","Seiscentos e sessenta e seis","Cento e vinte","Mil"],["Sobre que monte João viu o Cordeiro em pé?","Monte Sião","Monte Carmelo","Monte Ararate"],["O que os vencedores tinham junto ao mar de vidro?","Harpas","Espadas","Redes"]],
 [["Que rio secou quando o sexto anjo derramou a sua taça?","Eufrates","Jordão","Nilo"],["O que a mulher vestida de púrpura segurava na mão?","Um cálice de ouro","Uma lâmpada","Uma foice"],["O que o anjo jogou no mar para mostrar como Babilônia cairia?","Uma grande pedra","Um livro","Uma coroa"]],
-[["De quem são as bodas (o casamento) de que o capítulo fala?","Do Cordeiro","Do rei Davi","De Moisés"],["Por quanto tempo o dragão ficou preso?","Mil anos","Sete dias","Quarenta anos"],["Quantas portas tinha a nova Jerusalém?","Doze","Sete","Três"]],
-[["Que árvore dava fruto todos os meses, junto ao rio da água da vida?","A árvore da vida","A oliveira","A figueira"],["O que Deus vai enxugar dos olhos do seu povo?","Toda lágrima","Toda poeira","Toda chuva"],["De que eram feitas as doze portas da nova Jerusalém?","De pérolas","De madeira","De ferro"]]
+[["No capítulo 19, de quem são as bodas (o casamento)?","Do Cordeiro","Do rei Davi","De Moisés"],["Por quanto tempo o dragão ficou preso?","Mil anos","Sete dias","Quarenta anos"],["Quantas portas tinha a nova Jerusalém?","Doze","Sete","Três"]],
+[["Que árvore dava fruto todos os meses, junto ao rio da água da vida?","A árvore da vida","A oliveira","A figueira"],["Quem vai iluminar o povo, no lugar da lâmpada e do sol?","O Senhor Deus","A lua","O fogo"],["Complete: \"Eu sou o Alfa e o...\"","Ômega","Pastor","Caminho"]]
 ],
 R:[
 ["João devia mandar o que viu para quantas igrejas?","Sete","Três","Doze"],
