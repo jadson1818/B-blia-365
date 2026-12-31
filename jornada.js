@@ -36,7 +36,9 @@ function dividir(plan,pr){
   var j=J(),feitos=doneIdx(plan,pr),c=feitos-pr.chIndex,falta=plan.chapters.length-c,r=j.red[plan.id],vagas=plan.days-pr.dia;
   var restam=(r?r.d+r.n:plan.days)-pr.dia-atraso(plan,pr);
   var minimo=Math.ceil(falta/(2*plan.chapters.length/plan.days));
-  j.red[plan.id]={d:pr.dia,c:c,n:Math.max(1,Math.min(vagas,Math.max(restam,minimo))),q:todayStr(0)};
+  // o dia de hoje precisa ter mais capítulos do que os que a pessoa já leu nele
+  var cabe=Math.floor(falta/(pr.chIndex+1));
+  j.red[plan.id]={d:pr.dia,c:c,n:Math.max(1,Math.min(vagas,cabe,Math.max(restam,minimo))),q:todayStr(0)};
 }
 function sync(){misto();Object.keys(P.plans).forEach(function(id){var p=getPlan(id);p.chapters.slice(0,id==="misto"&&J().mistoFim||doneIdx(p,P.plans[id])).forEach(function(c){J().lidos[c[0]+"-"+c[1]]=1;});});}
 function count(b){var n=0;for(var c=1;c<=B[b][1];c++)if(J().lidos[b+"-"+c])n++;return n;}

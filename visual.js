@@ -44,9 +44,9 @@ function vestir(){
   var antes=P.theme;aplicarTema();
   return antes!==P.theme;
 }
-var casa=renderHome;
+var casa=renderHome,diaTela="";
 renderHome=function(){
-  vestir();casa.apply(this,arguments);
+  vestir();diaTela=todayStr(0);casa.apply(this,arguments);
   appEl.classList.remove("com-cena");
   if(!P.activePlan||S.choosePlan)return;
   var plano=getPlan(P.activePlan),pr=getPlanProgress(plano.id),lista=pr.dia<plano.days?chaptersForDay(plano,pr.dia):[];
@@ -89,9 +89,47 @@ document.addEventListener("click",function(e){
   // no meio da leitura ou da pergunta só troca as cores, sem recomeçar a tela
   if(!S.playing&&S.tab!=="bible")render();
 });
-// o app ficou aberto e virou noite: troca só se estiver parado na tela inicial
-document.addEventListener("visibilitychange",function(){
-  if(document.hidden||S.playing||S.tab!=="home"||document.getElementById("jogo")||modalEl.innerHTML)return;
-  if(vestir())render();
+// o app ficou aberto e virou noite, ou virou o dia: troca só se estiver parado na tela inicial
+function conferirHora(){
+  if(document.hidden||S.playing||S.tab!=="home"||modalEl.innerHTML||document.querySelector("#jogo,#memoria,#quem,#sala,dialog[open]"))return;
+  if(vestir()||diaTela!==todayStr(0))render();
+}
+document.addEventListener("visibilitychange",conferirHora);
+window.addEventListener("focus",conferirHora);
+setInterval(conferirHora,60000);
+
+// ---- botão voltar do celular: fecha a tela de cima em vez de sair do app
+// cada tela aberta vale um passo no histórico; na tela inicial, voltar sai do app como sempre
+var passos=(history.state&&history.state.luz)||0,esperando=false,marcado=0,socorro=0;
+history.scrollRestoration="manual";
+function abertas(){
+  var tem=function(s){return document.querySelector(s)?1:0;};
+  return (S.tab!=="home"||S.choosePlan?1:0)+(S.playing?1:0)+tem("#jogo")+tem("#memoria,#quem,#sala")+(modalEl.innerHTML?1:0);
+}
+function fecharUma(){
+  var t=document.querySelector("#memoria,#quem,#sala"),g=document.getElementById("jogo");
+  if(modalEl.innerHTML)modalEl.innerHTML="";
+  else if(t)t.querySelector(".volta").click();
+  else if(g)g.querySelector("[data-v]").click();
+  else{if(S.playing)S.playing=false;else{S.choosePlan=false;S.tab="home";}barEl.innerHTML="";render();scrollTo(0,0);}
+}
+function acertar(){
+  marcado=0;if(esperando)return;
+  var n=abertas();
+  while(passos<n)history.pushState({luz:++passos},"");
+  if(passos>n){
+    esperando=true;history.go(n-passos);
+    socorro=setTimeout(function(){esperando=false;passos=n;},1000);
+  }
+}
+function marcar(){if(!marcado)marcado=setTimeout(acertar,60);}
+window.addEventListener("popstate",function(){
+  passos=(history.state&&history.state.luz)||0;
+  if(esperando){esperando=false;clearTimeout(socorro);marcar();return;}
+  var d=document.querySelector("dialog[open]");
+  if(d)d.close();
+  else for(var i=0;i<6&&abertas()>passos;i++)fecharUma();
+  marcar();
 });
+new MutationObserver(marcar).observe(document.body,{childList:true,subtree:true});
 })();

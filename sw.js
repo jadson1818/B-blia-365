@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v52";
+const CACHE_NAME = "luz-diaria-pwa-v53";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const ASSETS = [
   "./audio.js",
   "./visual.js",
   "./progresso.js",
+  "./instalar.js",
   "./diario.js",
   "./img/logo-topo.webp",
   "./fonte-baloo2.woff2",
@@ -200,6 +201,15 @@ const ASSETS = [
   './img/apocalipse-1.webp',
   './img/apocalipse-2.webp',
   './img/apocalipse-3.webp',
+  './img/quem-noe.webp',
+  './img/quem-rebeca.webp',
+  './img/quem-josue.webp',
+  './img/quem-mefibosete.webp',
+  './img/quem-jeremias.webp',
+  './img/quem-joao-batista.webp',
+  './img/quem-marta.webp',
+  './img/quem-lazaro.webp',
+  './img/quem-paulo.webp',
   './img/quem-abraao.webp',
   './img/quem-amos.webp',
   './img/quem-ana.webp',

@@ -157,11 +157,11 @@ function caps(i){return [1,2,3].map(function(x){return i*3+x}).filter(function(c
 function q(s){return tela.querySelector(s);}
 var andou=0;
 var st=document.createElement("style");
-st.textContent='#jogo{position:fixed;inset:0;z-index:50;overflow:auto;background:#173527;color:#fff}#jogo header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#1F4D36;border-bottom:3px solid #E9A52F}#jogo header button{min-height:44px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;padding:0 10px}#jmapa{position:relative;max-width:520px;margin:0 auto}#jmapa img{display:block;width:100%}#jmapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#jmapa .n,#jmapa .tr{position:absolute;z-index:2;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#8a5a2b;color:#fff;width:38px;height:38px;font-weight:700;padding:0}#jmapa .ok{background:#E9A52F}#jmapa .at{background:#fff;color:#1F4D36;box-shadow:0 0 0 7px #ffffff80}#jmapa .tr{width:52px;height:52px;font-size:28px}#jmapa .e{position:absolute;left:50%;top:-18px;transform:translateX(-50%);white-space:nowrap;font-size:14px;text-shadow:0 1px 3px #000;color:#ffd54a}#jd{width:min(92vw,380px);border:4px solid #E9A52F;border-radius:20px;background:#FFFDF8;color:#173527;padding:18px;text-align:center}#jd::backdrop{background:#0a1912bb}#jd button{display:block;width:100%;min-height:48px;margin-top:10px;border:2px solid #1F4D36;border-radius:12px;background:#fff;color:#173527;font-size:16px}#jd button.c{background:#1F7A45;color:#fff}#jd button.x{background:#A83A2E;color:#fff}#jd img{max-width:100%;max-height:55vh}#jd p.s{color:#fff;border-radius:10px;padding:10px;background:#A83A2E}#jd p.s.sim{background:#1F7A45}';
+st.textContent='#jogo{position:fixed;inset:0;z-index:50;overflow:auto;background:#173527;color:#fff}#jogo header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;background:#1F4D36;border-bottom:3px solid #E9A52F}#jogo header button{min-height:44px;border:2px solid #fff;border-radius:10px;background:none;color:#fff;padding:0 10px}#jmapa{position:relative;max-width:520px;margin:0 auto}#jmapa img{display:block;width:100%}#jmapa svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}#jmapa .n,#jmapa .tr{position:absolute;z-index:2;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:50%;background:#8a5a2b;color:#fff;width:38px;height:38px;font-weight:700;padding:0}#jmapa .ok{background:#E9A52F;color:#173527}#jmapa .at{background:#fff;color:#1F4D36;box-shadow:0 0 0 7px #ffffff80}#jmapa .tr{width:52px;height:52px;font-size:28px}#jmapa .e{position:absolute;left:50%;top:-18px;transform:translateX(-50%);white-space:nowrap;font-size:14px;text-shadow:0 1px 3px #000;color:#ffd54a}#jd{width:min(92vw,380px);border:4px solid #E9A52F;border-radius:20px;background:#FFFDF8;color:#173527;padding:18px;text-align:center}#jd::backdrop{background:#0a1912bb}#jd button{display:block;width:100%;min-height:48px;margin-top:10px;border:2px solid #1F4D36;border-radius:12px;background:#fff;color:#173527;font-size:16px}#jd button.c{background:#1F7A45;color:#fff}#jd button.x{background:#A83A2E;color:#fff}#jd img{max-width:100%;max-height:55vh}#jd p.s{color:#fff;border-radius:10px;padding:10px;background:#A83A2E}#jd p.s.sim{background:#1F7A45}';
 st.textContent+='#jogo header .esc{display:flex;gap:6px}#jogo header .esc button{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:3px 6px;font-size:11px;background:transparent;border:2px solid rgba(255,255,255,.3);opacity:.6}#jogo header .esc button.on{opacity:1;border-color:#E9A52F;background:#fff;color:#1F4D36}#jogo header .esc img{height:40px}';
 st.textContent+="#jd .q{display:flex;gap:8px;margin-top:6px}#jd .q button{min-height:44px;font-size:15px;border-color:#b9c7bd}#jd .r p{margin:12px 0 0}";
 document.head.appendChild(st);
-function caixa(){var d=document.getElementById("jd");if(!d){d=document.createElement("dialog");d.id="jd";d.addEventListener("cancel",function(e){e.preventDefault()});document.body.appendChild(d);}return d;}
+function caixa(){var d=document.getElementById("jd");if(!d){d=document.createElement("dialog");d.id="jd";document.body.appendChild(d);}return d;}
 function aviso(h,bt,f){var d=caixa();d.innerHTML=h+"<button>"+bt+"</button>";if(!d.open)d.showModal();d.onclose=function(){d.onclose=null;if(f)f();};d.querySelector("button").onclick=function(){d.close();};}
 function figura(k,f){if(!FIG[k]){if(f)f();return;}aviso('<h3>'+(f?'Nova figurinha!':'Sua figurinha')+'</h3><img src="img/'+FIG[k][0]+'.webp" alt="'+FIG[k][1]+'">',f?"Guardar":"Fechar",f);}
 // op: k/ok retomam de onde parou, salvar guarda cada resposta, onde diz os capítulos para reler
@@ -169,7 +169,7 @@ function quiz(lista,titulo,acabou,op){
   op=op||{};
   var k=op.k||0,ok=op.ok||0,d=caixa(),vez=null;
   var calar=function(){if(window.calarTexto)calarTexto();};
-  d.onclose=function(){d.onclose=null;clearTimeout(vez);calar();if(op.sair)op.sair();};
+  d.onclose=function(){d.onclose=null;clearTimeout(vez);calar();if(k>=lista.length)return acabou(ok);if(op.sair)op.sair();};
   if(k>=lista.length)return acabou(ok);
   (function prox(){
     var p=lista[k],c=p[1],o=p.slice(1).sort(function(){return Math.random()-.5});
@@ -258,7 +258,9 @@ function nivel(i){
   if(i<g.E.length)return rever(i);
   if(!caps(i).every(lido))return aviso("<h3>🔒 Nível "+(i+1)+"</h3>"+caps(i).map(function(c){return '<p class="s'+(lido(c)?" sim":"")+'">'+(lido(c)?"✓ "+nomeCap(c).join(" ")+" marcado como lido":"Leia o capítulo "+nomeCap(c)[1]+" de "+nomeCap(c)[0])+"</p>"}).join(""),"Voltar ao mapa");
   quiz(N[i],"Nível "+(i+1),function(ok){
-    g.E.push(ok);P.xp+=ok*5;saveState();mapa();
+    // o mesmo nível pode ter sido vencido em outra janela enquanto este estava aberto
+    if(g.E.length>i)g.E[i]=Math.max(g.E[i],ok);else{g.E.push(ok);P.xp+=ok*5;}
+    saveState();mapa();
     aviso("<h3>Nível "+(i+1)+" concluído</h3><h2>"+"★".repeat(ok)+"☆".repeat(3-ok)+"</h2>","Continuar",function(){andar(L.marcos.indexOf(i)>=0?function(){figura(L.marcos.indexOf(i),function(){})}:i===NIV-1?final:null);});
   },{onde:trechoLido(i)});
 }
@@ -280,7 +282,7 @@ function final(){
   var fecha=function(ok){g.ganhas=ok;g.fim=true;saveState();mapa();aviso("<h3>"+L.nome+" concluído</h3><p>Você terminou com "+total()+" de "+MAX+" estrelas.</p>",FIG.length?"Ver figurinha":"Continuar",function(){figura(FIG.length-1,function(){})});};
   if(!falta)return fecha(0);
   var n=Math.min(5,falta);
-  aviso("<h3>Desafio final</h3><p>Responda "+n+" pergunta(s) para recuperar estrelas.</p>","Começar",function(){quiz(R.slice(0,n),"Recuperação",fecha);});
+  aviso("<h3>Desafio final</h3><p>Responda "+n+(n===1?" pergunta para recuperar 1 estrela.":" perguntas para recuperar estrelas.")+"</p>","Começar",function(){quiz(R.slice(0,n),"Recuperação",fecha);});
 }
 function abrirJogo(k){
   usar(k);
@@ -311,11 +313,12 @@ function botao(l){
 window.jogoTopo=function(){
   var lib=liberados(),foi={},prontos=[],atual=-1;
   var plan=getPlan(P.activePlan),pr=getPlanProgress(plan.id),hoje=pr.dia<plan.days?chaptersForDay(plan,pr.dia)[pr.chIndex]:null;
+  var deHoje=hoje?doLivro(hoje[0]):-1;
   B.forEach(function(b,n){
     if(!lib[n])return;
     var l=doLivro(n);if(l<0||foi[l])return;foi[l]=1;
     usar(l);var g=G();if(g.fim)return;
-    var ehHoje=hoje&&hoje[0]===n;if(ehHoje)atual=l;
+    var ehHoje=l===deHoje;if(ehHoje)atual=l;
     if(g.E.length>=NIV||caps(g.E.length).every(lido))ehHoje?prontos.unshift(l):prontos.push(l);
   });
   if(!prontos.length&&atual>=0)prontos=[atual];
@@ -347,6 +350,10 @@ document.addEventListener("click",function(e){
   if(!e.target.closest)return;
   var j=e.target.closest("[data-jogo]");if(j)abrirJogo(+j.dataset.jogo);
   var f=e.target.closest("[data-fig]");if(f){var p=f.dataset.fig.split("-");usar(+p[0]);figura(+p[1]);}
+});
+document.addEventListener("progresso-mudou",function(){
+  var d=document.getElementById("jd");
+  if(tela&&!andando&&!(d&&d.open)){andou=G().E.length;mapa();}
 });
 window.JOGO={livros:LIVROS,quiz:quiz,aviso:aviso};
 })();

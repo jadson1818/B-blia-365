@@ -85,7 +85,8 @@ renderChapterInto=function(alvo,livro,cap,cheio){
   if(barra){parar();barra.remove();barra=null;}
   caixa=document.getElementById(alvo);
   if(caixa){
-    titulo=livro.replace(/^1 /,"Primeiro ").replace(/^2 /,"Segundo ").replace(/^3 /,"Terceiro ")+", "+(livro==="Salmos"?"salmo ":"capítulo ")+cap+".";
+    var carta=/Coríntios|Tessalonicenses|Timóteo|Pedro|João/.test(livro)?"a ":"o ";
+    titulo=livro.replace(/^1 /,"Primeir"+carta).replace(/^2 /,"Segund"+carta).replace(/^3 /,"Terceir"+carta)+", "+(livro==="Salmos"?"salmo ":"capítulo ")+cap+".";
     barra=document.createElement("div");barra.className="ouvir"+(cheio?" solta":"");
     var topo=document.querySelector(".topbar");barra.style.top=(topo?topo.offsetHeight:0)+"px";
     barra.innerHTML='<button type="button" class="btn teal tocar"></button><button type="button" class="btn soft vel" aria-label="Velocidade da voz"></button><p role="status" hidden></p>';

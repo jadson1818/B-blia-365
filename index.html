@@ -7,7 +7,9 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./logo-e-192.png">
 <link rel="apple-touch-icon" href="./logo-e-maskable-192.png">
+<meta name="apple-mobile-web-app-title" content="Luz Diária">
 <meta name="theme-color" content="#1F4D36">
+<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.luzConvite=e;document.dispatchEvent(new Event("luz-convite"));});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -512,15 +514,6 @@ var SEED_BIBLE = {
         "7":"O Senhor te guardará de todo mal; guardará a tua alma.",
         "8":"O Senhor guardará a tua entrada e a tua saída, desde agora e para sempre."
       }
-    },
-    "João": {
-      "1": {
-        "1":"No princípio, era o Verbo, e o Verbo estava com Deus, e o Verbo era Deus.",
-        "2":"Ele estava no princípio com Deus.",
-        "3":"Todas as coisas foram feitas por ele, e sem ele nada do que foi feito se fez.",
-        "4":"Nele, estava a vida e a vida era a luz dos homens;",
-        "5":"e a luz resplandece nas trevas, e as trevas não a compreenderam."
-      }
     }
   }
 };
@@ -844,6 +837,7 @@ function loadState(){
     if(raw){
       var parsed = JSON.parse(raw);
       P = Object.assign(P, parsed);
+      ultimoTexto = raw;
     }
   }catch(e){}
   if(!P.tema) P.tema = P.theme === "dark" ? "escuro" : "auto";
@@ -857,9 +851,69 @@ function aplicarTema(){
   document.documentElement.setAttribute("data-theme", P.theme);
   document.querySelector("meta[name=theme-color]").content = P.theme === "dark" ? "#0F2526" : "#FFFAF0";
 }
+// o app pode estar aberto em dois lugares: ultimoTexto e o que este aqui leu ou gravou por ultimo
+var ultimoTexto = null, semGravar = false, travaAte = 0;
 function saveState(){
-  try{ localStorage.setItem(STATE_KEY, JSON.stringify(P)); }catch(e){}
+  if(semGravar) return;
+  var t = JSON.stringify(P);
+  try{ localStorage.setItem(STATE_KEY, t); ultimoTexto = t; }catch(e){ avisarCheio(); }
 }
+function avisarCheio(){
+  if(document.getElementById("cheio")) return;
+  var d = document.createElement("div");
+  d.id = "cheio"; d.setAttribute("role", "alert");
+  d.style.cssText = "position:fixed;left:12px;right:12px;bottom:92px;z-index:90;max-width:480px;margin:auto;padding:14px 16px;border-radius:16px;background:#8d2f3a;color:#fff;font-size:15px";
+  d.innerHTML = "<b>Não deu para salvar.</b> O celular pode estar sem espaço. Libere espaço para não perder o que fez agora. <button style=\"display:block;min-height:44px;margin-top:8px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:#8d2f3a;font:inherit;font-weight:700\">Entendi</button>";
+  d.querySelector("button").onclick = function(){ d.remove(); };
+  document.body.appendChild(d);
+}
+// copia b para dentro de a sem trocar os objetos, porque um jogo aberto pode estar usando eles
+function igualar(a, b, manter){
+  if(Array.isArray(a)) a.length = b.length;
+  else if(!manter) Object.keys(a).forEach(function(k){ if(!(k in b)) delete a[k]; });
+  Object.keys(b).forEach(function(k){
+    var x = a[k], y = b[k];
+    if(x && y && typeof x === "object" && typeof y === "object" && Array.isArray(x) === Array.isArray(y)) igualar(x, y);
+    else a[k] = y;
+  });
+}
+function lugarNoPlano(){
+  var pr = P.plans[P.activePlan] || {};
+  return [P.activePlan, pr.dia, pr.chIndex].join("|");
+}
+// se o progresso mudou em outra janela, traz para esta antes de gravar por cima
+function reler(){
+  var t = null, novo;
+  try{ t = localStorage.getItem(STATE_KEY); }catch(e){}
+  if(!t || t === ultimoTexto) return false;
+  try{ novo = JSON.parse(t); }catch(e){ return false; }
+  if(!novo || typeof novo !== "object") return false;
+  var antes = lugarNoPlano();
+  igualar(P, novo, true);
+  ultimoTexto = t;
+  aplicarTema();
+  document.documentElement.style.setProperty("--reader-size", (P.readerSize || 18) + "px");
+  // a leitura aberta aqui ja andou em outro lugar: volta para o inicio
+  if(S.playing && antes !== lugarNoPlano()){ S.playing = false; S.tab = "home"; barEl.innerHTML = ""; }
+  // so mostra; quem gravou foi a outra janela
+  semGravar = true;
+  try{
+    document.dispatchEvent(new Event("progresso-mudou"));
+    if(!S.playing && S.tab !== "bible" && !document.querySelector("#jogo,#memoria,#quem,#sala")) render();
+  } finally { semGravar = false; }
+  return true;
+}
+function travar(ms){ travaAte = Date.now() + ms; }
+window.addEventListener("storage", function(e){ if(e.key === STATE_KEY) reler(); });
+window.addEventListener("focus", reler);
+window.addEventListener("pageshow", reler);
+document.addEventListener("visibilitychange", function(){ if(!document.hidden) reler(); });
+window.addEventListener("change", reler, true);
+window.addEventListener("click", function(e){
+  // toque duplo: o segundo cairia no botao que acabou de aparecer no mesmo lugar
+  if((e.isTrusted && Date.now() < travaAte) || reler()){ e.preventDefault(); e.stopImmediatePropagation(); return; }
+  if(e.target.closest && e.target.closest("[data-next-ch]")) travar(600);
+}, true);
 function todayStr(offsetDays){
   var d = new Date(Date.now() + (offsetDays || 0) * 864e5);
   return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
@@ -998,7 +1052,7 @@ function renderPlanSelector(showBack){
   if(showBack) h += '<button class="back" data-cancel-plan="1">‹ Voltar para Hoje</button>';
   h += '<div class="hero">' +
     '<h1>Escolha seu plano de leitura</h1>' +
-    '<p>Comece pelo ritmo que combina com você. Seu progresso e notas ficam salvos separadamente em cada plano.</p>' +
+    '<p>Comece pelo ritmo que combina com você. Cada plano guarda o seu próprio progresso. As notas do Diário valem para todos.</p>' +
   '</div><div class="plan-grid">';
 
   PLANS.forEach(function(pl){
@@ -1153,9 +1207,9 @@ function renderBibleTab(){
   var h = topbar() +
     '<div class="section-title" style="margin-top:0"><h2>📖 Bíblia Sagrada</h2></div>' +
     '<div class="lib-grid">' +
-      '<select id="bible-book-sel">' + B.map(function(b,i){ return '<option value="' + esc(b[0]) + '"' + (i===bIdx?" selected":"") + '>' + esc(b[0]) + '</option>'; }).join("") + '</select>' +
-      '<select id="bible-ch-sel">' + Array.from({length:maxCh},function(_,i){ return '<option value="' + (i+1) + '"' + (i+1===S.bibleChapter?" selected":"") + '>Cap. ' + (i+1) + '</option>'; }).join("") + '</select>' +
-      '<select id="bible-ver-sel" class="ver-sel">' + ["ARC","NVI"].map(function(v){ return '<option value="' + v + '"' + (P.version===v?" selected":"") + '>' + v + '</option>'; }).join("") + '</select>' +
+      '<select id="bible-book-sel" aria-label="Livro">' + B.map(function(b,i){ return '<option value="' + esc(b[0]) + '"' + (i===bIdx?" selected":"") + '>' + esc(b[0]) + '</option>'; }).join("") + '</select>' +
+      '<select id="bible-ch-sel" aria-label="Capítulo">' + Array.from({length:maxCh},function(_,i){ return '<option value="' + (i+1) + '"' + (i+1===S.bibleChapter?" selected":"") + '>Cap. ' + (i+1) + '</option>'; }).join("") + '</select>' +
+      '<select id="bible-ver-sel" aria-label="Tradução" class="ver-sel">' + ["ARC","NVI"].map(function(v){ return '<option value="' + v + '"' + (P.version===v?" selected":"") + '>' + v + '</option>'; }).join("") + '</select>' +
     '</div>' +
     '<div class="btn-row" style="margin-bottom:10px">' +
       '<button class="btn soft sm" data-b-nav="-1"' + (bIdx===0&&S.bibleChapter<=1?" disabled":"") + '>← Anterior</button>' +
@@ -1175,7 +1229,7 @@ function renderJournalTab(){
     '<div class="section-title" style="margin-top:0"><h2>📝 Diário e Favoritos</h2></div>' +
     '<div class="card">' +
       '<label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px">Nova reflexão do dia</label>' +
-      '<textarea id="journal-input" rows="3" placeholder="Escreva o que falou ao seu coração hoje..."></textarea>' +
+      '<textarea id="journal-input" rows="3" placeholder="Escreva o que falou ao seu coração hoje...">' + esc(S.rascunho || "") + '</textarea>' +
       '<button class="btn sm" style="margin-top:8px" data-save-note="1">Salvar nota</button>' +
     '</div>' +
     '<div class="section-title"><h2>⭐ Versículos destacados (' + P.favorites.length + ')</h2></div>';
@@ -1191,7 +1245,7 @@ function renderJournalTab(){
     h += '<p class="muted" style="font-size:14px">Suas anotações ficam salvas neste aparelho.</p>';
   } else {
     h += P.journal.map(function(n, idx){
-      return '<div class="item-card"><small>' + esc(n.date) + '</small><p style="font-size:14px">' + esc(n.text) + '</p><button class="back" data-del-note="' + idx + '" style="margin-top:4px;font-size:12px">Excluir</button></div>';
+      return '<div class="item-card"><small>' + esc(n.date) + '</small><p style="font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere">' + esc(n.text) + '</p><button class="back" data-del-note="' + idx + '" style="margin-top:4px;font-size:12px">Excluir</button></div>';
     }).join("");
   }
   appEl.innerHTML = h;
@@ -1228,7 +1282,7 @@ document.addEventListener("click", function(e){
   if(!btn) return;
   var d = btn.dataset;
 
-  if(d.tab){ S.playing = false; S.choosePlan = false; S.tab = d.tab; render(); return; }
+  if(d.tab){ S.playing = false; S.choosePlan = false; S.tab = d.tab; render(); scrollTo(0,0); return; }
   if(d.toggleTheme){ abrirTema(); return; }
   if(d.font){ P.readerSize = Math.max(14, Math.min(26, (P.readerSize || 18) + parseInt(d.font,10))); document.documentElement.style.setProperty("--reader-size", P.readerSize + "px"); saveState(); return; }
   if(d.verCycle){
@@ -1297,13 +1351,14 @@ document.addEventListener("click", function(e){
   if(d.saveNote){
     var inp = document.getElementById("journal-input");
     var val = inp ? inp.value.trim() : "";
-    if(val){ P.journal.unshift({ text:val, date:todayStr(0) }); saveState(); renderJournalTab(); }
+    if(val){ S.rascunho = ""; P.journal.unshift({ text:val, date:todayStr(0) }); saveState(); renderJournalTab(); }
     return;
   }
   if(d.delFav !== undefined){ P.favorites.splice(parseInt(d.delFav,10), 1); saveState(); renderJournalTab(); return; }
-  if(d.delNote !== undefined){ P.journal.splice(parseInt(d.delNote,10), 1); saveState(); renderJournalTab(); return; }
+  if(d.delNote !== undefined){ if(!confirm("Excluir esta nota? Não dá para desfazer.")) return; P.journal.splice(parseInt(d.delNote,10), 1); saveState(); renderJournalTab(); return; }
 });
 
+document.addEventListener("input", function(e){ if(e.target.id === "journal-input") S.rascunho = e.target.value; });
 document.addEventListener("change", function(e){
   if(e.target.id === "bible-book-sel"){ S.bibleBook = e.target.value; S.bibleChapter = 1; renderBibleTab(); }
   if(e.target.id === "bible-ch-sel"){ S.bibleChapter = parseInt(e.target.value,10); renderBibleTab(); }
@@ -1391,5 +1446,6 @@ seedOfflineDBIfEmpty().then(function(){
 <script src="./audio.js"></script>
 <script src="./visual.js"></script>
 <script src="./progresso.js"></script>
+<script src="./instalar.js"></script>
 </body>
 </html>
