@@ -19,12 +19,12 @@ N:[
 [["O que Jeremias teve de esconder no chão em Tafnes?","Pedras grandes","Moedas de ouro","Espadas"],["Para quem o povo no Egito disse que ia queimar incenso?","Para a Rainha dos Céus","Para o rei Davi","Para Jeremias"],["Quem disse que estava cansado de gemer e não achava descanso?","Baruque","Hananias","Gedalias"]],
 [["O exército de que rei foi derrotado em Carquemis, junto ao rio Eufrates?","Faraó Neco","Rei Davi","Rei Ezequias"],["O capítulo 47 fala da destruição de que povo?","Dos filisteus","Dos romanos","Dos ninivitas"],["Os moradores de Moabe deviam ser como que ave, que faz ninho nas rochas?","A pomba","O corvo","O pardal"]],
 [["Em que cidade Deus disse que poria fogo nos muros?","Damasco","Belém","Nazaré"],["Que animais espalharam Israel, comparado a um rebanho?","Leões","Lobos","Ursos"],["O que Seraías devia amarrar no livro antes de jogar no rio Eufrates?","Uma pedra","Uma corda de ouro","Uma flor"]],
-[["Quantos anos Zedequias tinha quando começou a reinar?","21","8","40"],["Que rei de Judá foi solto da prisão na Babilônia?","Joaquim","Zedequias","Josias"],["O que faltou ao povo de Jerusalém quando a cidade estava cercada?","Comida (pão)","Ouro","Pedras"]]
+[["Quantos anos Zedequias tinha quando começou a reinar?","21","8","40"],["Que rei de Judá foi solto da prisão na Babilônia?","Joaquim","Zedequias","Josias"],["O que faltou ao povo de Jerusalém quando a cidade estava cercada?","Comida","Ouro","Pedras"]]
 ],
 R:[
 ["O que Jeremias disse quando Deus o chamou para ser profeta?","Que não sabia falar","Que não sabia andar","Que não sabia ler"],
 ["Nas mãos de Deus, o povo de Israel é como o quê nas mãos do oleiro?","O barro","O ouro","A água"],
 ["Quem escreveu num rolo as palavras que Jeremias falava?","Baruque","Pasur","Ismael"],
-["Onde jogaram Jeremias, que afundou na lama?","Numa cisterna (calabouço)","Num rio","No mar"],
+["Onde jogaram Jeremias, que afundou na lama?","Numa cisterna","Num rio","No mar"],
 ["O que Nebuzaradã fez com o templo de Jerusalém?","Queimou","Consertou","Pintou"]
 ]};

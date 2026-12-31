@@ -2,7 +2,7 @@
 window.PERGUNTAS=window.PERGUNTAS||{};
 window.PERGUNTAS.marcos={
 N:[
-[["Jesus chamou Simão e André para serem pescadores de quê?","De homens","De pérolas","De grandes peixes"],["Como o paralítico chegou até Jesus?","Descido por uma abertura no telhado","Trazido de barco","Levado num cavalo"],["O que Jesus curou na sinagoga num sábado?","Uma mão atrofiada (mirrada)","Um olho cego","Um ouvido surdo"]],
+[["Jesus chamou Simão e André para serem pescadores de quê?","De homens","De pérolas","De grandes peixes"],["Como o paralítico chegou até Jesus?","Descido por uma abertura no telhado","Trazido de barco","Levado num cavalo"],["O que Jesus curou na sinagoga num sábado?","Uma mão atrofiada","Um olho cego","Um ouvido surdo"]],
 [["Jesus comparou o Reino de Deus a que semente bem pequena?","Mostarda","Uva","Melancia"],["Que nome deu o homem dominado por muitos espíritos?","Legião","Exército","Multidão"],["Qual era a profissão pela qual Jesus era conhecido?","Carpinteiro","Pescador","Pastor"]],
 [["Que palavra Jesus disse ao curar o surdo?","Efatá","Aleluia","Hosana"],["Em que lugar Jesus curou um cego em duas etapas?","Betsaida","Belém","Nazaré"],["“Creio, ajuda-me a vencer a minha ...” Que palavra completa?","Incredulidade","Tristeza","Preguiça"]],
 [["Como se chamava o cego curado em Jericó?","Bartimeu","Lázaro","Zaqueu"],["Que árvore sem frutos Jesus repreendeu?","Figueira","Oliveira","Videira"],["O que a viúva pobre ofertou?","Duas pequenas moedas","Um vaso de perfume","Um saco de trigo"]],

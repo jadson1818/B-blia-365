@@ -11,12 +11,12 @@ N:[
 [["O que Moisés colocava sobre o rosto?","Um véu","Uma coroa","Uma máscara de ouro"],["Em que tipo de vaso Paulo diz que temos esse tesouro?","De barro","De ouro","De vidro"],["Paulo diz que nós vivemos (andamos) de que maneira?","Por fé","Pelo que vemos","Por dinheiro"]],
 [["O que Deus disse que seria para nós?","Pai","Vizinho","Soldado"],["Com a chegada de quem Deus consolou Paulo na Macedônia?","Tito","Faraó","Golias"],["Jesus era rico e, por amor de nós, se fez o quê?","Pobre","Rei de Roma","Soldado"]],
 [["Deus ama quem dá de que jeito?","Com alegria","Com tristeza","Por obrigação"],["Quem se gloriar, deve se gloriar em quem?","No Senhor","Em si mesmo","No rei"],["Quantas vezes Paulo sofreu naufrágio, segundo ele contou aos coríntios?","Três","Dez","Vinte"]],
-[["O que foi dado a Paulo na carne, para que ele não se exaltasse?","Um espinho","Um anel","Um sinal de ouro"],["Com que Paulo mandou os irmãos saudarem uns aos outros?","Com beijo (ósculo) santo","Com uma trombeta","Com um presente"],["Até qual céu Paulo disse que um homem foi levado (arrebatado)?","Terceiro","Primeiro","Décimo"]]
+[["O que foi dado a Paulo na carne, para que ele não se exaltasse?","Um espinho","Um anel","Um sinal de ouro"],["Com que Paulo mandou os irmãos saudarem uns aos outros?","Com beijo santo","Com uma trombeta","Com um presente"],["Até qual céu Paulo disse que um homem foi levado (arrebatado)?","Terceiro","Primeiro","Décimo"]]
 ],
 R:[
 ["Quem é o único alicerce (fundamento), segundo Paulo?","Jesus Cristo","Apolo","Moisés"],
-["Como é o amor, segundo Paulo?","Bondoso (benigno)","Invejoso","Orgulhoso"],
+["Como é o amor, segundo Paulo?","Bondoso","Invejoso","Orgulhoso"],
 ["O que vai soar quando os mortos ressuscitarem?","A trombeta","O tambor","O sino"],
-["Quem está em Cristo é uma nova o quê?","Criatura (criação)","Cidade","Estrela"],
+["Quem está em Cristo é uma nova o quê?","Criatura","Cidade","Estrela"],
 ["Deus disse a Paulo: \"A minha graça é suficiente (te basta)\". O poder de Deus se aperfeiçoa em quê?","Na fraqueza","Na riqueza","Na beleza"]
 ]};

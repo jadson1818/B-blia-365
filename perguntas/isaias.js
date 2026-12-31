@@ -3,7 +3,7 @@ window.PERGUNTAS=window.PERGUNTAS||{};
 window.PERGUNTAS.isaias={
 N:[
 [["Os pecados vermelhos como escarlata ficarão brancos como o quê?","A neve","O leite","A areia"],["As lanças serão transformadas em quê?","Foices","Panelas","Correntes"],["Quem Deus disse que poria para governar o povo?","Jovens","Pescadores","Gigantes"]],
-[["Quantas mulheres agarrarão um só homem?","Sete","Duas","Vinte"],["Que tipo de uvas a vinha acabou dando?","Uvas azedas (bravas)","Uvas muito doces","Uvas de ouro"],["Quantas asas tinha cada serafim?","Seis","Duas","Dez"]],
+[["Quantas mulheres agarrarão um só homem?","Sete","Duas","Vinte"],["Na história da vinha contada por Isaías, que uvas ela deu?","Uvas azedas","Uvas muito doces","Uvas de ouro"],["Quantas asas tinha cada serafim?","Seis","Duas","Dez"]],
 [["Que nome teria o filho da virgem?","Emanuel","Samuel","Davi"],["O Senhor seria pedra de tropeço para quantas casas (reinos) de Israel?","Duas","Sete","Doze"],["O menino que nasceu será chamado Príncipe de quê?","Da Paz","Da Guerra","Do Egito"]],
 [["Que povo foi chamado de vara da ira de Deus?","Os assírios","Os filisteus","Os egípcios"],["Com que animal o lobo vai morar em paz?","Com o cordeiro","Com o cavalo","Com o camelo"],["De onde o povo vai tirar água com alegria?","Das fontes da salvação","Do rio Nilo","Do mar Morto"]],
 [["Que povo Deus despertaria contra a Babilônia?","Os medos","Os filisteus","Os moabitas"],["Quem caiu do céu, no cântico contra o rei da Babilônia?","A estrela da manhã","A lua cheia","Um grande pássaro"],["Que animal viria contra os que escapassem de Moabe?","O leão","O lobo","A cobra"]],
@@ -21,7 +21,7 @@ N:[
 [["Onde Deus gravou o seu povo?","Nas palmas das mãos","Numa pedra do rio","Na porta do templo"],["O que Deus faz secar com a sua repreensão?","O mar","O vinho","O pão"],["Para quem o povo deveria olhar, junto com Sara?","Abraão","Moisés","Davi"]],
 [["O que é belo sobre os montes, de quem anuncia boas-novas?","Os pés","As roupas","Os cavalos"],["O servo foi levado ao matadouro como que animal?","Como um cordeiro","Como um leão","Como um cavalo"],["Deus lembrou das águas do tempo de quem?","De Noé","De Davi","De Salomão"]],
 [["O que as árvores do campo vão bater?","Palmas","Tambores","Sinos"],["A casa de Deus será chamada casa de quê?","De oração","De comércio","De guerra"],["Os maus são como o quê?","Como o mar agitado","Como a montanha firme","Como a flor do campo"]],
-[["Com quem devemos repartir o pão?","Com o faminto","Só com o rei","Só com os amigos ricos"],["O que o Senhor pôs na cabeça?","O capacete (elmo) da salvação","Uma coroa de espinhos","Um chapéu de palha"],["O que os de Sabá vão trazer, junto com incenso?","Ouro","Peixe","Madeira"]],
+[["Com quem devemos repartir o pão?","Com o faminto","Só com o rei","Só com os amigos ricos"],["O que o Senhor pôs na cabeça?","O capacete da salvação","Uma coroa de flores","Um chapéu de palha"],["O que os de Sabá vão trazer, junto com incenso?","Ouro","Peixe","Madeira"]],
 [["O que Deus dará no lugar da tristeza e do choro?","Óleo de alegria","Água salgada","Pão duro"],["Que novo nome a cidade vai receber?","Hefzibá","Babel","Nínive"],["De que cor estavam as roupas de quem vinha de Edom?","Vermelhas","Azuis","Verdes"]],
 [["Se nós somos o barro, Deus é quem?","O oleiro","O pescador","O soldado"],["O que será a comida da serpente?","O pó","O peixe","O mel"],["O céu é o trono de Deus, e a terra é o quê?","O apoio dos seus pés","A sua coroa","A sua espada"]]
 ],

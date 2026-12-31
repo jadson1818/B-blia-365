@@ -11,7 +11,7 @@ N:[
 ],
 R:[
 ["Onde Daniel foi lançado?","Na cova dos leões","Na fornalha de fogo","No rio"],
-["Onde Sadraque, Mesaque e Abede-Nego foram lançados?","Na fornalha (no forno) de fogo","No mar","No poço de água"],
+["Onde Sadraque, Mesaque e Abede-Nego foram lançados?","Na fornalha de fogo","No mar","No poço de água"],
 ["Quem Deus enviou para fechar a boca dos leões?","Seu anjo","Um soldado","O rei"],
 ["Que rei usou as taças do templo num grande banquete?","Belsazar","Dario","Salomão"],
 ["Que rei sonhou com a grande estátua?","Nabucodonosor","Davi","Ciro"]

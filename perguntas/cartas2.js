@@ -2,7 +2,7 @@
 window.PERGUNTAS=window.PERGUNTAS||{};
 window.PERGUNTAS.cartas2={
 N:[
-[["O que os tessalonicenses deixaram para servir ao Deus vivo?","Os ídolos","Os barcos","Os livros"],["Paulo disse que cuidou deles como quem?","Como uma mãe (ama) que cuida dos filhos","Como um soldado que guarda a porta","Como um rei que manda no povo"],["Quem Paulo enviou para fortalecer os tessalonicenses na fé?","Timóteo","Barrabás","Pilatos"]],
+[["O que os tessalonicenses deixaram para servir ao Deus vivo?","Os ídolos","Os barcos","Os livros"],["Paulo disse que cuidou dos tessalonicenses como quem?","Como uma mãe que cuida dos filhos","Como um soldado que guarda a porta","Como um rei que manda no povo"],["Quem Paulo enviou para fortalecer os tessalonicenses na fé?","Timóteo","Barrabás","Pilatos"]],
 [["Quando o Senhor descer do céu, quem vai ressuscitar primeiro?","Os mortos em Cristo","Os reis da terra","Os soldados"],["O que devemos fazer sem parar (sem cessar)?","Orar","Dormir","Viajar"],["Quando Jesus se manifestar vindo do céu, quem virá com ele?","Os anjos","Os reis da terra","Os soldados romanos"]],
 [["Paulo disse para não deixarmos ninguém fazer o que conosco?","Nos enganar","Nos ajudar","Nos ensinar"],["Quem não quer trabalhar também não deve fazer o quê?","Comer","Falar","Cantar"],["Jesus veio ao mundo para salvar quem?","Os pecadores","Só os reis","Só os ricos"]],
 [["Quem é o único mediador entre Deus e os homens?","Jesus Cristo","Moisés","Timóteo"],["Quem não sabe cuidar da própria casa (família) não pode cuidar de quê?","Da igreja de Deus","Dos camelos","Dos barcos"],["Paulo não queria que ninguém desprezasse Timóteo por causa de quê?","Porque ele era jovem","Porque ele era rico","Porque ele era rei"]],

@@ -11,7 +11,7 @@ N:[
 [["Em que cidade os mensageiros esperaram a barba crescer?","Jericó","Belém","Nínive"],["Quantos dedos tinha o homem muito alto da batalha de Gate?","24","20","12"],["O que Davi mandou Joabe contar?","O povo de Israel","As estrelas do céu","As pedras do templo"]],
 [["Que filho de Davi seria um homem de paz?","Salomão","Absalão","Amnom"],["Quem eram os dois filhos de Moisés?","Gérson e Eliézer","Nadabe e Abiú","Efraim e Manassés"],["Que filhos de Arão serviram como sacerdotes depois que os irmãos morreram?","Eleazar e Itamar","Gérson e Merari","Hofni e Fineias"]],
 [["Quantos filhos homens Hemã teve?","14","3","7"],["Que porta coube a Obede-Edom no sorteio?","A porta sul","A porta norte","A porta leste"],["De que animais Obil cuidava para o rei Davi?","Camelos","Leões","Pombas"]],
-[["O que Davi entregou ao filho para a construção do templo?","A planta (o risco) do templo","A espada de Golias","O cajado de Moisés"],["Quantos anos Davi reinou sobre Israel?","40","12","70"],["Quem reinou no lugar de Davi?","Salomão","Adonias","Joabe"]]
+[["O que Davi entregou ao filho para a construção do templo?","O desenho do templo","A espada de Golias","O cajado de Moisés"],["Quantos anos Davi reinou sobre Israel?","40","12","70"],["Quem reinou no lugar de Davi?","Salomão","Adonias","Joabe"]]
 ],
 R:[
 ["A quem Deus deu o reino depois de Saul?","A Davi","A Jônatas","A Samuel"],
