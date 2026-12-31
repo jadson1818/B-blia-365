@@ -226,10 +226,20 @@ function pontos(pts,ate){
   }
   return {h:h,fim:fim,total:feito};
 }
-function boneco(x,y,fase){
-  var m=estado("jogo").menina,n=m?"menina":"menino",w=m?147:122,passo=Math.sin(fase||0),pulo=Math.abs(passo)*16;
-  return '<g transform="translate('+x+' '+y+')"><ellipse rx="'+(60-pulo)+'" ry="15" fill="#000" opacity=".28"/><g transform="translate(0 '+(-pulo)+') rotate('+passo*6+')"><image href="img/boneco-'+n+'.webp" x="'+(-w/2)+'" y="-258" width="'+w+'" height="265"/></g></g>';
+// roupa do boneco em cada livro da Bíblia: tamanho do desenho do menino e da menina, em pontos; sem tamanho, fica o boneco de sempre
+var ROUPA={genesis:[[163,422],[162,403]],moises:[[267,423],[189,406]],levitico:[[256,423],[189,406]],josue:[[248,423],[317,406]],juizes:[[277,418],[279,413]],rute:[0,[336,458]],rei:[[225,435],[223,439]],cartas:[[234,423],[266,406]],profeta:[[269,423],[190,405]],salmos:[[222,423],[281,406]],daniel:[[376,423],[355,404]],jonas:[[395,423],[389,404]],pescador:[[243,423],[189,406]],apocalipse:[[206,423],[262,406]]};
+var VESTE=("genesis moises levitico moises moises josue juizes rute "+"rei ".repeat(6)+"cartas cartas rei profeta salmos rei rei rei "+"profeta ".repeat(4)+"daniel "+"profeta ".repeat(4)+"jonas "+"profeta ".repeat(7)+"pescador ".repeat(4)+"cartas ".repeat(22)+"apocalipse").split(" ");
+// nos jogos com livros juntos, a roupa é a do livro do nível em que a pessoa está
+function roupa(menina){
+  var nome=VESTE[onde(Math.min(Math.min(andou,NIV-1)*3+2,L.caps))[0]],t=ROUPA[nome][menina?1:0],quem=menina?"menina":"menino";
+  return t?{img:"img/boneco-"+quem+"-"+nome+".webp",w:t[0]/1.6,h:t[1]/1.6}:{img:"img/boneco-"+quem+".webp",w:menina?147:122,h:265};
 }
+function boneco(x,y,fase){
+  var r=roupa(estado("jogo").menina),passo=Math.sin(fase||0),pulo=Math.abs(passo)*16;
+  return '<g transform="translate('+x+' '+y+')"><ellipse rx="'+(Math.max(60,r.w*.42)-pulo)+'" ry="15" fill="#000" opacity=".28"/><g transform="translate(0 '+(-pulo)+') rotate('+passo*6+')"><image href="'+r.img+'" x="'+(-r.w/2)+'" y="'+(7-r.h)+'" width="'+r.w+'" height="'+r.h+'"/></g></g>';
+}
+// parado ao lado do nível: os desenhos largos (leão, baleia, Noemi) vão mais para a esquerda, para não tapar o número; no alto do mapa ele desce um pouco, para a cabeça não ficar cortada
+function parado(p){var r=roupa(estado("jogo").menina);return boneco(Math.max(r.w/2+8,p[0]-54-Math.max(r.w,148)/2),Math.max(r.h,p[1]+32));}
 function trilha(){var h="";for(var i=0;i<andou;i++)if(mapaDe(i)===mapaDe(andou))h+=pontos(trecho(i),1e9).h;return h;}
 function mapa(){
   var g=G(),n=g.E.length,m=q("#jmapa");
@@ -239,7 +249,8 @@ function mapa(){
   m.innerHTML='<img src="img/'+img+'.webp" alt="Mapa de '+L.nome+'">'+PT.map(function(pt,i){
     if(mapaDe(i)!==k)return "";
     return '<button class="n '+(i<n?"ok":i===n?"at":"")+'" data-n="'+i+'" style="'+pos(pt)+'">'+(i===n&&!caps(i).every(lido)?"🔒":i+1)+(i<n||i===n&&meio(g)?'<span class="e">'+estrelas(i<n?g.E[i]:meio(g).ok)+'</span>':"")+'</button>';
-  }).join("")+(ultimo?'<button class="tr" data-t="1" style="'+pos(L.FIM)+'" aria-label="Desafio final">🏆</button>':"")+'<svg viewBox="0 0 1449 2576">'+trilha()+boneco(p[0]-128,p[1]+32)+'</svg>';
+  }).join("")+(ultimo?'<button class="tr" data-t="1" style="'+pos(L.FIM)+'" aria-label="Desafio final">🏆</button>':"")+'<svg viewBox="0 0 1449 2576">'+trilha()+parado(p)+'</svg>';
+  [].forEach.call(tela.querySelectorAll("[data-b]"),function(b){b.querySelector("img").src=roupa(b.dataset.b==="1").img;});
   q("#jtot").textContent="★ "+total()+"/"+MAX;
   [].forEach.call(m.querySelectorAll("[data-n]"),function(b){b.onclick=function(){nivel(+b.dataset.n)}});
   if(ultimo)q("[data-t]").onclick=function(){if(n===NIV&&!g.fim)final();else if(g.fim)figura(FIG.length-1);};
