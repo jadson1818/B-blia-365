@@ -120,7 +120,7 @@ renderHome=function(){
   else h+='<button class="btn" data-choose-plan="1">Escolher outro plano</button>';
   h+='</div>';
   if(late>1&&list.length)h+='<div class="card"><h3>Que bom te ver!</h3><p class="muted">Você pode seguir no seu ritmo ou dividir o que falta em partes um pouco maiores.</p><button class="btn soft" data-j="red">Dividir o que falta</button></div>';
-  h+=luzHoje()+jogoTopo()+jogoCard();
+  h+=jogoTopo()+luzHoje()+jogoCard();
   h+=jornada(total);
   var av=null;try{av=localStorage.getItem("luzLembrete");}catch(e){}
   h+='<div class="card"><h3>⏰ Hora da leitura</h3>'+(av?'<p style="color:var(--sage);font-weight:700">✅ Lembrete ativo todos os dias às '+esc(av)+'</p>':'<p class="muted">Escolha o horário para receber o aviso no celular.</p>')+'<input type="time" id="jh" aria-label="Horário da leitura" value="'+esc(av||"07:00")+'"><button class="btn '+(av?"soft":"gold")+'" style="margin-top:10px" data-j="on">'+(av?"Mudar horário":"Ativar lembrete")+'</button>'+(av?'<button class="btn soft" style="margin-top:8px" data-j="off">Desativar lembrete</button>':'')+'</div>';

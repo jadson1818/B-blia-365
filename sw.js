@@ -1,4 +1,4 @@
-const CACHE_NAME = "luz-diaria-pwa-v50";
+const CACHE_NAME = "luz-diaria-pwa-v51";
 const ASSETS = [
   "./",
   "./index.html",
@@ -204,10 +204,10 @@ const ASSETS = [
   './img/milagres.webp',
   './img/ressuscitou.webp',
   "./manifest.json",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./icon-maskable-192.png",
-  "./icon-maskable-512.png",
+  "./logo-e-192.png",
+  "./logo-e-512.png",
+  "./logo-e-maskable-192.png",
+  "./logo-e-maskable-512.png",
   "./data/arc.json",
   "./data/nvi.json"
 ];
@@ -270,7 +270,7 @@ self.addEventListener("fetch", (e) => {
 self.addEventListener("push", (e) => {
   e.waitUntil(self.registration.showNotification("Luz Diária", {
     body: "É hora da sua leitura bíblica 📖",
-    icon: "./icon-192.png",
+    icon: "./logo-e-192.png",
     tag: "leitura"
   }));
 });

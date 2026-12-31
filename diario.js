@@ -8,7 +8,7 @@ var ESPECIAL=[["primeira-luz","🕯️","Primeira Luz","Acenda o primeiro dia"],
 var LIVRES=["eden","arca","nascimento","batismo","semeador","pastores","sl-pastor","samaritano"];
 
 var st=document.createElement("style");
-st.textContent='.luz-topo{display:flex;gap:14px;align-items:center;margin-bottom:12px}.luz-topo img{width:74px;height:92px;object-fit:cover;border-radius:14px;flex:none}.luz-topo>div{flex:1;min-width:0}.luz .btn+.btn{margin-top:10px}.luz .jb{margin:8px 0 6px}'+
+st.textContent='.luz-topo{display:flex;gap:14px;align-items:center;margin-bottom:12px}.luz-topo img{width:74px;height:92px;object-fit:cover;border-radius:14px;flex:none}.luz-topo>div{flex:1;min-width:0}.luz .btn+.btn{margin-top:10px}.luz .jb{margin:8px 0 6px}.luz-mais{display:flex;gap:10px;margin-top:10px}.luz-mais button{flex:1;min-height:44px;border:1px solid var(--line);border-radius:14px;background:none;color:inherit;font:700 15px/1.2 inherit;font-family:inherit;cursor:pointer}'+
 '.quadros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.quadro{text-align:center;font-size:12px;line-height:1.3}.quadro div{aspect-ratio:4/5;border-radius:14px;overflow:hidden;display:grid;place-items:center;font-size:26px;border:2px dashed var(--line)}.quadro.tem div{border:3px solid #E9A52F}.quadro img{width:100%;height:100%;object-fit:cover}.quadro b{display:block;margin-top:5px;font-size:13px}'+
 '.trofeu{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.trofeu>span{font-size:26px;width:34px;text-align:center}'+
 '#sala,#memoria{position:fixed;inset:0;z-index:60;overflow:auto;background:var(--bg);color:var(--ink);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 32px}#sala>*,#memoria>*{max-width:520px;margin-left:auto;margin-right:auto}#sala h2,#memoria h2{margin-top:6px}.volta{display:flex;align-items:center;width:100%;min-height:44px}'+
@@ -139,7 +139,7 @@ window.luzHoje=function(){
   return '<section class="card luz"><div class="luz-topo"><img src="img/'+q[1]+'.webp" alt=""><div><h3>'+(feito?"Luz acesa ✅":"✨ Luz de hoje")+'</h3><p class="muted">'+(feito?"Até amanhã, se Deus quiser.":"Leia ou brinque um pouquinho para acender.")+'</p><div class="jb"><i style="width:'+(alvo?n/alvo[2]*100:100)+'%"></i></div><small class="muted">'+(alvo?q[0]+": "+n+" de "+alvo[2]+" dias para "+alvo[1]+" "+alvo[0]:q[0]+": quadro completo 🍇")+'</small></div></div>'+
     (d.novos.length?'<p style="font-weight:800;margin-bottom:12px">🏆 Troféu novo: '+d.novos[d.novos.length-1]+'</p>':'')+
     (t&&!t.fim?'<button class="btn" data-luz="perguntas">'+(t.k?"Continuar as 3 perguntas":"Responder 3 perguntas")+'</button>':'')+
-    '<button class="btn soft" data-luz="memoria">Jogo da memória</button><button class="btn soft" data-luz="sala">Sala de troféus</button></section>';
+    '<div class="luz-mais"><button data-luz="memoria">🧠 Memória</button><button data-luz="sala">🏆 Troféus</button></div></section>';
 };
 document.addEventListener("click",function(e){
   if(!e.target.closest)return;

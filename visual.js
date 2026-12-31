@@ -32,6 +32,8 @@ NOITE+' .com-cena .hud{min-height:150px}'+NOITE+' .hoje{background:none;padding:
 // jogos com o mapa no fundo
 '.jogos-topo{background:none!important;box-shadow:none!important;border:0;padding:0}.jogos-topo .btn[data-mapa]{min-height:92px;justify-content:flex-start;align-items:flex-end;text-align:left;border-radius:22px;padding:12px 14px;color:#fff!important;font:800 18px/1.2 var(--titulo);background-size:cover!important;background-position:50% 45%!important;box-shadow:none!important;text-shadow:0 1px 4px #000}'+
 '.jogos-topo:has([data-mapa]:nth-of-type(3)){display:grid;grid-template-columns:1fr 1fr;gap:10px}.jogos-topo:has([data-mapa]:nth-of-type(3)) :is(h3,p){grid-column:1/-1}.jogos-topo:has([data-mapa]:nth-of-type(3)) .btn{margin:0!important;min-height:112px;font-size:16px}'+
+// o primeiro mapa é o destaque da tela
+'.jogos-topo h3{font-size:24px}.jogos-topo h3+.btn[data-mapa]{min-height:230px;font-size:23px;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px}.jogos-topo h3+.btn[data-mapa]::after{content:"▶ Jogar";background:#E9A52F;color:#1b2b20;text-shadow:none;border-radius:999px;padding:10px 22px;font-size:18px}'+
 // escolha do visual
 '.icon-btn{min-width:44px;min-height:44px}.back{min-height:44px}details>summary{min-height:44px;align-content:center}.btn:disabled{opacity:.4}'+
 '.escolha{display:grid;gap:10px;margin:14px 0}.escolha .btn{justify-content:space-between;min-height:58px;text-align:left}.escolha small{font-weight:500;font-size:14px}';
