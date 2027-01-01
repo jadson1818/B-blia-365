@@ -10,9 +10,6 @@
 <meta name="apple-mobile-web-app-title" content="Luz Diária">
 <meta name="theme-color" content="#1F4D36">
 <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.luzConvite=e;document.dispatchEvent(new Event("luz-convite"));});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#FAF8F3;
@@ -1008,7 +1005,7 @@ function renderChapterInto(targetId, book, chapter, fullMode){
     var html = banner + nums.map(function(vn){
       var txt = versesObj[vn];
       var fav = isFav(book, chapter, vn);
-      return '<p class="verse' + (fav ? ' fav' : '') + '" data-fav-book="' + esc(book) + '" data-fav-ch="' + chapter + '" data-fav-v="' + vn + '" data-fav-ver="' + esc(res.usedVersion) + '">' +
+      return '<p class="verse' + (fav ? ' fav' : '') + '" data-fav-book="' + esc(book) + '" data-fav-ch="' + chapter + '" data-fav-v="' + esc(vn) + '" data-fav-ver="' + esc(res.usedVersion) + '">' +
         '<sup class="vnum">' + esc(vn) + '</sup>' + esc(txt) + '</p>';
     }).join("");
     html += '<p class="muted" style="font-family:var(--font-sans);font-size:11px;margin-top:10px">' +
@@ -1447,6 +1444,21 @@ seedOfflineDBIfEmpty().then(function(){
 <script src="./visual.js"></script>
 <script src="./progresso.js"></script>
 <script src="./instalar.js"></script>
+<script src="./correcao-letras.js"></script>
+<script src="./visual-ajustes.js"></script>
+<script src="./correcao-titulo.js"></script>
+<script src="./correcao-reserva.js"></script>
+<script src="./correcao-recomecar.js"></script>
+<script src="./correcao-guardar.js"></script>
+<script src="./func-procurar.js"></script>
+<script src="./func-ouvir-tudo.js"></script>
+<script src="./func-letra-grande.js"></script>
+<script src="./func-apagar.js"></script>
+<script src="./func-palavra.js"></script>
+<script src="./jogo-versiculo.js"></script>
+<script src="./jogo-caca-palavras.js"></script>
+<script src="./jogo-linha-do-tempo.js"></script>
+<script src="./visual-inicio.js"></script>
 <script src="./contador.js"></script>
 </body>
 </html>
