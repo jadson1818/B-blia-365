@@ -17,41 +17,12 @@ var st=document.createElement("style");
 st.textContent='@media(pointer:coarse){.verse{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}}.verse.cv-alvo{outline:2px solid var(--gold)}#cv-aviso{position:fixed;left:50%;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;border-radius:16px;background:#1F4D36;color:#fff;font-size:14px;font-weight:600;box-shadow:0 8px 24px rgba(10,15,30,.35)}'+
 '#cv-aviso button{min-height:44px;padding:8px 14px;border:0;border-radius:12px;background:#E9A52F;color:#1F2937;font:700 14px var(--font-sans);cursor:pointer}'+
 '#cv{width:min(420px,calc(100vw - 24px));max-height:calc(100dvh - 24px);margin:auto;padding:16px;border:0;border-radius:22px;background:var(--card);color:var(--ink);text-align:center}'+
-'#cv::backdrop{background:rgba(15,23,42,.6)}#cv img{display:block;width:auto;max-width:100%;max-height:calc(100dvh - 250px);margin:0 auto 12px;border-radius:14px}#cv p{margin:0 0 12px;font-size:14px}#cv .btn{width:100%;margin-top:8px}';
+'#cv::backdrop{background:rgba(15,23,42,.6)}#cv p{margin:0 0 12px;font-size:14px}#cv .btn{width:100%;margin:0}'+
+'#cv .cv-foto{display:grid;place-items:center;width:min(100%,max(150px,calc((100dvh / var(--z,1) - 318px) * .8)));aspect-ratio:4/5;margin:0 auto;border-radius:14px;overflow:hidden;background:var(--bg-soft)}#cv .cv-foto>*{grid-area:1/1}#cv .cv-foto img{display:block;width:100%;height:100%;max-height:none;margin:0;border-radius:0}#cv .cv-foto p{margin:0;padding:12px}#cv .cv-espera img{opacity:.45}'+
+'#cv .cv-nome{margin:8px 0 2px;font:700 16px/1.3 var(--font-sans)}'+
+'#cv .cv-tira{display:flex;gap:10px;overflow-x:auto;padding:6px 5px 8px;margin:0 -5px 8px;scrollbar-width:thin;overscroll-behavior-x:contain}#cv .cv-tira button{flex:0 0 56px;height:70px;padding:0;border:0;border-radius:10px;background:var(--bg-soft);overflow:hidden;cursor:pointer}#cv .cv-tira canvas{display:block;width:100%;height:100%}#cv .cv-tira [aria-pressed=true]{outline:3px solid var(--acao,var(--gold));outline-offset:2px}'+
+'#cv .cv-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px}#cv .cv-acoes>p,#cv .cv-acoes>[data-cv-enviar]{grid-column:1/-1}#cv .cv-acoes>p{margin:0}#cv .cv-acoes .btn{padding-left:8px;padding-right:8px}';
 document.head.appendChild(st);
-
-function abrir(src){return new Promise(function(ok,erro){var i=new Image();i.onload=function(){ok(i);};i.onerror=erro;i.src=src;});}
-function linhas(x,texto,larg){
-  var r=[],l="";
-  texto.split(/\s+/).forEach(function(p){var n=l?l+" "+p:p;if(l&&x.measureText(n).width>larg){r.push(l);l=p;}else l=n;});
-  r.push(l);return r;
-}
-function quadro(x,a,b,w,h,r){
-  x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();
-}
-async function imagem(v){
-  var SERIF="Lora, Georgia, serif",SANS='"Plus Jakarta Sans", sans-serif',nome=fundo(v.ref);
-  var espera=new Promise(function(r){setTimeout(r,3000);});
-  var letras=Promise.all(["600 60px Lora",'700 42px "Plus Jakarta Sans"','600 28px "Plus Jakarta Sans"'].map(function(f){return document.fonts.load(f,"ãÊç");})).catch(function(){});
-  var mapa=await abrir("./img/"+nome+".webp");
-  await Promise.race([letras,espera]);
-  var W=1080,H=1350,M=54,E=64,larg=W-2*M-2*E,c=document.createElement("canvas"),x=c.getContext("2d");c.width=W;c.height=H;
-  x.drawImage(mapa,0,nome==="salmos1"?570:0,W,H,0,0,W,H);
-  var t=66,alt,ls;
-  for(;;t-=2){x.font="600 "+t+"px "+SERIF;alt=Math.round(t*1.32);ls=linhas(x,v.text,larg);if(ls.length*alt<=560||t<=24)break;}
-  // deixa as linhas com larguras parecidas, sem uma palavra sozinha no fim
-  for(var a=larg/2,b=larg,m;b-a>4;){m=(a+b)/2;if(linhas(x,v.text,m).length<=ls.length)b=m;else a=m;}
-  ls=linhas(x,v.text,b);
-  var h=E+ls.length*alt+214,y=H-M-h,w=W-2*M;
-  x.save();x.shadowColor="rgba(40,30,10,.35)";x.shadowBlur=40;x.shadowOffsetY=12;x.fillStyle="#FBF7EC";quadro(x,M,y,w,h,36);x.fill();x.restore();
-  x.strokeStyle="#C58B1E";x.lineWidth=3;quadro(x,M+16,y+16,w-32,h-32,24);x.stroke();
-  x.textAlign="center";x.fillStyle="#1F2937";x.font="600 "+t+"px "+SERIF;
-  ls.forEach(function(l,i){x.fillText(l,W/2,y+E+i*alt+t*.95);});
-  y+=E+ls.length*alt+78;
-  x.fillStyle="#1F4D36";x.font="700 42px "+SANS;x.fillText(v.ref+" · "+v.version,W/2,y);
-  x.fillStyle="#8A6114";x.font="600 28px "+SANS;x.fillText("Luz Diária · Bíblia em 1 Ano",W/2,y+62);
-  return new Promise(function(ok,erro){c.toBlob(function(bl){bl?ok(bl):erro();},"image/jpeg",.92);});
-}
 
 var aviso=null,url="",vez=0;
 function fecharAviso(){if(aviso){aviso.remove();aviso=null;}document.querySelectorAll(".cv-alvo").forEach(function(n){n.classList.remove("cv-alvo");});}
@@ -64,22 +35,53 @@ function mostrarAviso(v){
   var sobe=0;document.querySelectorAll("#bar *,nav,nav *").forEach(function(n){var r=n.getBoundingClientRect();if(getComputedStyle(n).position==="fixed"&&r.height)sobe=Math.max(sobe,innerHeight-r.top);});
   aviso.style.bottom=(sobe+12)+"px";document.body.appendChild(aviso);
 }
-async function previa(v){
+// a última imagem escolhida fica guardada só neste aparelho, fora do progresso
+function escolhida(){var e="";try{e=localStorage.getItem("luzImagem");}catch(x){}return ImagemVersiculo.lista.some(function(l){return l[0]===e;})?e:"mapa";}
+function previa(v){
   var d=document.getElementById("cv"),n=++vez;
-  if(!d){d=document.createElement("dialog");d.id="cv";document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-cv-fechar]"))d.close();});d.addEventListener("close",function(){if(d.open)return;vez++;if(url)URL.revokeObjectURL(url);url="";});}
-  var fechar='<button type="button" class="btn soft" data-cv-fechar>Fechar</button>';
-  d.innerHTML='<p>Criando a imagem...</p>'+fechar;d.showModal();
-  var bl;
-  try{bl=await imagem(v);}catch(e){if(n===vez)d.innerHTML='<p>Não foi possível criar a imagem. Verifique a internet e tente de novo.</p>'+fechar;return;}
-  if(n!==vez)return;
-  var arq="versiculo-"+v.ref.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".jpg";
-  var file=new File([bl],arq,{type:"image/jpeg"}),pode=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
-  url=URL.createObjectURL(bl);
-  d.innerHTML='<img alt="">'+(pode?'<button type="button" class="btn" data-cv-enviar>Compartilhar</button>':'<p>Este navegador não envia imagens direto. Baixe e mande pelo aplicativo que quiser.</p>')+
-    '<button type="button" class="btn'+(pode?' soft':'')+'" data-cv-baixar>Baixar imagem</button>'+fechar;
-  var im=d.querySelector("img");im.src=url;im.alt=v.text+" "+v.ref;
-  if(pode)d.querySelector("[data-cv-enviar]").onclick=function(){navigator.share({files:[file]}).catch(function(e){if(e.name!=="AbortError")alert("Não foi possível compartilhar. Use Baixar imagem.");});};
-  d.querySelector("[data-cv-baixar]").onclick=function(){var a=document.createElement("a");a.href=url;a.download=arq;a.click();};
+  if(!d){d=document.createElement("dialog");d.id="cv";d.setAttribute("aria-label","Compartilhar versículo");document.body.appendChild(d);d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-cv-fechar]"))d.close();});d.addEventListener("close",function(){if(d.open)return;vez++;if(url)URL.revokeObjectURL(url);url="";d.innerHTML="";});}
+  var arq="versiculo-"+v.ref.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-")+".jpg",file=null,pedido=0;
+  var pode=!!(navigator.share&&navigator.canShare&&navigator.canShare({files:[new File(["."],arq,{type:"image/jpeg"})]}));
+  d.innerHTML='<div class="cv-foto"><img alt="" hidden><p role="status"></p></div><div class="cv-nome"></div>'+
+    '<div class="cv-tira" role="group" aria-label="Escolha a imagem">'+ImagemVersiculo.lista.map(function(l){return '<button type="button" data-cv-img="'+l[0]+'" aria-label="'+l[1]+'" aria-pressed="false"></button>';}).join("")+'</div>'+
+    '<div class="cv-acoes">'+(pode?'<button type="button" class="btn" data-cv-enviar>Compartilhar</button>':'<p>Este navegador não envia imagens direto. Baixe e mande pelo aplicativo que quiser.</p>')+
+    '<button type="button" class="btn'+(pode?' soft':'')+'" data-cv-baixar>Baixar imagem</button><button type="button" class="btn soft" data-cv-fechar>Fechar</button></div>';
+  var foto=d.querySelector(".cv-foto"),im=foto.querySelector("img"),diz=foto.querySelector("p"),tira=d.querySelector(".cv-tira"),env=d.querySelector("[data-cv-enviar]"),bai=d.querySelector("[data-cv-baixar]");
+  function botao(nome){return tira.querySelector('[data-cv-img="'+nome+'"]');}
+  async function mostrar(nome){
+    var p=++pedido,bl,c;
+    tira.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.cvImg===nome);});
+    d.querySelector(".cv-nome").textContent=botao(nome).getAttribute("aria-label");
+    file=null;bai.disabled=true;if(env)env.disabled=true;foto.classList.add("cv-espera");diz.textContent=im.hidden?"Criando a imagem...":"";
+    try{
+      c=await ImagemVersiculo.desenhar(v,nome,1080);
+      bl=await new Promise(function(ok,erro){c.toBlob(function(b){b?ok(b):erro();},"image/jpeg",.92);});
+      c.width=0; // solta a memória: o iPhone tem pouca para isso
+    }catch(e){if(n===vez&&p===pedido){im.hidden=true;diz.textContent="Não foi possível criar esta imagem. Verifique a internet ou escolha outra.";}return;}
+    if(n!==vez||p!==pedido)return;
+    file=new File([bl],arq,{type:"image/jpeg"});
+    if(url)URL.revokeObjectURL(url);
+    url=URL.createObjectURL(bl);im.src=url;im.alt=v.text+" "+v.ref;im.hidden=false;
+    diz.textContent="";foto.classList.remove("cv-espera");bai.disabled=false;if(env)env.disabled=false;
+  }
+  // as miniaturas aparecem uma por vez, para a tela não travar em celular simples
+  async function miniaturas(){
+    for(var l of ImagemVersiculo.lista){
+      await new Promise(function(r){setTimeout(r,20);});
+      if(n!==vez)return;
+      try{var c=await ImagemVersiculo.desenhar(v,l[0],168);if(n!==vez)return;botao(l[0]).replaceChildren(c);}catch(e){if(n===vez)botao(l[0]).textContent=l[1].split(" ")[0];}
+    }
+  }
+  tira.onclick=function(e){
+    var b=e.target.closest("[data-cv-img]");if(!b)return;
+    try{localStorage.setItem("luzImagem",b.dataset.cvImg);}catch(x){}
+    mostrar(b.dataset.cvImg);
+  };
+  if(env)env.onclick=function(){if(file)navigator.share({files:[file]}).catch(function(e){if(e.name!=="AbortError")alert("Não foi possível compartilhar. Use Baixar imagem.");});};
+  bai.onclick=function(){if(!file)return;var a=document.createElement("a");a.href=url;a.download=arq;a.click();};
+  d.showModal();
+  var nome=escolhida(),b=botao(nome);tira.scrollLeft=b.offsetLeft-tira.offsetLeft-(tira.clientWidth-b.offsetWidth)/2;
+  mostrar(nome).then(miniaturas);
 }
 // segurar meio segundo abre o botão; o toque rápido continua só destacando
 var relogio=0,px=0,py=0,segurou=false;
